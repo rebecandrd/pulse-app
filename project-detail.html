@@ -5837,7 +5837,6 @@
           <option value="type">Type</option>
           <option value="milestone">Milestone</option>
           <option value="sprint">Sprint</option>
-          <option value="customState">Custom state</option>
         </select>
       </div>
 
@@ -23849,7 +23848,6 @@ function toggleSidebarCollapse(){
     flex-shrink: 0; transition: background var(--dur-base), box-shadow var(--dur-base);
   }
   .ef-col.drop-active { background: var(--blue-100); box-shadow: inset 0 0 0 2px var(--accent-border); }
-  .ef-col.over-wip { box-shadow: inset 0 0 0 2px var(--amber-400); }
 
   .ef-col-hdr { padding: 10px 11px 8px; flex-shrink: 0; }
   .ef-col-accent { height: 3px; width: 30px; border-radius: var(--r-pill); margin-bottom: 8px; }
@@ -23857,7 +23855,6 @@ function toggleSidebarCollapse(){
   .ef-col-title { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--text-primary); display: flex; align-items: center; gap: 6px; min-width: 0; }
   .ef-col-title svg { width: 13px; height: 13px; flex-shrink: 0; }
   .ef-col-cnt { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--text-secondary); background: rgba(255,255,255,.7); padding: 1px 7px; border-radius: var(--r-pill); }
-  .ef-col-cnt.wip-over { background: var(--amber-100); color: var(--warning-ink); }
   .ef-col-actions { display: flex; align-items: center; gap: 1px; margin-left: auto; }
   .ef-col-btn {
     width: 22px; height: 22px; border-radius: var(--radius-sm); background: transparent;
@@ -23907,8 +23904,6 @@ function toggleSidebarCollapse(){
   .ef-p-medium   { background: var(--warning-light); color: var(--warning-ink); border: 1px solid var(--warning-border); }
   .ef-p-low      { background: var(--success-light); color: var(--success-ink); border: 1px solid var(--success-border); }
   .ef-pill-tag { background: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border); font-weight: var(--fw-medium); }
-  .ef-pill-cstate { background: var(--error-light); color: var(--error-ink); border: 1px solid var(--error-border); }
-  .ef-pill-cstate.neutral { background: var(--slate-100); color: var(--text-secondary); border: 1px solid var(--border-strong); }
   .ef-pill-ms { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); font-weight: var(--fw-medium); }
 
   .ef-av {
@@ -24900,42 +24895,34 @@ function toggleSidebarCollapse(){
   .ebd-auto-txt { flex: 1; min-width: 0; }
   .ebd-auto-title { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
   .ebd-auto-sub { font-size: var(--fs-xs); color: var(--text-secondary); line-height: var(--lh-base); margin-top: 3px; }
-  .ebd-switch {
-    width: 38px; height: 21px; border-radius: var(--r-pill); background: var(--border-strong);
-    border: none; cursor: pointer; position: relative; flex-shrink: 0; transition: background .16s; padding: 0;
-  }
-  .ebd-switch::after {
-    content: ''; position: absolute; top: 2.5px; left: 2.5px; width: 16px; height: 16px;
-    border-radius: 50%; background: var(--bg-white); transition: transform .16s; box-shadow: 0 1px 3px rgba(0,0,0,.2);
-  }
-  .ebd-switch.on { background: var(--accent); }
-  .ebd-switch.on::after { transform: translateX(17px); }
-
-  .ebd-col-head {
-    display: grid; grid-template-columns: 22px minmax(0,1fr) 18px minmax(0,1fr) 74px 30px;
-    gap: 10px; align-items: center; padding: 0 4px 7px;
-    font-size: var(--fs-xs); font-weight: var(--fw-bold); text-transform: uppercase; color: var(--text-muted);
-  }
+  /* One row per column: order controls, the status it is, and how many sit
+     there. Nothing here is editable text, because nothing here is free text. */
   .ebd-col {
-    display: grid; grid-template-columns: 22px minmax(0,1fr) 18px minmax(0,1fr) 74px 30px;
+    display: grid; grid-template-columns: 26px minmax(0,1fr) auto 30px;
     gap: 10px; align-items: center; padding: 8px 4px;
     border-top: 1px solid var(--border);
   }
-  .ebd-col-grip { color: var(--border-strong); display: flex; align-items: center; justify-content: center; cursor: grab; }
-  .ebd-col-grip svg { width: 13px; height: 13px; }
-  .ebd-col-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .ebd-swatch { width: 12px; height: 12px; border-radius: var(--radius-sm); flex-shrink: 0; border: none; cursor: pointer; padding: 0; }
-  .ebd-col-arrow { color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
-  .ebd-col-arrow svg { width: 13px; height: 13px; }
-  .ebd-mini-input, .ebd-mini-select {
-    width: 100%; font-size: var(--fs-xs); font-family: var(--font); color: var(--text-primary);
-    background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-md);
-    padding: 6px 9px; outline: none;
+  .ebd-col-ord { display: flex; flex-direction: column; gap: 1px; }
+  .ebd-ord-btn {
+    width: 22px; height: 13px; padding: 0; line-height: 1; font-size: 8px;
+    border: 1px solid var(--border); background: var(--bg-white); color: var(--text-secondary);
+    border-radius: var(--radius-sm); cursor: pointer;
   }
-  .ebd-mini-input:focus, .ebd-mini-select:focus { border-color: var(--accent); box-shadow: var(--shadow-focus); }
-  .ebd-mini-select { cursor: pointer; }
-  .ebd-mini-select:disabled { background: var(--bg-surface); color: var(--text-muted); cursor: not-allowed; }
-  .ebd-wip { text-align: center; }
+  .ebd-ord-btn:disabled { color: var(--border-strong); cursor: default; }
+  .ebd-ord-btn:not(:disabled):hover { background: var(--bg-surface); color: var(--text-primary); }
+  .ebd-col-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-sm); }
+  .ebd-col-count { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+  .ebd-swatch { width: 12px; height: 12px; border-radius: var(--radius-sm); flex-shrink: 0; border: none; cursor: pointer; padding: 0; }
+  .ebd-swatch.fixed { cursor: default; }
+
+  #ebdSpare { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ebd-spare {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+    font-size: var(--fs-xs); font-family: var(--font); color: var(--text-primary);
+    background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--r-pill); cursor: pointer;
+  }
+  .ebd-spare:hover { border-color: var(--accent); background: var(--bg-surface); }
+  .ebd-spare-empty { font-size: var(--fs-xs); color: var(--text-muted); }
   .ebd-mismatch {
     display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; margin-top: 12px;
     background: var(--warning-light); border: 1px solid var(--warning-border); border-radius: var(--radius-md);
@@ -25077,14 +25064,9 @@ function toggleSidebarCollapse(){
         <div class="nef-auto-note" id="nefAutoNote"></div>
         <div class="nef-grid2" style="margin-top:12px">
           <div class="nef-field">
-            <label class="nef-label" for="nefStatusTag">Status tag</label>
+            <label class="nef-label" for="nefStatusTag">Status</label>
             <select class="nef-select" id="nefStatusTag"></select>
-            <span class="nef-hint" id="nefStatusHint">The shared vocabulary other teams and reports read.</span>
-          </div>
-          <div class="nef-field">
-            <label class="nef-label" for="nefCustomState">Custom state <span class="nef-opt">(optional)</span></label>
-            <select class="nef-select" id="nefCustomState"></select>
-            <span class="nef-hint">A team-specific nuance the column can't express — e.g. <em>Waiting on client</em>.</span>
+            <span class="nef-hint" id="nefStatusHint">Set by the column this effort sits in.</span>
           </div>
         </div>
         <div class="nef-grid2" style="margin-top:12px">
@@ -25212,7 +25194,7 @@ function toggleSidebarCollapse(){
       <span class="nef-err-msg" id="eflErr" style="margin-top:6px">Add a short comment so the team knows what to act on.</span>
       <label class="efl-check" id="eflBlockRow">
         <input type="checkbox" id="eflAlsoBlock">
-        <span>Also set the custom state to <b>Blocked</b> — use this only when work genuinely cannot continue.</span>
+        <span>Also move it to <b>Blocked</b> — use this only when work genuinely cannot continue.</span>
       </label>
       <div class="efl-note">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg>
@@ -25239,7 +25221,7 @@ function toggleSidebarCollapse(){
       </div>
       <div class="nef-hdr-text">
         <div class="nef-hdr-title" id="ebdTitle">Board settings</div>
-        <div class="nef-hdr-sub">Name the columns and decide which status tag each one means</div>
+        <div class="nef-hdr-sub">Name the board and choose which statuses it shows, in order</div>
       </div>
       <button class="nef-close" onclick="efCloseBoardModal()" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
     </div>
@@ -25257,39 +25239,29 @@ function toggleSidebarCollapse(){
         </div>
       </div>
 
-      <!-- The automation lever. Off by default on new boards, so nothing changes
-           silently for teams who track status by hand. -->
       <div class="ebd-auto" id="ebdAutoWrap">
-        <button class="ebd-switch on" id="ebdAutoSwitch" onclick="efToggleBoardAuto()" role="switch" aria-checked="true" aria-label="Sync status tag with column"></button>
         <div class="ebd-auto-txt">
           <div class="ebd-auto-title">
-            Keep the status tag in step with the column
+            A column is a status
           </div>
-          <div class="ebd-auto-sub" id="ebdAutoSub">
-            When an effort is dragged between columns, its status tag is updated to the tag mapped below. This is what stops board position and status tag from drifting apart.
+          <div class="ebd-auto-sub">
+            Dragging an effort into a column sets its status — the two cannot drift apart.
+            Status names and colours are the same on every board and are set once, project-wide.
           </div>
         </div>
       </div>
 
       <div class="nef-sec-hdr" style="margin-bottom:10px">
-        <span class="nef-sec-title">Columns &amp; status mapping</span>
-        <span class="nef-sec-note">Drag order, rename, remap</span>
-      </div>
-      <div class="ebd-col-head">
-        <span></span>
-        <span>Column</span>
-        <span></span>
-        <span>Status tag</span>
-        <span class="ebd-wip">WIP limit</span>
-        <span></span>
+        <span class="nef-sec-title">Columns</span>
+        <span class="nef-sec-note">Reorder or remove</span>
       </div>
       <div id="ebdCols"></div>
-      <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:0">
-        <button class="nef-ghost-btn" onclick="efAddBoardColumn()">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
-          Add column
-        </button>
+
+      <div class="nef-sec-hdr" style="margin:16px 0 10px">
+        <span class="nef-sec-title">Statuses not on this board</span>
+        <span class="nef-sec-note">Click to add as a column</span>
       </div>
+      <div id="ebdSpare"></div>
 
       <div id="ebdMismatch"></div>
 
@@ -25327,12 +25299,11 @@ function toggleSidebarCollapse(){
    is what caused the status-tag confusion this redesign is meant to fix:
 
      state       → which board column the effort sits in (moves by drag)
-     statusTag   → the project-wide status vocabulary shared across teams
-     customState → an optional team nuance a column can't express
-                   (Waiting on client, Needs spec …)
+     statusTag   → the same thing, by name; kept in step with state on every
+                   move, because a column IS a status and cannot drift from it.
 
-   A board can keep statusTag in step with state automatically (autoStatus), or
-   leave it manual — in which case the board settings modal reports the drift.
+   Boards differ only in which statuses they show and in what order. There is
+   no per-board column vocabulary, no WIP limit and no custom state.
    ══════════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -25343,9 +25314,24 @@ function toggleSidebarCollapse(){
   var EF_TODAY = '2026-04-09';
 
   /* ── Vocabularies ───────────────────────────────────────────────────────── */
-  var EF_STATUS_TAGS = ['Not Started', 'Working', 'In Review', 'In QA', 'Blocked', 'On Hold', 'Completed', 'Cancelled'];
-
-  var EF_CUSTOM_STATES = ['', 'Blocked', 'Waiting on client', 'Waiting on vendor', 'Needs spec', 'Ready for handoff', 'Deprioritised'];
+  /* The project-wide status vocabulary. Names and colours are fixed here and
+     nowhere else — a board chooses which of these to show and in what order,
+     but it cannot rename or recolour one, so "Working" means the same thing
+     and looks the same on every board. Colours are the library's Board state
+     tokens. */
+  var EF_STATUS_META = [
+    { id: 'notstarted', name: 'Not Started', color: 'var(--board-unstarted)' },
+    { id: 'working',    name: 'Working',     color: 'var(--board-working)'   },
+    { id: 'review',     name: 'In Review',   color: 'var(--board-review)'    },
+    { id: 'qa',         name: 'In QA',       color: 'var(--board-qa)'        },
+    { id: 'blocked',    name: 'Blocked',     color: 'var(--board-blocked)'   },
+    { id: 'onhold',     name: 'On Hold',     color: 'var(--board-onhold)'    },
+    { id: 'done',       name: 'Completed',   color: 'var(--board-done)'      },
+    { id: 'cancelled',  name: 'Cancelled',   color: 'var(--board-cancelled)' }
+  ];
+  var EF_STATUS_BY_ID = {};
+  EF_STATUS_META.forEach(function (s) { EF_STATUS_BY_ID[s.id] = s; });
+  var EF_STATUS_TAGS = EF_STATUS_META.map(function (s) { return s.name; });
 
   var EF_TYPES = [
     { id: 'feature',     name: 'Feature',     color: '#3b5bdb' },
@@ -25383,29 +25369,27 @@ function toggleSidebarCollapse(){
     { id: 's5', name: 'Sprint 5', start: '2026-04-20', end: '2026-05-01', capacity: 110 }
   ];
 
+  /* A board is a name plus the statuses it shows, in order. There is no
+     separate column vocabulary any more: a column IS a status, which is why
+     dropping a card into one always sets the effort's status. */
   var EF_BOARDS = [
     {
       id: 'delivery', name: 'Delivery Board', desc: 'Main build flow for the squad',
-      autoStatus: true,
-      cols: [
-        { id: 'todo',   name: 'To Do',       color: '#9da8b8', status: 'Not Started', wip: 0 },
-        { id: 'inprog', name: 'In Progress', color: '#3b82f6', status: 'Working',     wip: 5 },
-        { id: 'review', name: 'Review',      color: '#8b5cf6', status: 'In Review',   wip: 4 },
-        { id: 'qa',     name: 'QA',          color: '#f59e0b', status: 'In QA',       wip: 4 },
-        { id: 'done',   name: 'Done',        color: '#10b981', status: 'Completed',   wip: 0 }
-      ]
+      states: ['notstarted', 'working', 'blocked', 'review', 'qa', 'done']
     },
     {
       id: 'design', name: 'Design Board', desc: 'Research, exploration and handoff',
-      autoStatus: false,
-      cols: [
-        { id: 'brief',    name: 'Brief',     color: '#9da8b8', status: 'Not Started', wip: 0 },
-        { id: 'explore',  name: 'Exploring', color: '#db2777', status: 'Working',     wip: 3 },
-        { id: 'critique', name: 'Critique',  color: '#8b5cf6', status: 'In Review',   wip: 3 },
-        { id: 'handoff',  name: 'Handoff',   color: '#10b981', status: 'Completed',   wip: 0 }
-      ]
+      states: ['notstarted', 'working', 'blocked', 'review', 'done']
     }
   ];
+
+  /* b.cols is the board's statuses resolved to their meta, so the rest of the
+     view code can keep reading c.id / c.name / c.color unchanged. */
+  function efBoardCols(b) {
+    return (b.states || []).map(function (id) { return EF_STATUS_BY_ID[id]; })
+                           .filter(Boolean);
+  }
+  EF_BOARDS.forEach(function (b) { b.cols = efBoardCols(b); });
 
   /* ── Compact constructors for the seed data ─────────────────────────────── */
   function L(who, date, hours, note) { return { who: who, date: date, hours: hours, note: note || '' }; }
@@ -25420,7 +25404,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-041', name: 'Design system tokens migration',
       desc: 'Move all legacy hardcoded values to CSS variable tokens in the component library. Every colour, radius and spacing value should resolve through :root so theming is a single edit.',
-      type: 'design', board: 'delivery', state: 'todo', statusTag: 'Not Started', customState: '',
+      type: 'design', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
       priority: 'medium', assignee: 'lm', milestone: 'M2 — Beta launch', sprint: 's4',
       estimate: 12, due: '2026-04-12', tags: ['DESIGN', 'Design System'],
       flagged: false, flag: null,
@@ -25441,7 +25425,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-044', name: 'Feature flags for onboarding A/B test',
       desc: 'Wire the onboarding flow behind a flag so we can run variant B against the current stepper without a redeploy.',
-      type: 'feature', board: 'delivery', state: 'todo', statusTag: 'Not Started', customState: 'Needs spec',
+      type: 'feature', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
       priority: 'high', assignee: 'jr', milestone: 'M2 — Beta launch', sprint: 's4',
       estimate: 8, due: '2026-04-18', tags: ['DEV', 'Growth'],
       flagged: false, flag: null,
@@ -25451,7 +25435,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-047', name: 'Write changelog for v2.4.0 release',
-      desc: '', type: 'chore', board: 'delivery', state: 'todo', statusTag: 'Not Started', customState: '',
+      desc: '', type: 'chore', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
       priority: 'low', assignee: 'ak', milestone: '', sprint: '',
       estimate: 2, due: '', tags: ['PM'],
       flagged: false, flag: null, comments: [], timeLogs: [], subs: [], reviews: [],
@@ -25460,7 +25444,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-049', name: 'Accessibility audit — nav components',
       desc: 'WCAG 2.1 AA pass required before the Q2 launch date. Covers sidebar, topbar, tab strip and every focus ring in between.',
-      type: 'qa', board: 'delivery', state: 'todo', statusTag: 'Not Started', customState: '',
+      type: 'qa', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
       priority: 'medium', assignee: 'tr', milestone: 'M3 — GA', sprint: 's5',
       estimate: 10, due: '2026-04-22', tags: ['QA', 'Accessibility'],
       /* Flagged but NOT blocked — the case the flag feature exists for. */
@@ -25491,7 +25475,7 @@ function toggleSidebarCollapse(){
             '- Skip logic stays behind the onboarding-v2 flag until QA signs off.\n' +
             '- Step 3 summary card sits above the fold at 375px width.\n\n' +
             'Out of scope: the trial flow migration itself, and the copy rewrite Ana is running separately. Both depend on this landing first.',
-      type: 'feature', board: 'delivery', state: 'inprog', statusTag: 'Working', customState: '',
+      type: 'feature', board: 'delivery', state: 'working', statusTag: 'Working',
       priority: 'high', assignee: 'sk', milestone: 'M2 — Beta launch', sprint: 's4',
       estimate: 16, due: '2026-04-08', tags: ['DEV', 'Frontend'],
       flagged: false, flag: null,
@@ -25528,9 +25512,9 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-033', name: 'API integration — third-party SSO providers',
       desc: 'Okta, Azure AD and Google Workspace. Token refresh and the silent-renewal path both need verifying against a real tenant.',
-      /* Blocked-ness lives in customState, not in statusTag — the status tag on a
+      /* Blocked is a status like any other, so it is a column on the board.
          synced board always mirrors the column it sits in. */
-      type: 'feature', board: 'delivery', state: 'inprog', statusTag: 'Working', customState: 'Waiting on vendor',
+      type: 'feature', board: 'delivery', state: 'working', statusTag: 'Working',
       priority: 'high', assignee: 'mv', milestone: 'M2 — Beta launch', sprint: 's4',
       estimate: 20, due: '2026-04-10', tags: ['DEV', 'Backend', 'Security'],
       flagged: true,
@@ -25547,13 +25531,13 @@ function toggleSidebarCollapse(){
         H('create', '<b>Marta Vidal</b> created this effort', '2026-03-28 14:00'),
         H('state', '<b>Marta Vidal</b> moved this from <span class="mono">To Do</span> to <span class="mono">In Progress</span> · status tag set to <b>Working</b>', '2026-04-03 09:30'),
         H('flag',  '<b>Marta Vidal</b> flagged this effort for attention', '2026-04-07 11:15'),
-        H('edit',  '<b>Marta Vidal</b> set the custom state to <b>Waiting on vendor</b> and the status tag to <b>Blocked</b>', '2026-04-07 11:16')
+        H('state', '<b>Marta Vidal</b> moved this to <span class="mono">Blocked</span>', '2026-04-07 11:16')
       ]
     },
     {
       id: 'PLT-035', name: 'Mobile responsive audit — dashboard views',
       desc: 'Breakpoints at 768px and 1024px need a full redesign pass. KPI strip and the board both break below 900px.',
-      type: 'design', board: 'delivery', state: 'inprog', statusTag: 'Working', customState: '',
+      type: 'design', board: 'delivery', state: 'working', statusTag: 'Working',
       priority: 'medium', assignee: 'ch', milestone: 'M3 — GA', sprint: 's4',
       estimate: 14, due: '2026-04-14', tags: ['DESIGN', 'Mobile'],
       flagged: false, flag: null,
@@ -25568,7 +25552,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-038', name: 'Notification center — real-time feed',
       desc: 'Websocket feed with an unread badge, grouped by project. Falls back to polling where sockets are blocked.',
-      type: 'feature', board: 'delivery', state: 'inprog', statusTag: 'Working', customState: '',
+      type: 'feature', board: 'delivery', state: 'working', statusTag: 'Working',
       priority: 'high', assignee: 'jr', milestone: 'M3 — GA', sprint: 's4',
       estimate: 18, due: '2026-04-16', tags: ['DEV', 'Realtime'],
       flagged: false, flag: null,
@@ -25583,7 +25567,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-040', name: 'Data export pipeline — CSV + JSON formats',
-      desc: '', type: 'feature', board: 'delivery', state: 'inprog', statusTag: 'Working', customState: '',
+      desc: '', type: 'feature', board: 'delivery', state: 'working', statusTag: 'Working',
       priority: 'medium', assignee: 'tr', milestone: '', sprint: 's4',
       estimate: 0, due: '', tags: ['DEV'],
       flagged: false, flag: null,
@@ -25596,7 +25580,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-024', name: 'Sidebar navigation refactor with nested routes',
       desc: 'Collapse state persisted to localStorage across sessions. Nested routes keep the parent item highlighted.',
-      type: 'improvement', board: 'delivery', state: 'review', statusTag: 'In Review', customState: '',
+      type: 'improvement', board: 'delivery', state: 'review', statusTag: 'In Review',
       priority: 'high', assignee: 'sk', milestone: 'M2 — Beta launch', sprint: 's3',
       estimate: 12, due: '2026-04-05', tags: ['DEV', 'Frontend'],
       flagged: false, flag: null,
@@ -25614,7 +25598,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-027', name: 'Kanban board — drag and drop rewrite',
       desc: 'Replace the old library with a native HTML5 drag implementation. Column drop zones, card reordering and keyboard fallback.',
-      type: 'improvement', board: 'delivery', state: 'review', statusTag: 'In Review', customState: '',
+      type: 'improvement', board: 'delivery', state: 'review', statusTag: 'In Review',
       priority: 'high', assignee: 'lm', milestone: 'M2 — Beta launch', sprint: 's3',
       estimate: 16, due: '2026-04-06', tags: ['DEV', 'DESIGN', 'Frontend'],
       flagged: false, flag: null,
@@ -25635,7 +25619,7 @@ function toggleSidebarCollapse(){
       id: 'PLT-029', name: 'Permissions matrix UI — role-based grid',
       /* Deliberate drift: sits in Review but is still tagged Working, because it was
          moved before status syncing was switched on. Board settings reports it. */
-      desc: '', type: 'feature', board: 'delivery', state: 'review', statusTag: 'Working', customState: '',
+      desc: '', type: 'feature', board: 'delivery', state: 'review', statusTag: 'Working',
       priority: 'medium', assignee: 'ak', milestone: '', sprint: 's3',
       estimate: 10, due: '', tags: ['PM'],
       flagged: false, flag: null,
@@ -25647,7 +25631,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-018', name: 'Billing portal — Stripe webhook integration',
       desc: 'Test coverage for failed payment, retry and cancellation events. Each path needs an idempotency check.',
-      type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA', customState: 'Blocked',
+      type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA',
       priority: 'high', assignee: 'tr', milestone: 'M2 — Beta launch', sprint: 's3',
       estimate: 12, due: '2026-04-03', tags: ['QA', 'Billing'],
       flagged: true,
@@ -25667,7 +25651,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-021', name: 'E2E tests for onboarding flow (Cypress)',
-      desc: '', type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA', customState: '',
+      desc: '', type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA',
       priority: 'medium', assignee: 'tr', milestone: 'M2 — Beta launch', sprint: 's3',
       estimate: 8, due: '2026-04-04', tags: ['QA'],
       flagged: false, flag: null,
@@ -25677,7 +25661,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-023', name: 'Performance regression suite — core views',
-      desc: '', type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA', customState: '',
+      desc: '', type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA',
       priority: 'low', assignee: 'ak', milestone: '', sprint: '',
       estimate: 6, due: '', tags: ['QA'],
       flagged: false, flag: null, comments: [], timeLogs: [], subs: [], reviews: [],
@@ -25688,7 +25672,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-011', name: 'User profile page v2',
       desc: 'Avatar upload, timezone picker and notification preferences on one page.',
-      type: 'design', board: 'delivery', state: 'done', statusTag: 'Completed', customState: '',
+      type: 'design', board: 'delivery', state: 'done', statusTag: 'Completed',
       priority: 'medium', assignee: 'ch', milestone: 'M1 — Discovery', sprint: 's3',
       estimate: 10, due: '2026-03-30', tags: ['DESIGN'],
       flagged: false, flag: null,
@@ -25698,7 +25682,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-013', name: 'Authentication flow — magic link support',
-      desc: '', type: 'feature', board: 'delivery', state: 'done', statusTag: 'Completed', customState: '',
+      desc: '', type: 'feature', board: 'delivery', state: 'done', statusTag: 'Completed',
       priority: 'high', assignee: 'sk', milestone: 'M1 — Discovery', sprint: 's3',
       estimate: 14, due: '2026-03-31', tags: ['DEV', 'Security'],
       flagged: false, flag: null, comments: [],
@@ -25708,7 +25692,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-015', name: 'Set up CI/CD pipeline on GitHub Actions',
-      desc: '', type: 'chore', board: 'delivery', state: 'done', statusTag: 'Completed', customState: '',
+      desc: '', type: 'chore', board: 'delivery', state: 'done', statusTag: 'Completed',
       priority: 'medium', assignee: 'mv', milestone: 'M1 — Discovery', sprint: 's3',
       estimate: 8, due: '2026-03-28', tags: ['DEV', 'Infra'],
       flagged: false, flag: null, comments: [], timeLogs: [ L('mv', '2026-03-27', 7.5, '') ], subs: [], reviews: [],
@@ -25716,7 +25700,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-017', name: 'Onboarding email sequence — 3-step drip',
-      desc: '', type: 'chore', board: 'delivery', state: 'done', statusTag: 'Completed', customState: '',
+      desc: '', type: 'chore', board: 'delivery', state: 'done', statusTag: 'Completed',
       priority: 'low', assignee: 'ak', milestone: 'M1 — Discovery', sprint: 's3',
       estimate: 4, due: '2026-03-29', tags: ['PM', 'Growth'],
       flagged: false, flag: null, comments: [], timeLogs: [ L('ak', '2026-03-28', 3.5, '') ], subs: [], reviews: [],
@@ -25728,7 +25712,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-050', name: 'Client dashboard concept — three directions',
       desc: 'Three visual directions for the client-facing dashboard, to narrow to one in the next review.',
-      type: 'design', board: 'design', state: 'explore', statusTag: 'Not Started', customState: '',
+      type: 'design', board: 'design', state: 'working', statusTag: 'Not Started',
       priority: 'high', assignee: 'ch', milestone: 'M3 — GA', sprint: 's4',
       estimate: 16, due: '2026-04-17', tags: ['DESIGN', 'Client'],
       flagged: false, flag: null,
@@ -25739,7 +25723,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-051', name: 'Research: how PMs actually triage a blocked ticket',
       desc: 'Five interviews. Feeds the flag / attention design.',
-      type: 'research', board: 'design', state: 'critique', statusTag: 'Working', customState: 'Ready for handoff',
+      type: 'research', board: 'design', state: 'review', statusTag: 'Working',
       priority: 'medium', assignee: 'ak', milestone: 'M3 — GA', sprint: 's4',
       estimate: 12, due: '2026-04-15', tags: ['DESIGN', 'Research'],
       flagged: false, flag: null,
@@ -25748,7 +25732,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-052', name: 'Icon set refresh — 24px grid',
-      desc: '', type: 'design', board: 'design', state: 'brief', statusTag: 'Not Started', customState: '',
+      desc: '', type: 'design', board: 'design', state: 'notstarted', statusTag: 'Not Started',
       priority: 'low', assignee: 'ch', milestone: '', sprint: '',
       estimate: 6, due: '', tags: ['DESIGN', 'Design System'],
       flagged: false, flag: null, comments: [], timeLogs: [], subs: [], reviews: [],
@@ -25842,7 +25826,7 @@ function toggleSidebarCollapse(){
     var d = daysFromToday(e.due);
     return d !== null && d < 0;
   }
-  function isDone(e) { return col(e.board, e.state).status === 'Completed' || e.statusTag === 'Completed'; }
+  function isDone(e) { return e.statusTag === 'Completed'; }
 
   function svg(path, w) {
     return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="' + (w || 1.5) + '">' + path + '</svg>';
@@ -25898,7 +25882,7 @@ function toggleSidebarCollapse(){
     var f = efState.filters, t = efState.toggles;
     if (efState.search) {
       var q = efState.search.toLowerCase();
-      var hay = (e.id + ' ' + e.name + ' ' + (e.desc || '') + ' ' + (e.tags || []).join(' ') + ' ' + (e.customState || '') + ' ' + e.statusTag).toLowerCase();
+      var hay = (e.id + ' ' + e.name + ' ' + (e.desc || '') + ' ' + (e.tags || []).join(' ') + ' ' + e.statusTag).toLowerCase();
       if (hay.indexOf(q) === -1) return false;
     }
     if (f.assignee.length && f.assignee.indexOf(e.assignee || '_none') === -1) return false;
@@ -25932,11 +25916,6 @@ function toggleSidebarCollapse(){
   function statePill(e) {
     var c = col(e.board, e.state);
     return '<span class="ef-state-chip"><span class="ef-state-dot" style="background:' + c.color + '"></span>' + esc(c.name) + '</span>';
-  }
-  function customStatePill(e) {
-    if (!e.customState) return '';
-    var isBlock = /block/i.test(e.customState);
-    return '<span class="ef-pill ef-pill-cstate' + (isBlock ? '' : ' neutral') + '">' + esc(e.customState) + '</span>';
   }
   /* ── Exported Figma assets (node 13088:8512) ────────────────────────────────
      Path data is copied verbatim from the SVGs Figma exported, so the glyphs
@@ -26049,9 +26028,9 @@ function toggleSidebarCollapse(){
       h +=   '<span class="ef-cond-sep"></span>';
       h +=   '<span class="ef-cond" title="Bug">' + fig('bug') + '</span>';
     }
-    if (e.flagged || e.customState) {
+    if (e.flagged) {
       h +=   '<span class="ef-cond-sep"></span>';
-      h +=   '<span class="ef-cond" title="' + esc(flagTip || e.customState) + '">' + fig('warn') + '</span>';
+      h +=   '<span class="ef-cond" title="' + esc(flagTip) + '">' + fig('warn') + '</span>';
     }
     h +=   '</div>';
 
@@ -26118,7 +26097,7 @@ function toggleSidebarCollapse(){
          ((e.comments || []).length ? '<span class="ef-row-sub" title="Comments">' + svg(ICO.chat) + e.comments.length + '</span>' : '') +
          '</span>';
     h += '<span class="ef-row-cell">' + statePill(e) + '</span>';
-    h += '<span class="ef-row-cell ef-row-hide-sm">' + esc(e.statusTag) + (e.customState ? ' <span style="color:var(--text-muted)">· ' + esc(e.customState) + '</span>' : '') + '</span>';
+    h += '<span class="ef-row-cell ef-row-hide-sm">' + esc(e.statusTag) + '</span>';
     h += '<span class="ef-row-cell">' + priorityPill(e) + '</span>';
     h += '<span>' + avatar(e.assignee) + '</span>';
     h += '<span class="ef-row-cell ef-row-hide-sm">' + (e.milestone ? esc(e.milestone) : '—') + '</span>';
@@ -26149,24 +26128,20 @@ function toggleSidebarCollapse(){
     var b = board(efState.board), rows = filtered(), wrap = byId('efBoard'), h = '';
     b.cols.forEach(function (c) {
       var cards = rows.filter(function (e) { return e.state === c.id; });
-      var overWip = c.wip > 0 && cards.length > c.wip;
-      h += '<div class="ef-col' + (overWip ? ' over-wip' : '') + '" data-col="' + c.id + '">';
+      h += '<div class="ef-col" data-col="' + c.id + '">';
       h +=   '<div class="ef-col-hdr">';
       h +=     '<div class="ef-col-accent" style="background:' + c.color + '"></div>';
       h +=     '<div class="ef-col-row">';
       h +=       '<span class="ef-col-title"><span class="ef-state-dot" style="background:' + c.color + '"></span>' + esc(c.name) + '</span>';
-      h +=       '<span class="ef-col-cnt' + (overWip ? ' wip-over' : '') + '"' + (c.wip > 0 ? ' title="WIP limit ' + c.wip + '"' : '') + '>' + cards.length + (c.wip > 0 ? ' / ' + c.wip : '') + '</span>';
+      h +=       '<span class="ef-col-cnt">' + cards.length + '</span>';
       h +=       '<span class="ef-col-actions">';
       h +=         '<button class="ef-col-btn" onclick="efColMenu(event,\'' + c.id + '\')" title="Column actions">' + svg(ICO.dots) + '</button>';
       h +=         '<button class="ef-col-btn" onclick="efOpenForm(\'create\',null,\'' + c.id + '\')" title="Add an effort here">' + svg(ICO.plus, 2) + '</button>';
       h +=       '</span>';
       h +=     '</div>';
-      /* Column → status tag. Explicit, so nobody has to remember the convention. */
-      h +=     '<span class="ef-col-map' + (b.autoStatus ? '' : ' manual') + '" title="' +
-                 (b.autoStatus
-                   ? 'Efforts dropped here are tagged &quot;' + esc(c.status) + '&quot; automatically. Change the mapping in Board settings.'
-                   : 'This column means &quot;' + esc(c.status) + '&quot;, but status tags are set by hand on this board — they can drift. Turn on syncing in Board settings.') + '">' +
-                 svg(b.autoStatus ? ICO.sync : ICO.info) + 'Status <b>' + esc(c.status) + '</b>' +
+      /* The column is the status, so dropping a card here sets it. */
+      h +=     '<span class="ef-col-map" title="Efforts dropped here are set to &quot;' + esc(c.name) + '&quot;.">' +
+                 svg(ICO.sync) + 'Sets status <b>' + esc(c.name) + '</b>' +
                '</span>';
       h +=   '</div>';
       h +=   '<div class="ef-cards" data-drop="' + c.id + '">';
@@ -26179,7 +26154,7 @@ function toggleSidebarCollapse(){
     /* Adding a column is a board change, so it routes through board settings. */
     h += '<div class="ef-col" style="background:transparent;border:1px dashed var(--border-strong);width:210px;min-width:210px">' +
            '<div class="ef-col-add" style="margin:10px 8px" onclick="efOpenBoardModal(\'edit\')">' + svg(ICO.plus, 2) + 'Add column</div>' +
-           '<div style="font-size:var(--fs-xs);color:var(--text-muted);padding:0 14px 14px;line-height:var(--lh-base)">Columns and their status tags are managed in <b style="color:var(--text-secondary)">Board settings</b>.</div>' +
+           '<div style="font-size:var(--fs-xs);color:var(--text-muted);padding:0 14px 14px;line-height:var(--lh-base)">A column is a status. Choose which ones this board shows in <b style="color:var(--text-secondary)">Board settings</b>.</div>' +
          '</div>';
     wrap.innerHTML = h;
     wireDrag();
@@ -26187,13 +26162,12 @@ function toggleSidebarCollapse(){
 
   /* ══ GROUPED ══════════════════════════════════════════════════════════════ */
   var GROUP_DEFS = {
-    state:       { label: 'Column',       key: function (e) { return e.state; },            name: function (k) { return col(efState.board, k).name; }, color: function (k) { return col(efState.board, k).color; }, order: function () { return board(efState.board).cols.map(function (c) { return c.id; }); } },
+    state:       { label: 'Status',       key: function (e) { return e.state; },            name: function (k) { return col(efState.board, k).name; }, color: function (k) { return col(efState.board, k).color; }, order: function () { return board(efState.board).cols.map(function (c) { return c.id; }); } },
     assignee:    { label: 'Assignee',     key: function (e) { return e.assignee || '_none'; }, name: function (k) { return k === '_none' ? 'Unassigned' : person(k).name; }, color: function (k) { return k === '_none' ? '#cbd5e1' : person(k).fg; } },
     priority:    { label: 'Priority',     key: function (e) { return e.priority; },          name: function (k) { return prioOf(k).name; }, color: function (k) { return EF_PRIO_ACCENT[k]; }, order: function () { return EF_PRIOS.map(function (p) { return p.id; }); } },
     type:        { label: 'Type',         key: function (e) { return e.type; },              name: function (k) { return typeOf(k).name; }, color: function (k) { return typeOf(k).color; }, order: function () { return EF_TYPES.map(function (t) { return t.id; }); } },
     milestone:   { label: 'Milestone',    key: function (e) { return e.milestone || '_none'; }, name: function (k) { return k === '_none' ? 'No milestone' : k; }, color: function () { return '#3b5bdb'; } },
-    sprint:      { label: 'Sprint',       key: function (e) { return e.sprint || '_none'; }, name: function (k) { return k === '_none' ? 'Backlog' : (sprint(k) ? sprint(k).name : k); }, color: function () { return '#8b5cf6'; } },
-    customState: { label: 'Custom state', key: function (e) { return e.customState || '_none'; }, name: function (k) { return k === '_none' ? 'No custom state' : k; }, color: function (k) { return /block/i.test(k) ? '#dc2626' : '#94a3b8'; } }
+    sprint:      { label: 'Sprint',       key: function (e) { return e.sprint || '_none'; }, name: function (k) { return k === '_none' ? 'Backlog' : (sprint(k) ? sprint(k).name : k); }, color: function () { return '#8b5cf6'; } }
   };
 
   function renderGrouped() {
@@ -26312,7 +26286,7 @@ function toggleSidebarCollapse(){
                  '<span class="ef-group-swatch" style="background:' + c.color + '"></span>' +
                  '<span class="ef-group-name">' + esc(c.name) + '</span>' +
                  '<span class="ef-group-cnt">' + inCol.length + '</span>' +
-                 '<span class="ef-group-stats"><span>Status tag <b>' + esc(c.status) + '</b></span>' +
+                 '<span class="ef-group-stats"><span>Status <b>' + esc(c.name) + '</b></span>' +
                  '<span>Logged <b>' + fmtShort(cLg) + '</b></span><span>Est <b>' + (cEst ? fmtShort(cEst) : '—') + '</b></span>' +
                  '<button class="ef-group-jump" onclick="event.stopPropagation();efJumpToKanban(\'' + c.id + '\')">' + svg(ICO.arrow) + 'Open on board</button></span>' +
                '</div>' +
@@ -26489,18 +26463,10 @@ function toggleSidebarCollapse(){
     var b = board(e.board), from = col(e.board, e.state), to = col(e.board, colId);
     var prev = { state: e.state, statusTag: e.statusTag };
     e.state = colId;
-    var msg = '<b>' + e.id + '</b> moved to <b>' + esc(to.name) + '</b>';
-    if (b.autoStatus && e.statusTag !== to.status) {
-      e.statusTag = to.status;
-      msg += ' · status tag set to <b>' + esc(to.status) + '</b>';
-      pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span> · status tag set to <b>' + esc(to.status) + '</b>');
-    } else {
-      pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>' +
-        (b.autoStatus ? '' : ' · status tag left as <b>' + esc(e.statusTag) + '</b>'));
-      if (!b.autoStatus && e.statusTag !== to.status) {
-        msg += ' · status tag still <b>' + esc(e.statusTag) + '</b>';
-      }
-    }
+    /* Drag and drop IS the status change — there is nothing to keep in step. */
+    e.statusTag = to.name;
+    var msg = '<b>' + e.id + '</b> is now <b>' + esc(to.name) + '</b>';
+    pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>');
     renderAll();
     toast(msg, 'Undo', function () {
       e.state = prev.state; e.statusTag = prev.statusTag;
@@ -26648,11 +26614,19 @@ function toggleSidebarCollapse(){
     }
   });
 
+  /* statusTag is derived from the column, never stored independently. Doing
+     this once at load means the seed data cannot disagree with itself. */
+  EF_DATA.forEach(function (e) {
+    var m = EF_STATUS_BY_ID[e.state];
+    if (m) e.statusTag = m.name;
+  });
+
   /* Expose internals the rest of the module (next script block) needs */
   window.__EF = {
     EF_DATA: EF_DATA, EF_BOARDS: EF_BOARDS, EF_PEOPLE: EF_PEOPLE, EF_TYPES: EF_TYPES,
     EF_PRIOS: EF_PRIOS, EF_MILESTONES: EF_MILESTONES, EF_SPRINTS: EF_SPRINTS,
-    EF_CUSTOM_STATES: EF_CUSTOM_STATES, EF_STATUS_TAGS: EF_STATUS_TAGS,
+    EF_STATUS_META: EF_STATUS_META, EF_STATUS_TAGS: EF_STATUS_TAGS,
+    EF_BOARD_COLS: efBoardCols,
     EF_TODAY: EF_TODAY, EF_ME: EF_ME, EF_PRIO_ACCENT: EF_PRIO_ACCENT, ICO: ICO,
     state: efState,
     esc: esc, byId: byId, svg: svg, avatar: avatar, toast: toast,
@@ -26689,7 +26663,8 @@ function toggleSidebarCollapse(){
   var EF = window.__EF;
   var D = EF.EF_DATA, BOARDS = EF.EF_BOARDS, PEOPLE = EF.EF_PEOPLE, TYPES = EF.EF_TYPES,
       PRIOS = EF.EF_PRIOS, MILESTONES = EF.EF_MILESTONES, SPRINTS = EF.EF_SPRINTS,
-      CUSTOM = EF.EF_CUSTOM_STATES, STATUS_TAGS = EF.EF_STATUS_TAGS, ICO = EF.ICO;
+      STATUS_TAGS = EF.EF_STATUS_TAGS, STATUS_META = EF.EF_STATUS_META,
+      EF_BOARD_COLS = EF.EF_BOARD_COLS, ICO = EF.ICO;
   var esc = EF.esc, byId = EF.byId, svg = EF.svg, avatar = EF.avatar, toast = EF.toast,
       effort = EF.effort, board = EF.board, col = EF.col, person = EF.person,
       typeOf = EF.typeOf, prioOf = EF.prioOf, sprint = EF.sprint,
@@ -26767,10 +26742,6 @@ function toggleSidebarCollapse(){
     h +=     '<span class="ef-pill" style="background:' + t.color + '18;color:' + t.color + ';border:1px solid ' + t.color + '40">' + t.name + '</span>';
     h +=     EF.statePill(e);
     h +=     '<span class="ed2-meta-lbl">status</span><span class="ef-pill ef-pill-tag">' + esc(e.statusTag) + '</span>';
-    if (e.customState) h += '<span class="ed2-meta-sep">·</span>' + (function () {
-      var isBlock = /block/i.test(e.customState);
-      return '<span class="ef-pill ef-pill-cstate' + (isBlock ? '' : ' neutral') + '">' + esc(e.customState) + '</span>';
-    })();
     h +=     '<span class="ed2-meta-sep">·</span>' + EF.priorityPill(e);
     h +=     '<span class="ed2-meta-sep">·</span><span class="ed2-assignee">' + avatar(e.assignee) + (e.assignee ? esc(person(e.assignee).name) : 'Unassigned') + '</span>';
     if (e.due) h += '<span class="ed2-meta-item' + (isOverdue(e) ? ' overdue' : '') + '">' + svg(ICO.cal) + fmtDateFull(e.due) + (isOverdue(e) ? ' · overdue' : '') + '</span>';
@@ -26922,18 +26893,8 @@ function toggleSidebarCollapse(){
     h +=       '<div><div class="ed2-rail-lbl">State (column)</div><select class="ed2-rail-select" onchange="efSetField(\'' + e.id + '\',\'state\',this.value)">' +
                  b.cols.map(function (cc) { return '<option value="' + cc.id + '"' + (cc.id === e.state ? ' selected' : '') + '>' + esc(cc.name) + '</option>'; }).join('') + '</select></div>';
     h +=     '</div>';
-    h +=     '<div class="ed2-rail-field"><div class="ed2-rail-lbl">Status tag' + (b.autoStatus ? ' <span style="color:var(--accent)">· synced</span>' : '') + '</div>' +
-               '<select class="ed2-rail-select" ' + (b.autoStatus ? 'disabled title="This board keeps the status tag in step with the column."' : '') +
-               ' onchange="efSetField(\'' + e.id + '\',\'statusTag\',this.value)">' +
-               STATUS_TAGS.map(function (s) { return '<option value="' + esc(s) + '"' + (s === e.statusTag ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></div>';
-    h +=     '<div class="ed2-auto' + (b.autoStatus ? ' on' : '') + '">' + svg(b.autoStatus ? ICO.sync : ICO.info) +
-               '<span>' + (b.autoStatus
-                 ? '<b>' + esc(b.name) + '</b> sets the status tag from the column — moving this card to <b>' + esc(c.name) + '</b> means <b>' + esc(c.status) + '</b>.'
-                 : '<b>' + esc(b.name) + '</b> uses manual status tags, so they can drift from the column. <span style="text-decoration:underline;cursor:pointer" onclick="efOpenBoardModal(\'edit\')">Turn on syncing</span>.') +
-               '</span></div>';
-    h +=     '<div class="ed2-rail-field" style="margin-top:9px"><div class="ed2-rail-lbl">Custom state</div>' +
-               '<select class="ed2-rail-select" onchange="efSetField(\'' + e.id + '\',\'customState\',this.value)">' +
-               CUSTOM.map(function (s) { return '<option value="' + esc(s) + '"' + (s === (e.customState || '') ? ' selected' : '') + '>' + (s ? esc(s) : '— none —') + '</option>'; }).join('') + '</select></div>';
+    h +=     '<div class="ed2-auto on">' + svg(ICO.sync) +
+               '<span>The column <b>is</b> the status. Moving this card on <b>' + esc(b.name) + '</b> sets it — right now it reads <b>' + esc(c.name) + '</b>.</span></div>';
     h +=   '</div>';
 
     h +=   '<div class="ed2-rail-div"></div>';
@@ -27049,13 +27010,14 @@ function toggleSidebarCollapse(){
     var b = board(e.board);
     if (field === 'estimate') { value = parseDur(value); }
     if (field === 'board') {
-      /* Moving boards means the old column id is meaningless — land on the
-         column whose status tag matches, else the first column. */
+      /* Columns are statuses, so the effort keeps its status across boards —
+         unless the new board does not show that status, in which case it
+         lands in the first column and the status follows. */
       var nb = board(value), match = null;
-      nb.cols.forEach(function (cc) { if (!match && cc.status === e.statusTag) match = cc; });
+      nb.cols.forEach(function (cc) { if (!match && cc.id === e.state) match = cc; });
       e.board = value;
       e.state = (match || nb.cols[0]).id;
-      if (nb.autoStatus) e.statusTag = col(e.board, e.state).status;
+      e.statusTag = col(e.board, e.state).name;
       pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this to the <b>' + esc(nb.name) + '</b> board, column <span class="mono">' + esc(col(e.board, e.state).name) + '</span>');
       renderAll(); toast('<b>' + e.id + '</b> moved to <b>' + esc(nb.name) + '</b>');
       return;
@@ -27063,13 +27025,12 @@ function toggleSidebarCollapse(){
     if (field === 'state') {
       var to = col(e.board, value), from = col(e.board, e.state);
       e.state = value;
-      var extra = '';
-      if (b.autoStatus && e.statusTag !== to.status) { e.statusTag = to.status; extra = ' · status tag set to <b>' + esc(to.status) + '</b>'; }
-      pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>' + extra);
-      renderAll(); toast('<b>' + e.id + '</b> → <b>' + esc(to.name) + '</b>' + extra);
+      e.statusTag = to.name;
+      pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>');
+      renderAll(); toast('<b>' + e.id + '</b> is now <b>' + esc(to.name) + '</b>');
       return;
     }
-    var LBL = { statusTag: 'status tag', customState: 'custom state', priority: 'priority', type: 'type', milestone: 'milestone', sprint: 'sprint', assignee: 'assignee', due: 'due date', estimate: 'estimate' };
+    var LBL = { statusTag: 'status', priority: 'priority', type: 'type', milestone: 'milestone', sprint: 'sprint', assignee: 'assignee', due: 'due date', estimate: 'estimate' };
     e[field] = value;
     var shown = field === 'estimate' ? (value ? fmtDur(value) : 'none')
               : field === 'assignee' ? (value ? person(value).name : 'unassigned')
@@ -27196,7 +27157,7 @@ function toggleSidebarCollapse(){
       if (c.id === e.state) return;
       h += '<div class="ef-menu-item" onclick="closeEfCtx();efSetField(\'' + id + '\',\'state\',\'' + c.id + '\')">' +
              '<span class="ef-state-dot" style="background:' + c.color + '"></span>' + esc(c.name) +
-             '<span class="ef-menu-hint">' + esc(c.status) + '</span></div>';
+             '</div>';
     });
     h += '<div class="ef-menu-sep"></div>';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efDuplicate(\'' + id + '\')">' + svg(ICO.copy) + 'Duplicate</div>';
@@ -27210,7 +27171,7 @@ function toggleSidebarCollapse(){
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efJumpToGrouped(\'' + colId + '\')">' + svg(ICO.arrow) + 'Open in Grouped view</div>';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efToggleFilter(\'state\',\'' + colId + '\')">' + svg(ICO.info) + 'Filter to this column only</div>';
     h += '<div class="ef-menu-sep"></div>';
-    h += '<div class="ef-menu-item" onclick="closeEfCtx();efOpenBoardModal(\'edit\')">' + svg(ICO.edit) + 'Rename / remap column<span class="ef-menu-hint">' + esc(c.status) + '</span></div>';
+    h += '<div class="ef-menu-item" onclick="closeEfCtx();efOpenBoardModal(\'edit\')">' + svg(ICO.edit) + 'Board settings<span class="ef-menu-hint">' + esc(c.name) + '</span></div>';
     openCtxMenu(ev, h);
   };
   window.closeEfCtx = closeCtx;
@@ -27268,7 +27229,7 @@ function toggleSidebarCollapse(){
     byId('eflComment').value = e.flagged && e.flag ? e.flag.reason : '';
     byId('eflComment').classList.remove('err');
     byId('eflErr').classList.remove('show');
-    byId('eflAlsoBlock').checked = /block/i.test(e.customState || '');
+    byId('eflAlsoBlock').checked = e.statusTag === 'Blocked';
     byId('eflTitle').textContent = e.flagged ? 'Update this flag' : 'Flag this effort';
     byId('eflSubtitle').textContent = e.flagged ? 'Change what the team should act on, or clear the flag' : 'Highlight it for the team and say what needs attention';
     byId('eflConfirmBtn').textContent = e.flagged ? 'Save flag' : 'Add flag';
@@ -27298,32 +27259,33 @@ function toggleSidebarCollapse(){
       return;
     }
     var wasFlagged = e.flagged;
-    var prev = { flagged: e.flagged, flag: e.flag, customState: e.customState, statusTag: e.statusTag };
+    var prev = { flagged: e.flagged, flag: e.flag, state: e.state, statusTag: e.statusTag };
     e.flagged = true;
     e.flag = { by: EF.EF_ME, at: EF.EF_TODAY + ' 09:00', reason: txt };
     e.comments = e.comments || [];
     e.comments.push({ who: EF.EF_ME, when: EF.EF_TODAY + ' 09:00', text: txt, kind: 'flag' });
-    if (byId('eflAlsoBlock').checked) {
-      e.customState = 'Blocked';
-      if (!board(e.board).autoStatus) e.statusTag = 'Blocked';
-    } else if (/block/i.test(prev.customState || '')) {
-      e.customState = '';
+    /* Blocked is a status, so this moves the card rather than tagging it. */
+    if (byId('eflAlsoBlock').checked && e.statusTag !== 'Blocked') {
+      var bc = col(e.board, 'blocked');
+      if (bc) { e.state = 'blocked'; e.statusTag = 'Blocked'; }
+    } else if (!byId('eflAlsoBlock').checked && e.statusTag === 'Blocked') {
+      e.state = 'working'; e.statusTag = 'Working';
     }
     pushHistory(e, 'flag', '<b>' + esc(meName()) + '</b> ' + (wasFlagged ? 'updated the flag on this effort' : 'flagged this effort for attention'));
     window.efCloseFlag();
     renderAll();
-    toast('<b>' + e.id + '</b> flagged for attention' + (byId('eflAlsoBlock') && e.customState === 'Blocked' ? ' and marked Blocked' : ''),
+    toast('<b>' + e.id + '</b> flagged for attention' + (e.statusTag === 'Blocked' ? ' and moved to Blocked' : ''),
       wasFlagged ? null : 'Undo',
       wasFlagged ? null : function () {
         e.flagged = prev.flagged; e.flag = prev.flag;
-        e.customState = prev.customState; e.statusTag = prev.statusTag;
+        e.state = prev.state; e.statusTag = prev.statusTag;
         e.comments.pop(); e.history.shift();
         renderAll();
       });
   };
   window.efRemoveFlag = function () {
     var e = effort(flagTarget); if (!e) return;
-    var prev = { flag: e.flag, customState: e.customState };
+    var prev = { flag: e.flag };
     e.flagged = false; e.flag = null;
     pushHistory(e, 'flag', '<b>' + esc(meName()) + '</b> cleared the flag');
     window.efCloseFlag();
@@ -27434,7 +27396,7 @@ function toggleSidebarCollapse(){
     byId('nefName').classList.remove('err');
     byId('nefNewBoardForm').classList.remove('open');
 
-    /* Boards / milestones / sprints / custom states */
+    /* Boards / milestones / sprints */
     byId('nefBoard').innerHTML = BOARDS.map(function (bb) {
       return '<option value="' + bb.id + '"' + (bb.id === bId ? ' selected' : '') + '>' + esc(bb.name) + '</option>';
     }).join('') + '<option value="__new">+ Create new board…</option>';
@@ -27444,9 +27406,6 @@ function toggleSidebarCollapse(){
     byId('nefSprint').innerHTML = '<option value="">— backlog —</option>' + SPRINTS.map(function (s) {
       var sel = e ? e.sprint === s.id : (EF.state.view === 'sprint' && EF.state.sprint === s.id);
       return '<option value="' + s.id + '"' + (sel ? ' selected' : '') + '>' + esc(s.name) + ' · ' + fmtDate(s.start) + '–' + fmtDate(s.end) + '</option>';
-    }).join('');
-    byId('nefCustomState').innerHTML = CUSTOM.map(function (s) {
-      return '<option value="' + esc(s) + '"' + (e && (e.customState || '') === s ? ' selected' : '') + '>' + (s ? esc(s) : '— none —') + '</option>';
     }).join('');
     fillStates(bId, e ? e.state : (presetCol || board(bId).cols[0].id));
 
@@ -27527,42 +27486,45 @@ function toggleSidebarCollapse(){
     var PALETTE = ['#9da8b8', '#3b82f6', '#8b5cf6', '#f59e0b', '#10b981', '#0891b2', '#db2777'];
     var GUESS = [
       [/^(back)?log|to ?do|brief|new|idea/i, 'Not Started'],
-      [/progress|doing|active|explor|build|dev/i, 'Working'],
-      [/review|critique|approv/i, 'In Review'],
-      [/qa|test|verif/i, 'In QA'],
-      [/block|hold|wait/i, 'Blocked'],
-      [/done|complete|ship|handoff|live/i, 'Completed']
+      [/progress|doing|active|explor|build|dev/i, 'working'],
+      [/review|critique|approv/i, 'review'],
+      [/qa|test|verif/i, 'qa'],
+      [/hold|wait|park/i, 'onhold'],
+      [/block/i, 'blocked'],
+      [/cancel|dropp/i, 'cancelled'],
+      [/done|complete|ship|handoff|live/i, 'done']
     ];
     var nb = {
       id: 'b' + (BOARDS.length + 1) + '-' + Date.now().toString(36),
-      name: name, desc: '', autoStatus: true,
-      cols: colNames.map(function (cn, i) {
-        var status = 'Not Started';
-        for (var g = 0; g < GUESS.length; g++) if (GUESS[g][0].test(cn)) { status = GUESS[g][1]; break; }
-        if (i === colNames.length - 1 && status === 'Not Started') status = 'Completed';
-        return { id: 'c' + i + '-' + Math.random().toString(36).slice(2, 6), name: cn, color: PALETTE[i % PALETTE.length], status: status, wip: 0 };
-      })
+      name: name, desc: '',
+      /* Typed column names are read as statuses — a board cannot invent one. */
+      states: (function () {
+        var out = [];
+        colNames.forEach(function (cn) {
+          var sid = 'notstarted';
+          for (var g = 0; g < GUESS.length; g++) if (GUESS[g][0].test(cn)) { sid = GUESS[g][1]; break; }
+          if (out.indexOf(sid) === -1) out.push(sid);
+        });
+        if (out.indexOf('notstarted') === -1) out.unshift('notstarted');
+        if (out.indexOf('done') === -1) out.push('done');
+        return out;
+      })()
     };
+    nb.cols = EF_BOARD_COLS(nb);
     BOARDS.push(nb);
     return nb;
   }
 
-  /* The status-tag field mirrors the column when the board syncs (and is locked
-     so it can't be set to something the board will immediately overwrite), and
-     is freely editable when the board is manual. */
-  function syncStatusField(keepValue) {
+  /* The status field only ever echoes the chosen column, because they are the
+     same thing. It stays in the form so the value is visible before saving. */
+  function syncStatusField() {
     var bId = byId('nefBoard').value;
     if (bId === '__new') return;
-    var b = board(bId), c = col(bId, byId('nefState').value), sel = byId('nefStatusTag');
-    var want = b.autoStatus ? c.status : (keepValue || sel.value || c.status);
-    sel.innerHTML = STATUS_TAGS.map(function (s) {
-      return '<option value="' + esc(s) + '"' + (s === want ? ' selected' : '') + '>' + esc(s) + '</option>';
-    }).join('');
-    sel.disabled = b.autoStatus;
-    sel.title = b.autoStatus ? 'This board keeps the status tag in step with the column.' : '';
-    byId('nefStatusHint').innerHTML = b.autoStatus
-      ? 'Set from the <b>' + esc(c.name) + '</b> column because this board syncs status tags.'
-      : 'The shared vocabulary other teams and reports read. This board does not sync it for you.';
+    var c = col(bId, byId('nefState').value), sel = byId('nefStatusTag');
+    sel.innerHTML = '<option value="' + esc(c.name) + '" selected>' + esc(c.name) + '</option>';
+    sel.disabled = true;
+    sel.title = 'The column is the status.';
+    byId('nefStatusHint').innerHTML = 'Set by the <b>' + esc(c.name) + '</b> column, and it moves with the card.';
   }
 
   function renderAutoNote() {
@@ -27570,13 +27532,8 @@ function toggleSidebarCollapse(){
     var bId = byId('nefBoard').value;
     if (bId === '__new') { byId('nefAutoNote').innerHTML = ''; return; }
     var b = board(bId), c = col(bId, byId('nefState').value);
-    var el = byId('nefAutoNote');
-    el.classList.toggle('manual', !b.autoStatus);
-    el.innerHTML = svg(b.autoStatus ? ICO.sync : ICO.info) +
-      (b.autoStatus
-        ? '<span>Status tag will be set to <b>' + esc(c.status) + '</b> and kept in step whenever this effort moves between columns on <b>' + esc(b.name) + '</b>.</span>'
-        : '<span>Status tag will start as <b>' + esc(c.status) + '</b> but <b>' + esc(b.name) + '</b> does not sync it — you will need to update it by hand when the effort moves. ' +
-          '<span style="text-decoration:underline;cursor:pointer" onclick="efCloseForm();efOpenBoardModal(\'edit\')">Turn on syncing</span>.</span>');
+    byId('nefAutoNote').innerHTML = svg(ICO.sync) +
+      '<span>This effort will be <b>' + esc(c.name) + '</b>, and dragging it between columns on <b>' + esc(b.name) + '</b> changes that.</span>';
   }
 
   function renderTypeSeg() {
@@ -27685,10 +27642,7 @@ function toggleSidebarCollapse(){
       if (e.priority !== formPrio) { changes.push('priority'); e.priority = formPrio; }
       if (e.board !== bId) { changes.push('board'); e.board = bId; }
       if (e.state !== stateId) { changes.push('column'); e.state = stateId; }
-      var wantTag = b.autoStatus ? c.status : byId('nefStatusTag').value;
-      if (e.statusTag !== wantTag) { changes.push('status tag'); e.statusTag = wantTag; }
-      var cs = byId('nefCustomState').value;
-      if ((e.customState || '') !== cs) { changes.push('custom state'); e.customState = cs; }
+      if (e.statusTag !== c.name) { changes.push('status'); e.statusTag = c.name; }
       var ms = byId('nefMilestone').value;
       if ((e.milestone || '') !== ms) { changes.push('milestone'); e.milestone = ms; }
       var sp = byId('nefSprint').value;
@@ -27714,17 +27668,17 @@ function toggleSidebarCollapse(){
     /* Create */
     var id = nextId();
     var startLog = parseDur(byId('nefStartLog').value);
-    var newTag = b.autoStatus ? c.status : byId('nefStatusTag').value;
+    var newTag = c.name;
     var ne = {
       id: id, name: name, desc: byId('nefDesc').value.trim(),
       type: formType, board: bId, state: stateId, statusTag: newTag,
-      customState: byId('nefCustomState').value, priority: formPrio,
+      priority: formPrio,
       assignee: formPerson, milestone: byId('nefMilestone').value, sprint: byId('nefSprint').value,
       estimate: parseDur(byId('nefEstimate').value), due: byId('nefDue').value,
       tags: formTags.slice(), flagged: false, flag: null,
       comments: [], timeLogs: [], reviews: [],
       subs: subs.map(function (s, i) { return { id: id + '-' + (i + 1), name: s.name.trim(), est: s.est, done: false }; }),
-      history: [{ kind: 'create', text: '<b>' + esc(meName()) + '</b> created this effort in <span class="mono">' + esc(c.name) + '</span> · status tag <b>' + esc(newTag) + '</b>', when: EF.EF_TODAY + ' 09:00' }]
+      history: [{ kind: 'create', text: '<b>' + esc(meName()) + '</b> created this effort in <span class="mono">' + esc(c.name) + '</span>', when: EF.EF_TODAY + ' 09:00' }]
     };
     if (startLog) {
       ne.timeLogs.push({ who: EF.EF_ME, date: EF.EF_TODAY, hours: startLog, note: 'Logged on create' });
@@ -27749,19 +27703,13 @@ function toggleSidebarCollapse(){
     byId('efActionsMenu').classList.remove('open');
     bdMode = mode;
     if (mode === 'create') {
-      bdDraft = {
-        id: null, name: '', desc: '', autoStatus: true,
-        cols: [
-          { id: 'n1', name: 'To Do', color: '#9da8b8', status: 'Not Started', wip: 0 },
-          { id: 'n2', name: 'In Progress', color: '#3b82f6', status: 'Working', wip: 4 },
-          { id: 'n3', name: 'Review', color: '#8b5cf6', status: 'In Review', wip: 3 },
-          { id: 'n4', name: 'Done', color: '#10b981', status: 'Completed', wip: 0 }
-        ]
-      };
+      bdDraft = { id: null, name: '', desc: '',
+                  states: ['notstarted', 'working', 'blocked', 'review', 'done'] };
       byId('ebdTitle').textContent = 'New board';
       byId('ebdSaveBtn').textContent = 'Create board';
     } else {
-      bdDraft = JSON.parse(JSON.stringify(board(EF.state.board)));
+      var _live = board(EF.state.board);
+      bdDraft = { id: _live.id, name: _live.name, desc: _live.desc, states: _live.states.slice() };
       byId('ebdTitle').textContent = 'Board settings — ' + bdDraft.name;
       byId('ebdSaveBtn').textContent = 'Save board';
     }
@@ -27772,115 +27720,69 @@ function toggleSidebarCollapse(){
     setTimeout(function () { byId(mode === 'create' ? 'ebdName' : 'ebdName').focus(); }, 50);
   };
   window.efCloseBoardModal = function () { byId('ebdOverlay').classList.remove('open'); bdDraft = null; };
-  window.efToggleBoardAuto = function () { bdDraft.autoStatus = !bdDraft.autoStatus; renderBoardModal(); };
-  window.efBdSetCol = function (i, key, v) {
-    if (key === 'wip') v = Math.max(0, parseInt(v, 10) || 0);
-    bdDraft.cols[i][key] = v;
-    if (key === 'status') renderBoardModal();
-  };
-  window.efBdCycleColor = function (i) {
-    var PALETTE = ['#9da8b8', '#3b82f6', '#8b5cf6', '#f59e0b', '#10b981', '#0891b2', '#db2777', '#dc2626'];
-    var cur = PALETTE.indexOf(bdDraft.cols[i].color);
-    bdDraft.cols[i].color = PALETTE[(cur + 1) % PALETTE.length];
+  window.efBdMoveCol = function (i, delta) {
+    var j = i + delta;
+    if (j < 0 || j >= bdDraft.states.length) return;
+    var tmp = bdDraft.states[i];
+    bdDraft.states[i] = bdDraft.states[j];
+    bdDraft.states[j] = tmp;
     renderBoardModal();
   };
-  window.efAddBoardColumn = function () {
-    bdDraft.cols.push({ id: 'n' + Date.now().toString(36), name: 'New column', color: '#94a3b8', status: 'Not Started', wip: 0 });
+  window.efAddBoardColumn = function (sid) {
+    if (bdDraft.states.indexOf(sid) === -1) bdDraft.states.push(sid);
     renderBoardModal();
   };
   window.efRemoveBoardColumn = function (i) {
-    if (bdDraft.cols.length <= 2) { toast('A board needs at least two columns'); return; }
-    var c = bdDraft.cols[i];
-    var used = bdMode === 'edit' ? D.filter(function (e) { return e.board === bdDraft.id && e.state === c.id; }).length : 0;
-    if (used && !confirm(used + ' effort' + (used === 1 ? '' : 's') + ' sit in “' + c.name + '”. Removing the column moves them to “' + bdDraft.cols[0].name + '”. Continue?')) return;
-    bdDraft.cols.splice(i, 1);
+    if (bdDraft.states.length <= 2) { toast('A board needs at least two columns'); return; }
+    var sid = bdDraft.states[i], meta = STATUS_BY_ID(sid);
+    var used = bdMode === 'edit' ? D.filter(function (e) { return e.board === bdDraft.id && e.state === sid; }).length : 0;
+    var fall = STATUS_BY_ID(bdDraft.states[i === 0 ? 1 : 0]);
+    if (used && !confirm(used + ' effort' + (used === 1 ? '' : 's') + ' are ' + meta.name + '. Removing the column makes them ' + fall.name + '. Continue?')) return;
+    bdDraft.states.splice(i, 1);
     renderBoardModal();
   };
+  function STATUS_BY_ID(id) {
+    var m = null;
+    STATUS_META.forEach(function (x) { if (x.id === id) m = x; });
+    return m;
+  }
 
   function renderBoardModal() {
-    byId('ebdAutoSwitch').classList.toggle('on', bdDraft.autoStatus);
-    byId('ebdAutoSwitch').setAttribute('aria-checked', bdDraft.autoStatus);
-    byId('ebdAutoWrap').classList.toggle('off', !bdDraft.autoStatus);
-    byId('ebdAutoSub').innerHTML = bdDraft.autoStatus
-      ? 'When an effort is dragged between columns, its status tag is updated to the tag mapped below. This is what stops board position and status tag from drifting apart.'
-      : 'Status tags are set by hand on this board. Board position and status tag will drift apart over time — most teams that report “the tags never match the board” have this off.';
-
-    byId('ebdCols').innerHTML = bdDraft.cols.map(function (c, i) {
-      var count = bdMode === 'edit' ? D.filter(function (e) { return e.board === bdDraft.id && e.state === c.id; }).length : 0;
+    byId('ebdCols').innerHTML = bdDraft.states.map(function (sid, i) {
+      var c = STATUS_BY_ID(sid);
+      var count = bdMode === 'edit' ? D.filter(function (e) { return e.board === bdDraft.id && e.state === sid; }).length : 0;
       return '<div class="ebd-col">' +
-        '<span class="ebd-col-grip" title="Drag to reorder">' + svg(ICO.grip) + '</span>' +
-        '<span class="ebd-col-name">' +
-          '<button class="ebd-swatch" style="background:' + c.color + '" onclick="efBdCycleColor(' + i + ')" title="Change colour"></button>' +
-          '<input class="ebd-mini-input" value="' + esc(c.name) + '" oninput="efBdSetCol(' + i + ',\'name\',this.value)">' +
+        '<span class="ebd-col-ord">' +
+          '<button class="ebd-ord-btn" onclick="efBdMoveCol(' + i + ',-1)"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move up">&#9650;</button>' +
+          '<button class="ebd-ord-btn" onclick="efBdMoveCol(' + i + ',1)"' + (i === bdDraft.states.length - 1 ? ' disabled' : '') + ' aria-label="Move down">&#9660;</button>' +
         '</span>' +
-        '<span class="ebd-col-arrow" title="means">' + svg(ICO.arrow) + '</span>' +
-        '<span><select class="ebd-mini-select" onchange="efBdSetCol(' + i + ',\'status\',this.value)">' +
-          STATUS_TAGS.map(function (s) { return '<option value="' + esc(s) + '"' + (s === c.status ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') +
-        '</select></span>' +
-        '<span class="ebd-wip"><input class="ebd-mini-input" style="text-align:center" value="' + (c.wip || '') + '" placeholder="—" onchange="efBdSetCol(' + i + ',\'wip\',this.value)" title="0 or blank = no limit"></span>' +
-        '<button class="nef-sub-rm" onclick="efRemoveBoardColumn(' + i + ')" title="' + (count ? count + ' effort(s) here' : 'Remove column') + '">' + svg(ICO.trash) + '</button>' +
+        '<span class="ebd-col-name">' +
+          '<span class="ebd-swatch fixed" style="background:' + c.color + '"></span>' +
+          '<b>' + esc(c.name) + '</b>' +
+        '</span>' +
+        '<span class="ebd-col-count">' + (count ? count + ' effort' + (count === 1 ? '' : 's') : '—') + '</span>' +
+        '<button class="nef-sub-rm" onclick="efRemoveBoardColumn(' + i + ')" title="Remove column">' + svg(ICO.trash) + '</button>' +
       '</div>';
     }).join('');
 
-    /* Duplicate mappings are a real source of confusion — call them out */
-    var seen = {}, dupes = [];
-    bdDraft.cols.forEach(function (c) {
-      if (seen[c.status]) { if (dupes.indexOf(c.status) === -1) dupes.push(c.status); }
-      seen[c.status] = true;
-    });
-    var warn = '';
-    if (dupes.length) {
-      warn += '<div class="ebd-mismatch">' + svg(ICO.warn) +
-        '<span><b>' + dupes.map(esc).join(', ') + '</b> ' + (dupes.length === 1 ? 'is' : 'are') + ' mapped to more than one column. ' +
-        'That is allowed, but reporting will not be able to tell those columns apart.</span></div>';
-    }
-    /* Live count of efforts whose status tag no longer matches their column */
-    if (bdMode === 'edit') {
-      var drift = D.filter(function (e) {
-        if (e.board !== bdDraft.id) return false;
-        var c = null;
-        bdDraft.cols.forEach(function (cc) { if (cc.id === e.state) c = cc; });
-        return c && e.statusTag !== c.status;
-      });
-      if (drift.length) {
-        warn += '<div class="ebd-mismatch">' + svg(ICO.warn) +
-          '<span><b>' + drift.length + ' effort' + (drift.length === 1 ? '' : 's') + '</b> currently carry a status tag that does not match the column they sit in — ' +
-          drift.slice(0, 3).map(function (e) { return '<b>' + e.id + '</b> (' + esc(e.statusTag) + ')'; }).join(', ') +
-          (drift.length > 3 ? ' and ' + (drift.length - 3) + ' more' : '') + '.</span>' +
-          '<button class="ebd-mismatch-fix" onclick="efFixDrift()">Realign ' + drift.length + '</button></div>';
-      }
-    }
-    byId('ebdMismatch').innerHTML = warn;
-    byId('ebdFootNote').innerHTML = svg(ICO.info) + ' ' + bdDraft.cols.length + ' columns · status syncing ' + (bdDraft.autoStatus ? 'on' : 'off');
-  }
+    var spare = STATUS_META.filter(function (m) { return bdDraft.states.indexOf(m.id) === -1; });
+    byId('ebdSpare').innerHTML = spare.length
+      ? spare.map(function (m) {
+          return '<button class="ebd-spare" onclick="efAddBoardColumn(\'' + m.id + '\')">' +
+                 '<span class="ebd-swatch fixed" style="background:' + m.color + '"></span>' + esc(m.name) + '</button>';
+        }).join('')
+      : '<div class="ebd-spare-empty">Every status is on this board.</div>';
 
-  /* One-click cleanup: set every effort's status tag from the column it is in. */
-  window.efFixDrift = function () {
-    var changed = [];
-    D.forEach(function (e) {
-      if (e.board !== bdDraft.id) return;
-      var c = null;
-      bdDraft.cols.forEach(function (cc) { if (cc.id === e.state) c = cc; });
-      if (c && e.statusTag !== c.status) {
-        changed.push({ e: e, from: e.statusTag });
-        e.statusTag = c.status;
-        pushHistory(e, 'edit', '<b>' + esc(meName()) + '</b> realigned the status tag to <b>' + esc(c.status) + '</b> from the board column');
-      }
-    });
-    renderBoardModal();
-    renderAll();
-    toast('Realigned <b>' + changed.length + '</b> status tag' + (changed.length === 1 ? '' : 's'), 'Undo', function () {
-      changed.forEach(function (ch) { ch.e.statusTag = ch.from; ch.e.history.shift(); });
-      renderBoardModal(); renderAll();
-    });
-  };
+    byId('ebdMismatch').innerHTML = '';
+    byId('ebdFootNote').innerHTML = svg(ICO.info) + ' ' + bdDraft.states.length + ' columns · status follows the column';
+  }
 
   window.efSaveBoard = function () {
     var name = byId('ebdName').value.trim();
     if (!name) { byId('ebdName').focus(); return; }
     bdDraft.name = name;
     bdDraft.desc = byId('ebdDesc').value.trim();
-    bdDraft.cols.forEach(function (c, i) { if (!c.name.trim()) c.name = 'Column ' + (i + 1); });
+    bdDraft.cols = EF_BOARD_COLS(bdDraft);
 
     if (bdMode === 'create') {
       bdDraft.id = 'b' + (BOARDS.length + 1) + '-' + Date.now().toString(36);
@@ -27888,36 +27790,28 @@ function toggleSidebarCollapse(){
       EF.state.board = bdDraft.id;
       EF.state.filters.state = [];
       /* Read what we need before closing — closing clears bdDraft. */
-      var colCount = bdDraft.cols.length, auto = bdDraft.autoStatus;
+      var colCount = bdDraft.states.length;
       window.efCloseBoardModal();
       byId('efBoardSelect').dataset.n = '';   /* force the picker to rebuild */
       renderAll();
-      toast('Board <b>' + esc(name) + '</b> created · ' + colCount + ' columns, syncing ' + (auto ? 'on' : 'off'));
+      toast('Board <b>' + esc(name) + '</b> created · ' + colCount + ' columns');
       return;
     }
 
     var live = board(bdDraft.id);
-    var keptIds = bdDraft.cols.map(function (c) { return c.id; });
-    var fallback = bdDraft.cols[0].id;
-    /* Rehome anything that sat in a removed column */
+    var fallback = bdDraft.states[0];
+    /* Anything that sat in a removed column takes the first column's status */
     D.forEach(function (e) {
-      if (e.board === live.id && keptIds.indexOf(e.state) === -1) e.state = fallback;
+      if (e.board === live.id && bdDraft.states.indexOf(e.state) === -1) {
+        e.state = fallback;
+        e.statusTag = STATUS_BY_ID(fallback).name;
+        pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> set this to <b>' + esc(e.statusTag) + '</b> — its column was removed from the board');
+      }
     });
     live.name = bdDraft.name;
     live.desc = bdDraft.desc;
-    live.autoStatus = bdDraft.autoStatus;
-    live.cols = bdDraft.cols;
-    /* Syncing on means the board should be consistent the moment it is saved */
-    if (live.autoStatus) {
-      D.forEach(function (e) {
-        if (e.board !== live.id) return;
-        var c = col(live.id, e.state);
-        if (c && e.statusTag !== c.status) {
-          pushHistory(e, 'edit', '<b>' + esc(meName()) + '</b> realigned the status tag to <b>' + esc(c.status) + '</b> when status syncing was enabled');
-          e.statusTag = c.status;
-        }
-      });
-    }
+    live.states = bdDraft.states.slice();
+    live.cols = EF_BOARD_COLS(live);
     window.efCloseBoardModal();
     byId('efBoardSelect').dataset.n = '';
     renderAll();
@@ -27931,7 +27825,7 @@ function toggleSidebarCollapse(){
     byId('efActionsMenu').classList.remove('open');
     var rows = EF.filtered();
     if (!rows.length) { toast('Nothing to export — no efforts match the current filters'); return; }
-    var HEAD = ['ID', 'Name', 'Description', 'Type', 'Board', 'Column', 'Status tag', 'Custom state',
+    var HEAD = ['ID', 'Name', 'Description', 'Type', 'Board', 'Status',
                 'Priority', 'Assignee', 'Role', 'Milestone', 'Sprint', 'Estimate (h)', 'Logged (h)',
                 'Remaining (h)', 'Due date', 'Overdue', 'Tags', 'Flagged', 'Flag reason', 'Flagged by',
                 'Sub-efforts', 'Sub-efforts done', 'Comments', 'Time log entries'];
@@ -27944,7 +27838,7 @@ function toggleSidebarCollapse(){
       var p = person(e.assignee), lg = logged(e), sp = sprint(e.sprint);
       lines.push([
         e.id, e.name, e.desc || '', typeOf(e.type).name, board(e.board).name,
-        col(e.board, e.state).name, e.statusTag, e.customState || '',
+        e.statusTag,
         prioOf(e.priority).name, p ? p.name : 'Unassigned', p ? p.role : '',
         e.milestone || '', sp ? sp.name : 'Backlog',
         e.estimate || 0, lg, e.estimate ? Math.round((e.estimate - lg) * 100) / 100 : '',
