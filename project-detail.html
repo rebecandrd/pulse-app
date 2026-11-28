@@ -5874,7 +5874,7 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="4" height="10" rx="1"/><rect x="6.5" y="3" width="4" height="10" rx="1"/><path d="M13.5 6v6M11 9h5"/></svg>
             New Board
           </div>
-          <div class="ef-menu-item" onclick="efNewSprint()">
+          <div class="ef-menu-item" onclick="efOpenSprintModal()">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v3M11 1v3M2 7h12"/></svg>
             New Sprint
           </div>
@@ -5882,7 +5882,7 @@
           <div class="ef-menu-label">Board</div>
           <div class="ef-menu-item" onclick="efOpenBoardModal('edit')">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></svg>
-            Board settings &amp; status mapping
+            Board settings
           </div>
           <div class="ef-menu-sep"></div>
           <div class="ef-menu-item" onclick="efExportCsv()">
@@ -24099,7 +24099,7 @@ function toggleSidebarCollapse(){
   .ef-group-body { border-top: 1px solid var(--border); }
   .ef-row-head, .ef-row {
     display: grid;
-    grid-template-columns: 78px minmax(0,1fr) 108px 96px 84px 26px 92px 76px 88px 28px;
+    grid-template-columns: 78px minmax(0,1fr) 108px 84px 26px 92px 76px 88px 28px;
     align-items: center; gap: 10px; padding: 0 14px;
   }
   .ef-row-head {
@@ -24165,9 +24165,74 @@ function toggleSidebarCollapse(){
     padding: 12px 24px 0;
   }
   .ef-cap-row { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-secondary); }
-  .ef-cap-track { height: 6px; background: var(--bg-surface2); border-radius: var(--r-pill); overflow: hidden; display: flex; }
+  .ef-cap-track { position: relative; height: 6px; background: var(--bg-surface2); border-radius: var(--r-pill); overflow: hidden; display: flex; }
   .ef-cap-fill { height: 100%; background: var(--accent); }
   .ef-cap-fill.logged { background: var(--success); }
+  .ef-cap-sep { margin: 0 6px; color: var(--border-strong); }
+  /* Committed hours, segmented by the status holding them */
+  .ef-cap-seg { height: 100%; }
+  .ef-cap-seg.free { background: repeating-linear-gradient(135deg, var(--bg-surface2) 0 5px, var(--bg-surface) 5px 10px); }
+  .ef-cap-overmark { position: absolute; top: 0; width: 2px; height: 6px; background: var(--text-primary); }
+  .ef-cap-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: var(--fs-xs); color: var(--text-secondary); }
+  .ef-cap-key { display: inline-flex; align-items: center; gap: 5px; }
+  .ef-cap-key b { color: var(--text-primary); font-weight: var(--fw-semibold); }
+
+  /* Whose hours they are. Sorted heaviest first, so overload reads at a glance. */
+  .ef-cap-people { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+  .ef-cap-person { display: grid; grid-template-columns: 72px 1fr 48px; gap: 8px; align-items: center; font-size: var(--fs-xs); }
+  .ef-cap-person-name { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ef-cap-person-track { height: 5px; background: var(--bg-surface2); border-radius: var(--r-pill); overflow: hidden; }
+  .ef-cap-person-fill { display: block; height: 100%; background: var(--accent); border-radius: var(--r-pill); }
+  .ef-cap-person-fill.none { background: repeating-linear-gradient(135deg, var(--border-strong) 0 4px, var(--bg-surface2) 4px 8px); }
+  .ef-cap-person-hrs { text-align: right; color: var(--text-primary); font-weight: var(--fw-semibold); }
+
+  .ef-plan-btn {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 7px 12px;
+    font-size: var(--fs-xs); font-weight: var(--fw-semibold); font-family: var(--font);
+    color: var(--accent); background: var(--accent-light);
+    border: 1px solid var(--accent-border); border-radius: var(--radius-lg); cursor: pointer; white-space: nowrap;
+  }
+  .ef-plan-btn:hover { background: var(--bg-white); border-color: var(--accent); }
+  .ef-plan-btn svg { width: 12px; height: 12px; }
+
+  /* ─── Sprint dialogs ───────────────────────────────────────────────────── */
+  .esp-modal { max-width: 460px; }
+  .epl-modal { max-width: 760px; }
+  .epl-body { padding-top: 14px; }
+
+  .epl-meter { padding: 12px 22px 14px; border-bottom: 1px solid var(--border); background: var(--bg-surface); }
+  .epl-meter-row { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-secondary); margin-bottom: 7px; }
+  .epl-meter-row b { color: var(--text-primary); font-weight: var(--fw-semibold); }
+  .epl-meter-row .good { color: var(--success); font-weight: var(--fw-semibold); }
+  .epl-meter-row .bad  { color: var(--error-ink); font-weight: var(--fw-semibold); }
+  .epl-meter-track { height: 8px; background: var(--bg-surface2); border-radius: var(--r-pill); overflow: hidden; }
+  .epl-meter-fill { height: 100%; background: var(--accent); border-radius: var(--r-pill); transition: width .18s; }
+  .epl-meter-fill.over { background: var(--error); }
+
+  .epl-row {
+    display: grid; grid-template-columns: 8px 58px minmax(0,1fr) 58px 44px 98px 76px;
+    gap: 10px; align-items: center; padding: 8px 4px;
+    border-top: 1px solid var(--border); font-size: var(--fs-xs);
+  }
+  .epl-row.overflows { background: var(--warning-light); }
+  .epl-row.unestimated { opacity: .72; }
+  .epl-id { font-family: var(--font-mono); color: var(--text-muted); }
+  .epl-name { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .epl-prio { font-weight: var(--fw-semibold); color: var(--text-secondary); white-space: nowrap; }
+  .epl-prio.p-critical { color: var(--error-ink); }
+  .epl-prio.p-high { color: var(--warning-ink); }
+  .epl-est { text-align: right; font-weight: var(--fw-semibold); color: var(--text-primary); }
+  .epl-note { font-size: var(--fs-xs); color: var(--warning-ink); white-space: nowrap; text-align: right; }
+  .epl-act {
+    padding: 4px 11px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); font-family: var(--font);
+    color: var(--accent); background: var(--bg-white);
+    border: 1px solid var(--accent-border); border-radius: var(--r-pill); cursor: pointer; white-space: nowrap;
+  }
+  .epl-act:hover { background: var(--accent-light); }
+  .epl-act.ghost { color: var(--text-muted); border-color: var(--border); cursor: not-allowed; }
+  .epl-act.remove { color: var(--text-secondary); border-color: var(--border); }
+  .epl-act.remove:hover { color: var(--error-ink); border-color: var(--error-border); background: var(--error-light); }
+  .epl-empty { padding: 14px 4px; font-size: var(--fs-xs); color: var(--text-muted); border-top: 1px solid var(--border); }
   .ef-cap-fill.over { background: var(--error); }
 
   /* ─── EMPTY STATE ─── */
@@ -24967,7 +25032,7 @@ function toggleSidebarCollapse(){
     .ed2-body { flex-direction: column; }
     .ed2-rail { width: 100%; min-width: 0; border-top: 1px solid var(--border); }
     .ed2-main { border-right: none; }
-    .ef-row-head, .ef-row { grid-template-columns: 70px minmax(0,1fr) 92px 78px 26px 28px; }
+    .ef-row-head, .ef-row { grid-template-columns: 70px minmax(0,1fr) 92px 26px 28px; }
     .ef-row-hide-sm { display: none; }
     .ef-filter-panel { left: 12px; right: 12px; }
     .ef-facets { grid-template-columns: repeat(2, 1fr); }
@@ -25271,6 +25336,91 @@ function toggleSidebarCollapse(){
       <span class="nef-footer-note" id="ebdFootNote"></span>
       <button class="nef-btn" onclick="efCloseBoardModal()">Cancel</button>
       <button class="nef-btn primary" id="ebdSaveBtn" onclick="efSaveBoard()">Save board</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     NEW SPRINT — a sprint is a window of time with a number of hours in it
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="ebd-overlay" id="espOverlay" onclick="if(event.target===this)efCloseSprintModal()">
+  <div class="ebd-modal esp-modal" role="dialog" aria-modal="true" aria-labelledby="espTitle">
+    <div class="nef-hdr">
+      <div class="nef-hdr-ico">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v3M11 1v3M2 7h12"/></svg>
+      </div>
+      <div class="nef-hdr-text">
+        <div class="nef-hdr-title" id="espTitle">New sprint</div>
+        <div class="nef-hdr-sub">Give it a window and the hours the team has in it</div>
+      </div>
+      <button class="nef-close" onclick="efCloseSprintModal()" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <div class="ebd-body">
+      <div class="nef-field" style="margin-top:16px">
+        <label class="nef-label" for="espName">Name <span class="nef-req">*</span></label>
+        <input class="nef-input" id="espName" placeholder="e.g. Sprint 6">
+      </div>
+      <div class="nef-grid2" style="margin-top:12px">
+        <div class="nef-field">
+          <label class="nef-label" for="espStart">Starts</label>
+          <input class="nef-input" id="espStart" type="date">
+        </div>
+        <div class="nef-field">
+          <label class="nef-label" for="espEnd">Ends</label>
+          <input class="nef-input" id="espEnd" type="date">
+        </div>
+      </div>
+      <div class="nef-field" style="margin-top:12px">
+        <label class="nef-label" for="espCap">Capacity <span class="nef-req">*</span></label>
+        <input class="nef-input" id="espCap" placeholder="e.g. 110">
+        <span class="nef-hint" id="espCapHint">Hours the team can commit in this window. Efforts are added against it until it is full.</span>
+      </div>
+    </div>
+    <div class="nef-footer">
+      <span class="nef-footer-note" id="espFootNote"></span>
+      <button class="nef-btn" onclick="efCloseSprintModal()">Cancel</button>
+      <button class="nef-btn primary" onclick="efSaveSprint()">Create sprint</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     SPRINT PLANNING — fill the sprint from the backlog, estimate by estimate,
+     until the hours run out
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="ebd-overlay" id="eplOverlay" onclick="if(event.target===this)efClosePlan()">
+  <div class="ebd-modal epl-modal" role="dialog" aria-modal="true" aria-labelledby="eplTitle">
+    <div class="nef-hdr">
+      <div class="nef-hdr-ico">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h3l2 5 2-10 2 5h3"/></svg>
+      </div>
+      <div class="nef-hdr-text">
+        <div class="nef-hdr-title" id="eplTitle">Plan sprint</div>
+        <div class="nef-hdr-sub" id="eplSub">Add estimated efforts until the hours are used up</div>
+      </div>
+      <button class="nef-close" onclick="efClosePlan()" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <div class="epl-meter" id="eplMeter"></div>
+    <div class="ebd-body epl-body">
+      <div class="nef-sec-hdr" style="margin-bottom:8px">
+        <span class="nef-sec-title">In this sprint</span>
+        <span class="nef-sec-note" id="eplInNote"></span>
+      </div>
+      <div id="eplIn"></div>
+
+      <div class="nef-sec-hdr" style="margin:18px 0 8px">
+        <span class="nef-sec-title">Backlog</span>
+        <span class="nef-sec-note">Ordered by priority</span>
+      </div>
+      <div id="eplOut"></div>
+    </div>
+    <div class="nef-footer">
+      <span class="nef-footer-note" id="eplFootNote"></span>
+      <button class="nef-ghost-btn" onclick="efPlanAutoFill()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
+        Fill to capacity
+      </button>
+      <button class="nef-btn primary" onclick="efClosePlan()">Done</button>
     </div>
   </div>
 </div>
@@ -26092,7 +26242,6 @@ function toggleSidebarCollapse(){
          ((e.comments || []).length ? '<span class="ef-row-sub" title="Comments">' + svg(ICO.chat) + e.comments.length + '</span>' : '') +
          '</span>';
     h += '<span class="ef-row-cell">' + statePill(e) + '</span>';
-    h += '<span class="ef-row-cell ef-row-hide-sm">' + esc(e.statusTag) + '</span>';
     h += '<span class="ef-row-cell">' + priorityPill(e) + '</span>';
     h += '<span>' + avatar(e.assignee) + '</span>';
     h += '<span class="ef-row-cell ef-row-hide-sm">' + (e.milestone ? esc(e.milestone) : '—') + '</span>';
@@ -26105,7 +26254,7 @@ function toggleSidebarCollapse(){
 
   var ROW_HEAD =
     '<div class="ef-row-head">' +
-      '<span>ID</span><span>Effort</span><span>Column</span><span class="ef-row-hide-sm">Status tag</span>' +
+      '<span>ID</span><span>Effort</span><span>Status</span>' +
       '<span>Priority</span><span></span><span class="ef-row-hide-sm">Milestone</span>' +
       '<span>Due</span><span class="ef-row-hide-sm">Logged / est</span><span></span>' +
     '</div>';
@@ -26215,6 +26364,90 @@ function toggleSidebarCollapse(){
   var efCollapsed = {};
 
   /* ══ SPRINT ═══════════════════════════════════════════════════════════════ */
+  /* ── Sprint hours ────────────────────────────────────────────────────────
+     One sprint = one number of hours. These two helpers answer "how many of
+     them are spoken for" and "where are they", and both the sprint view and
+     the planner read from them so the two can never disagree. */
+  function sprintHours(list) {
+    var o = { est: 0, logged: 0, noEst: 0, byState: {}, byPerson: {} };
+    list.forEach(function (e) {
+      var est = e.estimate || 0, lgd = logged(e);
+      o.est += est; o.logged += lgd;
+      if (!est) o.noEst++;
+      o.byState[e.state] = (o.byState[e.state] || 0) + est;
+      var k = e.assignee || '_none';
+      o.byPerson[k] = (o.byPerson[k] || 0) + est;
+    });
+    return o;
+  }
+
+  function capacityHtml(sp, mine) {
+    var capH = sp.capacity, t = sprintHours(mine);
+    var over = Math.max(0, t.est - capH), left = Math.max(0, capH - t.est);
+    var h = '';
+
+    h += '<div class="ef-cap-row">' +
+           '<span>Capacity <b style="color:var(--text-primary)">' + fmtShort(capH) + '</b>' +
+             '<span class="ef-cap-sep">·</span>Committed <b style="color:var(--text-primary)">' + fmtShort(t.est) + '</b>' +
+             '<span class="ef-cap-sep">·</span>' +
+             (over ? '<b style="color:var(--error-ink)">' + fmtShort(over) + ' over</b>'
+                   : '<b style="color:var(--text-primary)">' + fmtShort(left) + '</b> left') +
+           '</span>' +
+           '<span>' + fmtShort(t.logged) + ' logged' +
+             (t.noEst ? '<span class="ef-cap-sep">·</span><span style="color:var(--warning-ink)">' + t.noEst + ' unestimated</span>' : '') +
+           '</span>' +
+         '</div>';
+
+    /* Committed hours, segmented by the status they sit in, against capacity.
+       The scale is capacity, or the commitment itself once it runs past it. */
+    var scale = Math.max(capH, t.est) || 1;
+    h += '<div class="ef-cap-track">';
+    board(efState.board).cols.forEach(function (c) {
+      var hrs = t.byState[c.id] || 0;
+      if (!hrs) return;
+      h += '<div class="ef-cap-seg" style="width:' + (hrs / scale * 100) + '%;background:' + c.color + '" ' +
+           'title="' + esc(c.name) + ' · ' + fmtShort(hrs) + '"></div>';
+    });
+    if (left) h += '<div class="ef-cap-seg free" style="width:' + (left / scale * 100) + '%" title="' + fmtShort(left) + ' free"></div>';
+    h += '</div>';
+    if (capH && t.est > capH) {
+      h += '<div class="ef-cap-overmark" style="left:' + (capH / scale * 100) + '%" title="Capacity"></div>';
+    }
+
+    /* Legend, so the segments are readable without hovering */
+    h += '<div class="ef-cap-legend">';
+    board(efState.board).cols.forEach(function (c) {
+      var hrs = t.byState[c.id] || 0;
+      if (!hrs) return;
+      h += '<span class="ef-cap-key"><span class="ef-state-dot" style="background:' + c.color + '"></span>' +
+           esc(c.name) + ' <b>' + fmtShort(hrs) + '</b></span>';
+    });
+    h += '</div>';
+
+    /* Who is carrying the hours. Unassigned is called out, because hours with
+       nobody against them are the ones that slip. */
+    var people = Object.keys(t.byPerson).sort(function (a, b2) { return t.byPerson[b2] - t.byPerson[a]; });
+    if (people.length) {
+      var top = t.byPerson[people[0]] || 1;
+      h += '<div class="ef-cap-people">';
+      people.forEach(function (k) {
+        var hrs = t.byPerson[k], p = k === '_none' ? null : person(k);
+        h += '<div class="ef-cap-person">' +
+               '<span class="ef-cap-person-name">' + (p ? esc(p.name.split(' ')[0]) : 'Unassigned') + '</span>' +
+               '<span class="ef-cap-person-track"><span class="ef-cap-person-fill' + (p ? '' : ' none') + '" style="width:' + (hrs / top * 100) + '%"></span></span>' +
+               '<span class="ef-cap-person-hrs">' + fmtShort(hrs) + '</span>' +
+             '</div>';
+      });
+      h += '</div>';
+    }
+
+    if (over) {
+      h += '<div class="ef-cap-row" style="color:var(--error-ink)">Committed work is ' + fmtShort(over) +
+           ' past capacity — move something to the next sprint, or raise the sprint\'s hours.</div>';
+    }
+    return h;
+  }
+
   function renderSprint() {
     var rows = filtered(), bar = byId('efSprintBar'), cap = byId('efSprintCap'), list = byId('efSprintList');
 
@@ -26245,21 +26478,17 @@ function toggleSidebarCollapse(){
     h +=   '<div class="ef-sprint-stat"><span class="ef-sprint-stat-val">' + inflight + '</span><span class="ef-sprint-stat-lbl">In flight</span></div>';
     h +=   '<div class="ef-sprint-stat"><span class="ef-sprint-stat-val' + (flagged ? ' warn' : '') + '">' + flagged + '</span><span class="ef-sprint-stat-lbl">Flagged</span></div>';
     if (carry) h += '<div class="ef-sprint-stat"><span class="ef-sprint-stat-val bad">' + carry + '</span><span class="ef-sprint-stat-lbl">Carryover</span></div>';
+    if (sp) {
+      h += '<button class="ef-plan-btn" onclick="efOpenPlan()">' + svg(ICO.plus, 2) + 'Plan sprint</button>';
+    }
     h += '</div>';
     bar.innerHTML = h;
 
-    /* Capacity strip — logged vs estimated vs the sprint's capacity */
+    /* The sprint is a number of hours. Everything below reads in hours:
+       how many are committed, where they sit, and who is carrying them. */
     var capH = sp ? sp.capacity : 0;
-    if (capH) {
-      var lgPct = Math.min(100, lg / capH * 100), estPct = Math.min(100 - lgPct, Math.max(0, (est - lg) / capH * 100));
-      cap.innerHTML =
-        '<div class="ef-cap-row"><span>Capacity <b style="color:var(--text-primary)">' + fmtShort(capH) + '</b></span>' +
-        '<span>' + fmtShort(lg) + ' logged · ' + fmtShort(est) + ' estimated' + (noEst ? ' · <span style="color:var(--avatar-amber-ink)">' + noEst + ' unestimated</span>' : '') + '</span></div>' +
-        '<div class="ef-cap-track"><div class="ef-cap-fill logged" style="width:' + lgPct + '%"></div>' +
-        '<div class="ef-cap-fill' + (est > capH ? ' over' : '') + '" style="width:' + estPct + '%"></div></div>' +
-        (est > capH ? '<div class="ef-cap-row" style="color:var(--avatar-amber-ink)">Estimated work exceeds capacity by ' + fmtShort(est - capH) + ' — consider moving something to the next sprint.</div>' : '');
-      cap.style.display = '';
-    } else { cap.innerHTML = ''; cap.style.display = 'none'; }
+    if (capH) { cap.innerHTML = capacityHtml(sp, mine); cap.style.display = ''; }
+    else { cap.innerHTML = ''; cap.style.display = 'none'; }
 
     /* Sprint contents, grouped by column so it lines up with the Kanban view */
     if (!mine.length) {
@@ -26588,15 +26817,177 @@ function toggleSidebarCollapse(){
   window.efStartTimer = function (id) { startTimer(id); };
   window.efStopTimer  = function () { stopTimer(); };
   window.efToggleTimer = function (id) { if (efTimer && efTimer.id === id) stopTimer(); else startTimer(id); };
-  window.efNewSprint = function () {
-    var n = EF_SPRINTS.length + 3, last = EF_SPRINTS[EF_SPRINTS.length - 1];
-    var start = new Date(Date.parse(last.end) + 3 * 86400000).toISOString().slice(0, 10);
-    var end   = new Date(Date.parse(start) + 11 * 86400000).toISOString().slice(0, 10);
-    EF_SPRINTS.push({ id: 's' + n, name: 'Sprint ' + n, start: start, end: end, capacity: last.capacity });
+  /* ── New sprint ─────────────────────────────────────────────────────────
+     A sprint is a window with a number of hours in it, so the dialog asks for
+     both. Dates and capacity are proposed from the last sprint. */
+  window.efOpenSprintModal = function () {
     byId('efActionsMenu').classList.remove('open');
+    var last = EF_SPRINTS[EF_SPRINTS.length - 1];
+    var start = last ? new Date(Date.parse(last.end) + 3 * 86400000).toISOString().slice(0, 10) : EF.EF_TODAY;
+    var end   = new Date(Date.parse(start) + 11 * 86400000).toISOString().slice(0, 10);
+    byId('espName').value  = 'Sprint ' + (EF_SPRINTS.length + 3);
+    byId('espStart').value = start;
+    byId('espEnd').value   = end;
+    byId('espCap').value   = last ? last.capacity : 80;
+    byId('espFootNote').innerHTML = '';
+    byId('espOverlay').classList.add('open');
+    setTimeout(function () { byId('espName').focus(); byId('espName').select(); }, 50);
+  };
+  window.efCloseSprintModal = function () { byId('espOverlay').classList.remove('open'); };
+
+  window.efSaveSprint = function () {
+    var name = byId('espName').value.trim();
+    var capH = parseDur(byId('espCap').value);
+    var start = byId('espStart').value, end = byId('espEnd').value;
+    if (!name) { byId('espName').focus(); return; }
+    if (!capH) {
+      byId('espFootNote').innerHTML = svg(ICO.warn) + ' A sprint needs hours — that is what efforts are added against.';
+      byId('espCap').focus();
+      return;
+    }
+    if (start && end && Date.parse(end) < Date.parse(start)) {
+      byId('espFootNote').innerHTML = svg(ICO.warn) + ' The end date is before the start date.';
+      byId('espEnd').focus();
+      return;
+    }
+    var id = 's' + Date.now().toString(36);
+    EF_SPRINTS.push({ id: id, name: name, start: start, end: end, capacity: capH });
+    window.efCloseSprintModal();
     window.efSetView('sprint');
-    window.efSetSprint('s' + n);
-    toast('<b>Sprint ' + n + '</b> created · ' + fmtDate(start) + ' – ' + fmtDate(end));
+    window.efSetSprint(id);
+    toast('<b>' + esc(name) + '</b> created · ' + fmtShort(capH) + ' of capacity');
+  };
+
+  /* ── Sprint planning ────────────────────────────────────────────────────
+     Filling a sprint is an hours decision, so the planner shows the meter at
+     all times and will not let an effort in without an estimate: an effort
+     with no estimate consumes capacity nobody can see. */
+  function planSprint() { return sprint(efState.sprint); }
+
+  function planCandidates() {
+    return EF_DATA.filter(function (e) {
+      return e.board === efState.board && (e.sprint || '') !== efState.sprint && !isDone(e);
+    }).sort(function (a, b2) {
+      var d = prioOf(a.priority).rank - prioOf(b2.priority).rank;
+      return d || (b2.estimate || 0) - (a.estimate || 0);
+    });
+  }
+
+  window.efOpenPlan = function () {
+    var sp = planSprint();
+    if (!sp) { toast('Pick a sprint first — the backlog has no hours to fill'); return; }
+    byId('eplTitle').textContent = 'Plan ' + sp.name;
+    byId('eplSub').textContent = (sp.start ? fmtDate(sp.start) + ' – ' + fmtDate(sp.end) + ' · ' : '') +
+                                 fmtShort(sp.capacity) + ' of capacity';
+    renderPlan();
+    byId('eplOverlay').classList.add('open');
+  };
+  window.efClosePlan = function () { byId('eplOverlay').classList.remove('open'); renderAll(); };
+
+  function planRow(e, inSprint, remaining) {
+    var est = e.estimate || 0;
+    var c = col(e.board, e.state);
+    var overflows = !inSprint && est > remaining;
+    var cls = 'epl-row' + (overflows ? ' overflows' : '') + (est ? '' : ' unestimated');
+    var right, note;
+    if (inSprint) {
+      right = '<button class="epl-act remove" onclick="efPlanRemove(\'' + e.id + '\')">Remove</button>';
+      note  = '';
+    } else if (!est) {
+      /* An unestimated effort would eat capacity nobody can see, so it cannot
+         be added until someone says how big it is. */
+      right = '<span class="epl-act ghost">Add</span>';
+      note  = 'Needs an estimate';
+    } else {
+      right = '<button class="epl-act" onclick="efPlanAdd(\'' + e.id + '\')">Add</button>';
+      note  = overflows ? fmtShort(est - remaining) + ' over' : '';
+    }
+    return '<div class="' + cls + '">' +
+             '<span class="ef-state-dot" style="background:' + c.color + '" title="' + esc(c.name) + '"></span>' +
+             '<span class="epl-id">' + e.id + '</span>' +
+             '<span class="epl-name">' + esc(e.name) + '</span>' +
+             '<span class="epl-prio p-' + e.priority + '">' + esc(prioOf(e.priority).name) + '</span>' +
+             '<span class="epl-est">' + (est ? fmtShort(est) : '—') + '</span>' +
+             '<span class="epl-note">' + note + '</span>' +
+             right +
+           '</div>';
+  }
+
+  function renderPlan() {
+    var sp = planSprint(); if (!sp) return;
+    var mine = EF_DATA.filter(function (e) { return (e.sprint || '') === sp.id; });
+    var t = sprintHours(mine);
+    var remaining = Math.max(0, sp.capacity - t.est);
+    var over = Math.max(0, t.est - sp.capacity);
+    var pct = Math.min(100, t.est / (sp.capacity || 1) * 100);
+
+    byId('eplMeter').innerHTML =
+      '<div class="epl-meter-row">' +
+        '<span><b>' + fmtShort(t.est) + '</b> of ' + fmtShort(sp.capacity) + ' committed</span>' +
+        '<span class="' + (over ? 'bad' : 'good') + '">' + (over ? fmtShort(over) + ' over capacity' : fmtShort(remaining) + ' left') + '</span>' +
+      '</div>' +
+      '<div class="epl-meter-track"><div class="epl-meter-fill' + (over ? ' over' : '') + '" style="width:' + pct + '%"></div></div>';
+
+    byId('eplInNote').textContent = mine.length + (mine.length === 1 ? ' effort' : ' efforts');
+    byId('eplIn').innerHTML = mine.length
+      ? mine.sort(function (a, b2) { return prioOf(a.priority).rank - prioOf(b2.priority).rank; })
+            .map(function (e) { return planRow(e, true, remaining); }).join('')
+      : '<div class="epl-empty">Nothing committed yet. Add from the backlog below.</div>';
+
+    var out = planCandidates();
+    byId('eplOut').innerHTML = out.length
+      ? out.map(function (e) { return planRow(e, false, remaining); }).join('')
+      : '<div class="epl-empty">Every open effort on this board is already in a sprint.</div>';
+
+    var fits = out.filter(function (e) { return e.estimate && e.estimate <= remaining; }).length;
+    byId('eplFootNote').innerHTML = svg(ICO.info) + ' ' +
+      (remaining ? fits + ' backlog effort' + (fits === 1 ? '' : 's') + ' still fit in ' + fmtShort(remaining)
+                 : 'The sprint is full.');
+  }
+
+  window.efPlanAdd = function (id) {
+    var e = effort(id), sp = planSprint(); if (!e || !sp) return;
+    if (!e.estimate) { toast('<b>' + e.id + '</b> has no estimate — a sprint is planned in hours'); return; }
+    var committed = sprintHours(EF_DATA.filter(function (x) { return (x.sprint || '') === sp.id; })).est;
+    var remaining = sp.capacity - committed;
+    if (e.estimate > remaining) {
+      if (!confirm(e.id + ' is ' + fmtShort(e.estimate) + ' and only ' + fmtShort(Math.max(0, remaining)) +
+                   ' is left in ' + sp.name + '. Add it anyway and go over capacity?')) return;
+    }
+    e.sprint = sp.id;
+    pushHistory(e, 'edit', '<b>' + esc(meName()) + '</b> added this to <b>' + esc(sp.name) + '</b>');
+    renderPlan();
+  };
+
+  window.efPlanRemove = function (id) {
+    var e = effort(id); if (!e) return;
+    var was = e.sprint ? sprint(e.sprint) : null;
+    e.sprint = '';
+    pushHistory(e, 'edit', '<b>' + esc(meName()) + '</b> moved this back to the backlog' + (was ? ' from <b>' + esc(was.name) + '</b>' : ''));
+    renderPlan();
+  };
+
+  /* Greedy by priority, then by size: take the biggest thing that still fits,
+     which is what a person does by hand and leaves the least slack. */
+  window.efPlanAutoFill = function () {
+    var sp = planSprint(); if (!sp) return;
+    var committed = sprintHours(EF_DATA.filter(function (e) { return (e.sprint || '') === sp.id; })).est;
+    var remaining = sp.capacity - committed;
+    var added = [];
+    planCandidates().forEach(function (e) {
+      if (!e.estimate || e.estimate > remaining) return;
+      e.sprint = sp.id;
+      remaining -= e.estimate;
+      added.push(e);
+      pushHistory(e, 'edit', '<b>' + esc(meName()) + '</b> added this to <b>' + esc(sp.name) + '</b> when the sprint was filled to capacity');
+    });
+    renderPlan();
+    if (!added.length) { toast('Nothing in the backlog fits in the ' + fmtShort(Math.max(0, remaining)) + ' left'); return; }
+    toast('Added <b>' + added.length + '</b> effort' + (added.length === 1 ? '' : 's') + ' · ' + fmtShort(Math.max(0, remaining)) + ' left',
+      'Undo', function () {
+        added.forEach(function (e) { e.sprint = ''; e.history.shift(); });
+        renderPlan(); renderAll();
+      });
   };
 
   /* Close menus / panels on outside click */
