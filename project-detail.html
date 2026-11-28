@@ -25314,20 +25314,18 @@ function toggleSidebarCollapse(){
   var EF_TODAY = '2026-04-09';
 
   /* ── Vocabularies ───────────────────────────────────────────────────────── */
-  /* The project-wide status vocabulary. Names and colours are fixed here and
+  /* The six states Pulse stores. Names and colours are fixed here and
      nowhere else — a board chooses which of these to show and in what order,
      but it cannot rename or recolour one, so "Working" means the same thing
      and looks the same on every board. Colours are the library's Board state
      tokens. */
   var EF_STATUS_META = [
-    { id: 'notstarted', name: 'Not Started', color: 'var(--board-unstarted)' },
-    { id: 'working',    name: 'Working',     color: 'var(--board-working)'   },
-    { id: 'review',     name: 'In Review',   color: 'var(--board-review)'    },
-    { id: 'qa',         name: 'In QA',       color: 'var(--board-qa)'        },
-    { id: 'blocked',    name: 'Blocked',     color: 'var(--board-blocked)'   },
-    { id: 'onhold',     name: 'On Hold',     color: 'var(--board-onhold)'    },
-    { id: 'done',       name: 'Completed',   color: 'var(--board-done)'      },
-    { id: 'cancelled',  name: 'Cancelled',   color: 'var(--board-cancelled)' }
+    { id: 'icebox',    name: 'Icebox',    color: 'var(--board-icebox)'    },
+    { id: 'unstarted', name: 'Unstarted', color: 'var(--board-unstarted)' },
+    { id: 'working',   name: 'Working',   color: 'var(--board-working)'   },
+    { id: 'blocked',   name: 'Blocked',   color: 'var(--board-blocked)'   },
+    { id: 'review',    name: 'In Review', color: 'var(--board-review)'    },
+    { id: 'done',      name: 'Done',      color: 'var(--board-done)'      }
   ];
   var EF_STATUS_BY_ID = {};
   EF_STATUS_META.forEach(function (s) { EF_STATUS_BY_ID[s.id] = s; });
@@ -25335,7 +25333,6 @@ function toggleSidebarCollapse(){
 
   var EF_TYPES = [
     { id: 'feature',     name: 'Feature',     color: '#3b5bdb' },
-    { id: 'bug',         name: 'Bug',         color: '#dc2626' },
     { id: 'improvement', name: 'Improvement', color: '#0891b2' },
     { id: 'design',      name: 'Design',      color: '#db2777' },
     { id: 'qa',          name: 'QA',          color: '#7c3aed' },
@@ -25375,11 +25372,11 @@ function toggleSidebarCollapse(){
   var EF_BOARDS = [
     {
       id: 'delivery', name: 'Delivery Board', desc: 'Main build flow for the squad',
-      states: ['notstarted', 'working', 'blocked', 'review', 'qa', 'done']
+      states: ['icebox', 'unstarted', 'working', 'blocked', 'review', 'done']
     },
     {
       id: 'design', name: 'Design Board', desc: 'Research, exploration and handoff',
-      states: ['notstarted', 'working', 'blocked', 'review', 'done']
+      states: ['unstarted', 'working', 'blocked', 'review', 'done']
     }
   ];
 
@@ -25404,7 +25401,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-041', name: 'Design system tokens migration',
       desc: 'Move all legacy hardcoded values to CSS variable tokens in the component library. Every colour, radius and spacing value should resolve through :root so theming is a single edit.',
-      type: 'design', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
+      type: 'design', board: 'delivery', state: 'unstarted', statusTag: 'Not Started',
       priority: 'medium', assignee: 'lm', milestone: 'M2 — Beta launch', sprint: 's4',
       estimate: 12, due: '2026-04-12', tags: ['DESIGN', 'Design System'],
       flagged: false, flag: null,
@@ -25425,7 +25422,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-044', name: 'Feature flags for onboarding A/B test',
       desc: 'Wire the onboarding flow behind a flag so we can run variant B against the current stepper without a redeploy.',
-      type: 'feature', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
+      type: 'feature', board: 'delivery', state: 'unstarted', statusTag: 'Not Started',
       priority: 'high', assignee: 'jr', milestone: 'M2 — Beta launch', sprint: 's4',
       estimate: 8, due: '2026-04-18', tags: ['DEV', 'Growth'],
       flagged: false, flag: null,
@@ -25435,7 +25432,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-047', name: 'Write changelog for v2.4.0 release',
-      desc: '', type: 'chore', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
+      desc: '', type: 'chore', board: 'delivery', state: 'unstarted', statusTag: 'Not Started',
       priority: 'low', assignee: 'ak', milestone: '', sprint: '',
       estimate: 2, due: '', tags: ['PM'],
       flagged: false, flag: null, comments: [], timeLogs: [], subs: [], reviews: [],
@@ -25444,7 +25441,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-049', name: 'Accessibility audit — nav components',
       desc: 'WCAG 2.1 AA pass required before the Q2 launch date. Covers sidebar, topbar, tab strip and every focus ring in between.',
-      type: 'qa', board: 'delivery', state: 'notstarted', statusTag: 'Not Started',
+      type: 'qa', board: 'delivery', state: 'unstarted', statusTag: 'Not Started',
       priority: 'medium', assignee: 'tr', milestone: 'M3 — GA', sprint: 's5',
       estimate: 10, due: '2026-04-22', tags: ['QA', 'Accessibility'],
       /* Flagged but NOT blocked — the case the flag feature exists for. */
@@ -25631,7 +25628,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-018', name: 'Billing portal — Stripe webhook integration',
       desc: 'Test coverage for failed payment, retry and cancellation events. Each path needs an idempotency check.',
-      type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA',
+      type: 'qa', board: 'delivery', state: 'review', statusTag: 'In QA',
       priority: 'high', assignee: 'tr', milestone: 'M2 — Beta launch', sprint: 's3',
       estimate: 12, due: '2026-04-03', tags: ['QA', 'Billing'],
       flagged: true,
@@ -25651,7 +25648,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-021', name: 'E2E tests for onboarding flow (Cypress)',
-      desc: '', type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA',
+      desc: '', type: 'qa', board: 'delivery', state: 'review', statusTag: 'In QA',
       priority: 'medium', assignee: 'tr', milestone: 'M2 — Beta launch', sprint: 's3',
       estimate: 8, due: '2026-04-04', tags: ['QA'],
       flagged: false, flag: null,
@@ -25661,7 +25658,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-023', name: 'Performance regression suite — core views',
-      desc: '', type: 'qa', board: 'delivery', state: 'qa', statusTag: 'In QA',
+      desc: '', type: 'qa', board: 'delivery', state: 'review', statusTag: 'In QA',
       priority: 'low', assignee: 'ak', milestone: '', sprint: '',
       estimate: 6, due: '', tags: ['QA'],
       flagged: false, flag: null, comments: [], timeLogs: [], subs: [], reviews: [],
@@ -25732,7 +25729,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-052', name: 'Icon set refresh — 24px grid',
-      desc: '', type: 'design', board: 'design', state: 'notstarted', statusTag: 'Not Started',
+      desc: '', type: 'design', board: 'design', state: 'unstarted', statusTag: 'Not Started',
       priority: 'low', assignee: 'ch', milestone: '', sprint: '',
       estimate: 6, due: '', tags: ['DESIGN', 'Design System'],
       flagged: false, flag: null, comments: [], timeLogs: [], subs: [], reviews: [],
@@ -25826,7 +25823,7 @@ function toggleSidebarCollapse(){
     var d = daysFromToday(e.due);
     return d !== null && d < 0;
   }
-  function isDone(e) { return e.statusTag === 'Completed'; }
+  function isDone(e) { return e.statusTag === 'Done'; }
 
   function svg(path, w) {
     return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="' + (w || 1.5) + '">' + path + '</svg>';
@@ -25942,17 +25939,15 @@ function toggleSidebarCollapse(){
            ' viewBox="' + a.vb + '" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + a.d + '</svg>';
   }
 
-  /* State pill colours, keyed by status tag and built from the file's
-     State/* and Pill/* variables. "Completed" is the design's own Done pill. */
+  /* State pill colours. Every one is a Board state variable from the library,
+     because every state here is one Pulse actually stores. */
   var FIG_PILL = {
-    'Not Started': { bg: 'var(--board-unstarted-tint)', bd: 'var(--board-unstarted)', fg: 'var(--board-unstarted)' },
-    'Working':     { bg: 'var(--board-working-tint)',   bd: 'var(--board-working)',   fg: 'var(--board-working)'   },
-    'In Review':   { bg: 'var(--board-review-tint)',    bd: 'var(--board-review)',    fg: 'var(--board-review)'    },
-    'In QA':       { bg: 'var(--board-qa-tint)',        bd: 'var(--board-qa)',        fg: 'var(--board-qa)'        },
-    'Blocked':     { bg: 'var(--board-blocked-tint)',   bd: 'var(--board-blocked)',   fg: 'var(--board-blocked)'   },
-    'On Hold':     { bg: 'var(--indigo-100)',    bd: 'var(--board-onhold)',    fg: 'var(--board-onhold)'    },
-    'Completed':   { bg: 'var(--board-done-tint)',      bd: 'var(--board-done)',      fg: 'var(--board-done)'      },
-    'Cancelled':   { bg: 'var(--board-cancelled-tint)', bd: 'var(--board-cancelled)', fg: 'var(--board-cancelled)' }
+    'Icebox':    { bg: 'var(--board-icebox-tint)',    bd: 'var(--board-icebox)',    fg: 'var(--board-icebox)'    },
+    'Unstarted': { bg: 'var(--board-unstarted-tint)', bd: 'var(--board-unstarted)', fg: 'var(--board-unstarted)' },
+    'Working':   { bg: 'var(--board-working-tint)',   bd: 'var(--board-working)',   fg: 'var(--board-working)'   },
+    'Blocked':   { bg: 'var(--board-blocked-tint)',   bd: 'var(--board-blocked)',   fg: 'var(--board-blocked)'   },
+    'In Review': { bg: 'var(--board-review-tint)',    bd: 'var(--board-review)',    fg: 'var(--board-review)'    },
+    'Done':      { bg: 'var(--board-done-tint)',      bd: 'var(--board-done)',      fg: 'var(--board-done)'      }
   };
 
   /* "Apr/ 15" — the footer date format used in the frame */
@@ -26014,7 +26009,7 @@ function toggleSidebarCollapse(){
   function cardHtml(e) {
     var t = typeOf(e.type), c = col(e.board, e.state), lg = logged(e);
     var tm = efTimer && efTimer.id === e.id;
-    var pill = FIG_PILL[e.statusTag] || FIG_PILL['Not Started'];
+    var pill = FIG_PILL[e.statusTag] || FIG_PILL['Unstarted'];
     var flagTip = e.flagged && e.flag ? 'Flagged by ' + (person(e.flag.by) ? person(e.flag.by).name : e.flag.by) + ': ' + e.flag.reason : '';
     var h = '';
 
@@ -27483,15 +27478,12 @@ function toggleSidebarCollapse(){
   /* New boards start with sensible status mappings, and with syncing ON so the
      drift problem doesn't get recreated with every new board. */
   function makeBoard(name, colNames) {
-    var PALETTE = ['#9da8b8', '#3b82f6', '#8b5cf6', '#f59e0b', '#10b981', '#0891b2', '#db2777'];
     var GUESS = [
-      [/^(back)?log|to ?do|brief|new|idea/i, 'Not Started'],
+      [/icebox|someday|park|later/i, 'icebox'],
+      [/^(back)?log|to ?do|brief|new|idea/i, 'unstarted'],
       [/progress|doing|active|explor|build|dev/i, 'working'],
-      [/review|critique|approv/i, 'review'],
-      [/qa|test|verif/i, 'qa'],
-      [/hold|wait|park/i, 'onhold'],
-      [/block/i, 'blocked'],
-      [/cancel|dropp/i, 'cancelled'],
+      [/block|wait|hold/i, 'blocked'],
+      [/review|critique|approv|qa|test|verif/i, 'review'],
       [/done|complete|ship|handoff|live/i, 'done']
     ];
     var nb = {
@@ -27505,7 +27497,7 @@ function toggleSidebarCollapse(){
           for (var g = 0; g < GUESS.length; g++) if (GUESS[g][0].test(cn)) { sid = GUESS[g][1]; break; }
           if (out.indexOf(sid) === -1) out.push(sid);
         });
-        if (out.indexOf('notstarted') === -1) out.unshift('notstarted');
+        if (out.indexOf('unstarted') === -1) out.unshift('unstarted');
         if (out.indexOf('done') === -1) out.push('done');
         return out;
       })()
@@ -27704,7 +27696,7 @@ function toggleSidebarCollapse(){
     bdMode = mode;
     if (mode === 'create') {
       bdDraft = { id: null, name: '', desc: '',
-                  states: ['notstarted', 'working', 'blocked', 'review', 'done'] };
+                  states: ['unstarted', 'working', 'blocked', 'review', 'done'] };
       byId('ebdTitle').textContent = 'New board';
       byId('ebdSaveBtn').textContent = 'Create board';
     } else {
