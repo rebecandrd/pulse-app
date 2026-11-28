@@ -7042,9 +7042,9 @@
              a side drawer instead of an ever-growing accordion. -->
         <div id="msGroupSection">
           <div class="ms-section-hdr" id="msGroupSecHdr">
-            <span class="ms-section-title">Milestone Groups</span>
-            <span class="ms-section-sub" id="msGroupSecSub">Grouped efforts — open a group to browse, filter, sort and manage its full list</span>
-            <span class="ms-section-cnt" id="msGroupSecCnt">3 groups · 35 efforts</span>
+            <span class="ms-section-title">Themes</span>
+            <span class="ms-section-sub" id="msGroupSecSub">Milestones grouped by theme — open one to browse, filter, sort and manage its full list</span>
+            <span class="ms-section-cnt" id="msGroupSecCnt">3 themes · 35 efforts</span>
             <div class="ms-density-toggle" id="msDensityToggle">
               <button class="ms-density-btn active" title="Card view" onclick="setMsDensityView('cards', this)">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="2" width="6" height="5" rx="1.5"/><rect x="9" y="2" width="6" height="5" rx="1.5"/><rect x="1" y="9" width="6" height="5" rx="1.5"/><rect x="9" y="9" width="6" height="5" rx="1.5"/></svg>
@@ -7074,7 +7074,7 @@
               <span>Est</span>
               <span>Log</span>
               <span>Rem<span class="ms-info-ico" title="Sum of estimated hours remaining across linked efforts. Efforts without estimates are not included in this calculation."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></span>
-              <span>Due<span class="ms-info-ico" title="Due date can come from the milestone itself or the milestone group. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></span>
+              <span>Due<span class="ms-info-ico" title="Due date can come from the milestone itself or its theme. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></span>
               <span>Status</span>
             </div>
             <div id="msOtherList"></div>
@@ -7872,7 +7872,7 @@
                 <span>Est</span>
                 <span>Log</span>
                 <span>Rem<span class="ms-info-ico" title="Sum of estimated hours remaining across linked efforts. Efforts without estimates are not included in this calculation."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></span>
-                <span>Due<span class="ms-info-ico" title="Due date can come from the milestone itself or the milestone group. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></span>
+                <span>Due<span class="ms-info-ico" title="Due date can come from the milestone itself or its theme. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></span>
                 <span>Status</span>
               </div>
 
@@ -10995,7 +10995,7 @@
 
   var MS_GROUPS = [
     {
-      id: 'group-1', tag: 'Group 1', name: 'Core Integrations', color: '#3b82f6',
+      id: 'group-1', tag: 'Theme', name: 'Core Integrations', color: '#3b82f6',
       pct: 57, dueDate: 'Apr 25', remainingDays: 13,
       sprints: [
         { name: 'Sprint 3', status: 'completed' },
@@ -11021,7 +11021,7 @@
       ]
     },
     {
-      id: 'group-2', tag: 'Group 2', name: 'Platform Stability', color: '#8b5cf6',
+      id: 'group-2', tag: 'Theme', name: 'Platform Stability', color: '#8b5cf6',
       pct: 44, dueDate: 'Apr 30', remainingDays: 9,
       sprints: [
         { name: 'Sprint 3', status: 'completed' },
@@ -11041,7 +11041,7 @@
       ]
     },
     {
-      id: 'group-3', tag: 'Group 3', name: 'Billing & Auth', color: '#f59e0b',
+      id: 'group-3', tag: 'Theme', name: 'Billing & Auth', color: '#f59e0b',
       pct: 32, dueDate: 'Jun 19', remainingDays: 15,
       sprints: [
         { name: 'Sprint 4', status: 'active'  },
@@ -11064,21 +11064,21 @@
   ];
 
   var MS_OTHER = [
-    { name: 'User profile settings v2',         status: 'planned',   pct: 0,   board: 'Platform', est: 18, log: 0,  due: 'May 16', sub: 'Standalone — not part of a group', color: '#06b6d4' },
-    { name: 'Webhook retry mechanism',          status: 'planned',   pct: 0,   board: 'Platform', est: 14, log: 0,  due: 'May 23', sub: 'Standalone — not part of a group', color: '#10b981' },
-    { name: 'API rate limiting & throttling',   status: 'planned',   pct: 0,   board: 'Platform', est: 16, log: 0,  due: 'May 28', sub: 'Standalone — not part of a group', color: '#ec4899' },
-    { name: 'Multi-tenant data isolation',      status: 'planned',   pct: 0,   board: 'Platform', est: 26, log: 0,  due: 'Jun 6',  sub: 'Standalone — not part of a group', color: '#3b82f6' },
-    { name: 'End-to-end test automation suite', status: 'planned',   pct: 0,   board: 'QA',       est: 22, log: 0,  due: 'Jun 11', sub: 'Standalone — not part of a group', color: '#8b5cf6' },
-    { name: 'Auth token handler refactor',      status: 'completed', pct: 100, board: 'Platform', est: 12, log: 12, due: 'Mar 24', sub: 'Standalone — not part of a group', color: '#6b7280' },
-    { name: 'Backend stability hardening',      status: 'completed', pct: 100, board: 'Platform', est: 20, log: 20, due: 'Mar 29', sub: 'Standalone — not part of a group', color: '#f59e0b' }
+    { name: 'User profile settings v2',         status: 'planned',   pct: 0,   board: 'Platform', est: 18, log: 0,  due: 'May 16', sub: 'Standalone — not part of a theme', color: '#06b6d4' },
+    { name: 'Webhook retry mechanism',          status: 'planned',   pct: 0,   board: 'Platform', est: 14, log: 0,  due: 'May 23', sub: 'Standalone — not part of a theme', color: '#10b981' },
+    { name: 'API rate limiting & throttling',   status: 'planned',   pct: 0,   board: 'Platform', est: 16, log: 0,  due: 'May 28', sub: 'Standalone — not part of a theme', color: '#ec4899' },
+    { name: 'Multi-tenant data isolation',      status: 'planned',   pct: 0,   board: 'Platform', est: 26, log: 0,  due: 'Jun 6',  sub: 'Standalone — not part of a theme', color: '#3b82f6' },
+    { name: 'End-to-end test automation suite', status: 'planned',   pct: 0,   board: 'QA',       est: 22, log: 0,  due: 'Jun 11', sub: 'Standalone — not part of a theme', color: '#8b5cf6' },
+    { name: 'Auth token handler refactor',      status: 'completed', pct: 100, board: 'Platform', est: 12, log: 12, due: 'Mar 24', sub: 'Standalone — not part of a theme', color: '#6b7280' },
+    { name: 'Backend stability hardening',      status: 'completed', pct: 100, board: 'Platform', est: 20, log: 20, due: 'Mar 29', sub: 'Standalone — not part of a theme', color: '#f59e0b' }
   ];
 
   /* ── Explanatory tooltip copy for PMs — used by _msInfoIco() below ── */
-  var MS_TIP_TOTAL_EFFORTS     = 'Total number of efforts linked to this milestone or milestone group.';
+  var MS_TIP_TOTAL_EFFORTS     = 'Total number of efforts linked to this milestone or its theme.';
   var MS_TIP_COMPLETED_EFFORTS = 'Number of linked efforts marked as completed.';
   var MS_TIP_REMAINING_HOURS   = 'Sum of estimated hours remaining across linked efforts. Efforts without estimates are not included in this calculation.';
   var MS_TIP_OVERDUE           = 'Shown only when a due date is available and the milestone has incomplete efforts past that date.';
-  var MS_TIP_DUE_DATE          = 'Due date can come from the milestone itself or the milestone group. If no due date exists, overdue status and timeline projections may not be available.';
+  var MS_TIP_DUE_DATE          = 'Due date can come from the milestone itself or its theme. If no due date exists, overdue status and timeline projections may not be available.';
 
   /* Small "i" info icon with a native tooltip — used inline next to KPI/
      stat labels so PMs can see where a number or date comes from. */
@@ -11142,7 +11142,7 @@
   }
 
   /* Whether this project has any milestone groups at all — drives the
-     unified "Milestones" view (no groups) vs. "Milestone Groups" +
+     unified "Milestones" view (no themes) vs. "Themes" +
      "Other Milestones" view (groups present). */
   function msHasGroups() {
     return MS_GROUPS.length > 0;
@@ -11311,17 +11311,17 @@
       +     '<div class="ms-group-ov-top-right">'
       +       '<span class="ms-badge ' + meta.badge + '">' + derived + '</span>'
       +       '<div class="ms-group-menu-wrap">'
-      +         '<button class="ms-group-menu-btn" title="Group options" onclick="event.stopPropagation(); toggleMsGroupMenu(this)">'
+      +         '<button class="ms-group-menu-btn" title="Theme options" onclick="event.stopPropagation(); toggleMsGroupMenu(this)">'
       +           '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="13" r="1.4"/></svg>'
       +         '</button>'
       +         '<div class="ms-group-menu">'
       +           '<button class="ms-group-menu-item" type="button" onclick="event.stopPropagation(); openMsGroupEditModal(\'' + group.id + '\')">'
       +             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-8 8-3.5 1 1-3.5z" stroke-linejoin="round" stroke-linecap="round"/></svg>'
-      +             'Edit group'
+      +             'Edit theme'
       +           '</button>'
       +           '<button class="ms-group-menu-item danger" type="button" onclick="event.stopPropagation(); deleteMsGroup(\'' + group.id + '\')">'
       +             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4h10M5.5 4V2.5h5V4M6 4v9h4V4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      +             'Delete group'
+      +             'Delete theme'
       +           '</button>'
       +         '</div>'
       +       '</div>'
@@ -11429,7 +11429,7 @@
   }
 
   /* Unifies the page into a single "Milestones" section when the project
-     has no milestone groups; restores the "Milestone Groups" + "Other
+     has no themes; restores the "Themes" + "Other
      Milestones" split as soon as a group exists. */
   function _msApplyGroupsVisibility() {
     var hasGroups = msHasGroups();
@@ -11440,7 +11440,7 @@
     var sub   = document.getElementById('msOtherSecSub');
     if (title) title.textContent = hasGroups ? 'Other Milestones' : 'Milestones';
     if (sub) sub.textContent = hasGroups
-      ? 'Not part of a group above — tracked individually'
+      ? 'Not part of a theme above — tracked individually'
       : 'All milestones for this project';
 
     var addBtn = document.getElementById('msAddOtherBtn');
@@ -11832,7 +11832,7 @@
 
     var sub = document.getElementById('msGroupSecSub');
     if (sub) sub.textContent = view === 'cards'
-      ? 'Grouped efforts — open a group to browse, filter, sort and manage its full list'
+      ? 'Themed milestones — open a theme to browse, filter, sort and manage its full list'
       : 'Expand a row to view its linked efforts';
 
     var grpEl   = document.getElementById('msGroupSection');
@@ -11923,9 +11923,9 @@
     if (visGroups.length && msHasGroups()) {
       var totalEff = visGroups.reduce(function(s, g){ return s + g.efforts.length; }, 0);
       html += '<div class="ms-section-hdr" style="margin-bottom:8px">'
-        + '<span class="ms-section-title">Milestone Groups</span>'
+        + '<span class="ms-section-title">Themes</span>'
         + '<span class="ms-section-sub">Expand a row to view its linked efforts</span>'
-        + '<span class="ms-section-cnt">' + visGroups.length + ' group' + (visGroups.length !== 1 ? 's' : '') + ' · ' + totalEff + ' efforts</span>'
+        + '<span class="ms-section-cnt">' + visGroups.length + ' theme' + (visGroups.length !== 1 ? 's' : '') + ' · ' + totalEff + ' efforts</span>'
         + '</div>';
       html += '<div class="ms-lv-table-card">' + thead();
 
@@ -11959,7 +11959,7 @@
           + remCell
           + '<div class="ms-lv-due">' + (group.dueDate || '—') + '</div>'
           + '<span class="ms-badge ' + gMeta.badge + '">' + derived + '</span>'
-          + '<div class="ms-lv-act"><button class="ms-lv-view-btn" onclick="event.stopPropagation();openMsGroupDrawer(\'' + group.id + '\')" title="Open group details">View</button></div>'
+          + '<div class="ms-lv-act"><button class="ms-lv-view-btn" onclick="event.stopPropagation();openMsGroupDrawer(\'' + group.id + '\')" title="Open theme">View</button></div>'
           + '</div>';
 
         if (expanded) {
@@ -11999,7 +11999,7 @@
       var hasGrp = msHasGroups();
       html += '<div class="ms-section-hdr" style="margin-top:' + (visGroups.length ? '24px' : '8px') + ';margin-bottom:8px">'
         + '<span class="ms-section-title">' + (hasGrp ? 'Other Milestones' : 'Milestones') + '</span>'
-        + '<span class="ms-section-sub">' + (hasGrp ? 'Not part of a group above — tracked individually' : 'All milestones for this project') + '</span>'
+        + '<span class="ms-section-sub">' + (hasGrp ? 'Not part of a theme above — tracked individually' : 'All milestones for this project') + '</span>'
         + '<span class="ms-section-cnt">' + visOther.length + '</span>'
         + '</div>';
       html += '<div class="ms-lv-table-card">' + thead();
@@ -12255,7 +12255,7 @@
     var dot = document.getElementById('msEditGroupColorPreviewDot');
     if (dot) dot.style.background = color;
     var preview = document.getElementById('msEditGroupColorPreviewName');
-    if (preview) preview.textContent = group.name || 'this group';
+    if (preview) preview.textContent = group.name || 'this theme';
 
     document.getElementById('msEditGroupDesc').value = group.desc || '';
     document.getElementById('msEditGroupSprint').value = (group.sprints && group.sprints[0]) ? group.sprints[0].name : '';
@@ -12326,14 +12326,14 @@
     var countEl = document.getElementById('msEditGroupEffortCount');
     if (countEl) countEl.textContent = '(' + group.efforts.length + ')';
     if (!group.efforts.length) {
-      list.innerHTML = '<div class="ms-edit-group-efforts-empty">No milestones in this group yet — add some below.</div>';
+      list.innerHTML = '<div class="ms-edit-group-efforts-empty">No milestones in this theme yet — add some below.</div>';
       return;
     }
     list.innerHTML = group.efforts.map(function(rec, idx) {
       return '<div class="ms-edit-group-effort-row">'
         + '<span class="ms-color-dot" style="background:' + (rec.color || '#3b82f6') + '"></span>'
         + '<span class="name">' + rec.name + '</span>'
-        + '<button class="ms-edit-group-effort-remove" type="button" title="Remove from group" onclick="msEditGroupRemoveEffort(' + idx + ')">'
+        + '<button class="ms-edit-group-effort-remove" type="button" title="Remove from theme" onclick="msEditGroupRemoveEffort(' + idx + ')">'
         +   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>'
         + '</button>'
         + '</div>';
@@ -12348,7 +12348,7 @@
     var rec = group.efforts[idx];
     if (!rec) return;
     group.efforts.splice(idx, 1);
-    rec.sub = 'Standalone — not part of a group';
+    rec.sub = 'Standalone — not part of a theme';
     MS_OTHER.push(rec);
 
     renderMsEditGroupEffortsList();
@@ -12425,7 +12425,7 @@
     if (_msOpenGroupId === group.id) closeMsGroupDrawer();
 
     group.efforts.forEach(function(rec) {
-      rec.sub = 'Standalone — not part of a group';
+      rec.sub = 'Standalone — not part of a theme';
       MS_OTHER.push(rec);
     });
     MS_GROUPS.splice(idx, 1);
@@ -16943,9 +16943,9 @@
       html += '<div class="ms-rpt-section">'
         + '<div class="ms-rpt-section-eyebrow">Accuracy</div>'
         + '<div class="ms-rpt-section-title">Estimate vs. Actual</div>'
-        + '<div class="ms-rpt-section-sub">Comparing planned estimates against hours logged, per group.</div>'
+        + '<div class="ms-rpt-section-sub">Comparing planned estimates against hours logged, per theme.</div>'
         + '<table class="ms-rpt-est-table">'
-        + '<thead><tr><th>Milestone group</th><th>Estimated</th><th>Logged</th><th>Remaining</th><th>% Complete</th></tr></thead>'
+        + '<thead><tr><th>Theme</th><th>Estimated</th><th>Logged</th><th>Remaining</th><th>% Complete</th></tr></thead>'
         + '<tbody>';
       data.groups.forEach(function(gd) {
         var gs = {est:0, log:0, rem:0, pct:gd.group.pct};
@@ -17004,7 +17004,7 @@
       unestList.forEach(function(u) {
         html += '<div class="ms-rpt-ms-card" style="border-left-color:' + _msRptEsc(u.color) + '">'
           + '<div class="ms-rpt-ms-card-hdr"><div class="ms-rpt-ms-card-left"><div class="ms-rpt-ms-name">' + _msRptEsc(u.name) + '</div>'
-          + '<div class="ms-rpt-ms-meta"><span class="ms-rpt-ms-meta-item">Group: <strong>' + _msRptEsc(u.group) + '</strong></span></div></div>'
+          + '<div class="ms-rpt-ms-meta"><span class="ms-rpt-ms-meta-item">Theme: <strong>' + _msRptEsc(u.group) + '</strong></span></div></div>'
           + '<span class="ms-rpt-ms-badge planned">No estimate</span></div>'
           + '<div class="ms-rpt-ms-card-body"><div class="ms-rpt-ms-summary">This effort does not have an estimate yet. Remaining time may be less accurate.</div></div>'
           + '</div>';
@@ -17044,7 +17044,7 @@
           hasRisk = true;
           html += '<div class="ms-rpt-risk-item"><div class="ms-rpt-risk-dot blue"></div><div class="ms-rpt-risk-content">'
             + '<div class="ms-rpt-risk-title">Missing due date — ' + _msRptEsc(gd.group.name) + '</div>'
-            + '<div class="ms-rpt-risk-desc">This milestone group does not have a due date. Overdue status and timeline projections are unavailable.</div>'
+            + '<div class="ms-rpt-risk-desc">This theme does not have a due date. Overdue status and timeline projections are unavailable.</div>'
             + '</div></div>';
         }
       });
@@ -17070,7 +17070,7 @@
       compItems.forEach(function(c) {
         html += '<div class="ms-rpt-ms-card" style="border-left-color:' + _msRptEsc(c.color) + '">'
           + '<div class="ms-rpt-ms-card-hdr"><div class="ms-rpt-ms-card-left"><div class="ms-rpt-ms-name">' + _msRptEsc(c.name) + '</div>'
-          + '<div class="ms-rpt-ms-meta"><span class="ms-rpt-ms-meta-item">Group: <strong>' + _msRptEsc(c.group) + '</strong></span>'
+          + '<div class="ms-rpt-ms-meta"><span class="ms-rpt-ms-meta-item">Theme: <strong>' + _msRptEsc(c.group) + '</strong></span>'
           + (c.due ? '<span class="ms-rpt-ms-meta-item">Completed by: <strong>' + _msRptEsc(c.due) + '</strong></span>' : '')
           + '<span class="ms-rpt-ms-meta-item">Est: <strong>' + c.est + 'h</strong></span>'
           + '<span class="ms-rpt-ms-meta-item">Logged: <strong>' + c.log + 'h</strong></span>'
@@ -17137,7 +17137,7 @@
       + '<div class="ms-rpt-ms-card-left">'
       + '<div class="ms-rpt-ms-name">' + _msRptEsc(e.name) + '</div>'
       + '<div class="ms-rpt-ms-meta">'
-      + (groupName ? '<span class="ms-rpt-ms-meta-item">Group: <strong>' + _msRptEsc(groupName) + '</strong></span>' : '<span class="ms-rpt-ms-meta-item">Standalone</span>')
+      + (groupName ? '<span class="ms-rpt-ms-meta-item">Theme: <strong>' + _msRptEsc(groupName) + '</strong></span>' : '<span class="ms-rpt-ms-meta-item">Standalone</span>')
       + (e.board ? '<span class="ms-rpt-ms-meta-item">Board: <strong>' + _msRptEsc(e.board) + '</strong></span>' : '')
       + (e.due   ? '<span class="ms-rpt-ms-meta-item">Due: <strong>' + _msRptEsc(e.due) + '</strong></span>' : '<span class="ms-rpt-ms-meta-item" style="color:var(--error)">No due date</span>')
       + '</div></div>'
@@ -20725,15 +20725,15 @@
           <div class="ms-rpt-pick-list" id="msRptMsPickerList"></div>
         </div>
         <div class="ms-rpt-field" id="msRptGroupScopeWrap">
-          <label class="ms-rpt-label" for="msRptGroupScope">Groups</label>
+          <label class="ms-rpt-label" for="msRptGroupScope">Themes</label>
           <select class="ms-rpt-select" id="msRptGroupScope" onchange="msRptToggleGroupPicker()">
-            <option value="all">All groups</option>
-            <option value="specific">Select specific groups</option>
-            <option value="ungrouped">Ungrouped milestones only</option>
+            <option value="all">All themes</option>
+            <option value="specific">Select specific themes</option>
+            <option value="ungrouped">Milestones with no theme only</option>
           </select>
         </div>
         <div class="ms-rpt-field" id="msRptGroupPickerWrap" style="display:none">
-          <label class="ms-rpt-label">Choose groups</label>
+          <label class="ms-rpt-label">Choose themes</label>
           <div class="ms-rpt-pick-list" id="msRptGroupPickerList"></div>
         </div>
       </div>
@@ -20888,7 +20888,7 @@
                 <div class="nms-color-opt" style="background:var(--board-working);" onclick="pickNmsColor(this)" data-hex="#06b6d4"></div>
                 <div class="nms-color-opt" style="background:var(--text-secondary);" onclick="pickNmsColor(this)" data-hex="#6b7280"></div>
               </div>
-              <div class="nms-field-hint"><span class="ms-color-dot" id="nmsColorPreviewDot" style="background:#3b82f6"></span>This color identifies <strong id="nmsColorPreviewName">this milestone</strong> across groups and the Efforts board.</div>
+              <div class="nms-field-hint"><span class="ms-color-dot" id="nmsColorPreviewDot" style="background:#3b82f6"></span>This color identifies <strong id="nmsColorPreviewName">this milestone</strong> across themes and the Efforts board.</div>
             </div>
           </div><!-- /nms-section -->
 
@@ -20901,36 +20901,36 @@
             <div class="nms-section-title">Organization &amp; Planning</div>
 
             <div class="nms-field">
-              <label class="nms-label">Group / Category <span class="nms-opt">(optional)</span></label>
+              <label class="nms-label">Theme <span class="nms-opt">(optional)</span></label>
               <select class="nms-select" id="nmsGroupSelect" onchange="onNmsGroupChange(this)">
-                <option value="">No group — standalone milestone</option>
-                <option value="group-1">Group 1 — Core Integrations</option>
-                <option value="group-2">Group 2 — Platform Stability</option>
-                <option value="group-3">Group 3 — Billing &amp; Auth</option>
-                <option value="__new__">+ Create new group</option>
+                <option value="">No theme — standalone milestone</option>
+                <option value="group-1">Core Integrations</option>
+                <option value="group-2">Platform Stability</option>
+                <option value="group-3">Billing &amp; Auth</option>
+                <option value="__new__">+ Create new theme</option>
               </select>
-              <div class="nms-field-hint" id="nmsGroupHint">Not every milestone needs a group — leave this as "No group" to keep it standalone.</div>
+              <div class="nms-field-hint" id="nmsGroupHint">Not every milestone belongs to a theme — leave this as "No theme" to keep it standalone.</div>
             </div>
 
             <!-- Inline "+ Create new group" form (mirrors the "+ Create new organization" pattern) -->
             <div class="nms-new-group-form" id="nmsNewGroupForm">
               <div class="nms-new-group-form-hdr">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
-                <span>Create new group</span>
+                <span>Create new theme</span>
                 <button type="button" class="nms-new-group-close" onclick="nmsCloseNewGroup()" title="Cancel">
                   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l6 6M9 3l-6 6"/></svg>
                 </button>
               </div>
               <div class="nms-field">
-                <label class="nms-label">Group name <span class="nms-req">*</span></label>
-                <input class="nms-input" id="nmsNewGroupName" type="text" placeholder="e.g. Group 4 – Mobile" oninput="updateNmsNewGroupSave()">
+                <label class="nms-label">Theme name <span class="nms-req">*</span></label>
+                <input class="nms-input" id="nmsNewGroupName" type="text" placeholder="e.g. Mobile experience" oninput="updateNmsNewGroupSave()">
               </div>
               <div class="nms-field">
-                <label class="nms-label">Group description <span class="nms-opt">(optional)</span></label>
-                <textarea class="nms-textarea" id="nmsNewGroupDesc" placeholder="What does this group cover?" style="min-height:52px"></textarea>
+                <label class="nms-label">Theme description <span class="nms-opt">(optional)</span></label>
+                <textarea class="nms-textarea" id="nmsNewGroupDesc" placeholder="What does this theme cover?" style="min-height:52px"></textarea>
               </div>
               <div class="nms-field">
-                <label class="nms-label">Group color <span class="nms-opt">(optional)</span></label>
+                <label class="nms-label">Theme colour <span class="nms-opt">(optional)</span></label>
                 <div class="nms-colors" id="nmsNewGroupColors">
                   <div class="nms-color-opt active" style="background:#3b82f6;" onclick="pickNmsGroupColor(this)" data-hex="#3b82f6"></div>
                   <div class="nms-color-opt" style="background:var(--success);" onclick="pickNmsGroupColor(this)" data-hex="#10b981"></div>
@@ -20939,7 +20939,7 @@
                   <div class="nms-color-opt" style="background:#ef4444;" onclick="pickNmsGroupColor(this)" data-hex="#ef4444"></div>
                   <div class="nms-color-opt" style="background:#ec4899;" onclick="pickNmsGroupColor(this)" data-hex="#ec4899"></div>
                 </div>
-                <div class="nms-field-hint"><span class="ms-color-dot" id="nmsNewGroupColorPreviewDot" style="background:#3b82f6"></span>This color identifies <strong id="nmsNewGroupColorPreviewName">this group</strong> on milestone cards and the Efforts board.</div>
+                <div class="nms-field-hint"><span class="ms-color-dot" id="nmsNewGroupColorPreviewDot" style="background:#3b82f6"></span>This color identifies <strong id="nmsNewGroupColorPreviewName">this theme</strong> on milestone cards and the Efforts board.</div>
               </div>
               <div class="nms-field">
                 <label class="nms-label">Sprint <span class="nms-opt">(optional)</span></label>
@@ -20953,15 +20953,15 @@
               <div class="nms-field">
                 <div class="nms-date-row">
                   <div>
-                    <label class="nms-label">Start date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Start date can come from the milestone itself, the milestone group, or the earliest linked effort date, depending on available data."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
+                    <label class="nms-label">Start date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Start date can come from the milestone itself, its theme, or the earliest linked effort date, depending on available data."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
                     <input class="nms-input" id="nmsNewGroupStartDate" type="date">
                   </div>
                   <div>
-                    <label class="nms-label">Due date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Due date can come from the milestone itself or the milestone group. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
+                    <label class="nms-label">Due date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Due date can come from the milestone itself or its theme. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
                     <input class="nms-input" id="nmsNewGroupDueDate" type="date">
                   </div>
                 </div>
-                <div class="nms-field-hint">No timeline yet? Leave these blank — the group can be scheduled later.</div>
+                <div class="nms-field-hint">No timeline yet? Leave these blank — the theme can be scheduled later.</div>
               </div>
               <div class="nms-field">
                 <label class="nms-label">Status <span class="nms-opt">(optional)</span></label>
@@ -20978,7 +20978,7 @@
               </div>
               <div class="nms-new-group-actions">
                 <button type="button" class="nms-btn" onclick="nmsCloseNewGroup()">Cancel</button>
-                <button type="button" class="nms-btn primary" id="nmsSaveNewGroupBtn" onclick="saveNmsNewGroup()" disabled>Save group</button>
+                <button type="button" class="nms-btn primary" id="nmsSaveNewGroupBtn" onclick="saveNmsNewGroup()" disabled>Save theme</button>
               </div>
             </div>
 
@@ -20995,11 +20995,11 @@
             <div class="nms-field">
               <div class="nms-date-row">
                 <div>
-                  <label class="nms-label">Start date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Start date can come from the milestone itself, the milestone group, or the earliest linked effort date, depending on available data."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
+                  <label class="nms-label">Start date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Start date can come from the milestone itself, its theme, or the earliest linked effort date, depending on available data."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
                   <input class="nms-input" id="nmsStartDate" type="date">
                 </div>
                 <div>
-                  <label class="nms-label">Due date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Due date can come from the milestone itself or the milestone group. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
+                  <label class="nms-label">Due date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Due date can come from the milestone itself or its theme. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
                   <input class="nms-input" id="nmsTargetDate" type="date" oninput="updateNmsCreate()">
                 </div>
               </div>
@@ -21578,7 +21578,7 @@
     var btn = document.getElementById('nmsSaveNewGroupBtn');
     if (btn) btn.disabled = name.length === 0;
     var preview = document.getElementById('nmsNewGroupColorPreviewName');
-    if (preview) preview.textContent = name || 'this group';
+    if (preview) preview.textContent = name || 'this theme';
     updateNmsCreate();
   }
 
@@ -21715,12 +21715,12 @@
       _msRemoveRecordById(_nmsEditId);
     }
     if (!groupId) {
-      rec.sub = 'Standalone — not part of a group';
+      rec.sub = 'Standalone — not part of a theme';
       MS_OTHER.push(rec);
     } else {
       var group = MS_GROUPS.find(function(ph){ return ph.id === groupId; });
       if (group) { delete rec.sub; group.efforts.push(rec); }
-      else { rec.sub = 'Standalone — not part of a group'; MS_OTHER.push(rec); }
+      else { rec.sub = 'Standalone — not part of a theme'; MS_OTHER.push(rec); }
     }
 
     renderMsGroupCards();
@@ -21908,11 +21908,11 @@
     if (group && p.idx > -1 && p.idx < group.efforts.length) group.efforts.splice(p.idx, 1);
   }
 
-  // Keeps the "N groups · M efforts" / standalone count strings in sync with
-  // the live arrays after any create / edit / group-creation mutation.
+  // Keeps the "N themes · M efforts" / standalone count strings in sync with
+  // the live arrays after any create / edit / theme-creation mutation.
   function _msRefreshSectionCounts() {
     var totalEfforts = MS_GROUPS.reduce(function(sum, ph){ return sum + ph.efforts.length; }, 0);
-    var cntTxt = MS_GROUPS.length + ' group' + (MS_GROUPS.length === 1 ? '' : 's')
+    var cntTxt = MS_GROUPS.length + ' theme' + (MS_GROUPS.length === 1 ? '' : 's')
       + ' · ' + totalEfforts + ' effort' + (totalEfforts === 1 ? '' : 's');
     var groupCnt = document.getElementById('msGroupSecCnt');
     if (groupCnt) groupCnt.textContent = cntTxt;
@@ -23499,7 +23499,7 @@ function toggleSidebarCollapse(){
 
 <!-- Group dropdown -->
 <div class="ms-bulk-dd" id="msBulkDdBoard">
-  <div class="ms-bulk-dd-hdr">Move to Group</div>
+  <div class="ms-bulk-dd-hdr">Move to theme</div>
   <div class="ms-bulk-dd-item" onclick="msBulkApply('group','group-1')">
     <span class="ms-bulk-dd-dot" style="background:#3b82f6"></span>Core Integrations
   </div>
@@ -23510,7 +23510,7 @@ function toggleSidebarCollapse(){
     <span class="ms-bulk-dd-dot" style="background:var(--warning)"></span>Billing &amp; Auth
   </div>
   <div class="ms-bulk-dd-divider"></div>
-  <div class="ms-bulk-dd-item" onclick="msBulkApply('group',null)" style="color:var(--text-muted)">Remove from group</div>
+  <div class="ms-bulk-dd-item" onclick="msBulkApply('group',null)" style="color:var(--text-muted)">Remove from theme</div>
 </div>
 
 <!-- Priority dropdown -->
@@ -23552,8 +23552,8 @@ function toggleSidebarCollapse(){
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 2l3 3-8 8-3.5 1 1-3.5z" stroke-linejoin="round" stroke-linecap="round"/></svg>
           </div>
           <div>
-            <div class="nms-title">Edit Group</div>
-            <div class="nms-sub">Update this group's details, planning, and milestones.</div>
+            <div class="nms-title">Edit theme</div>
+            <div class="nms-sub">Update this theme's details, planning, and milestones.</div>
           </div>
         </div>
         <button class="nms-close" onclick="closeMsGroupEditModal()">
@@ -23563,11 +23563,11 @@ function toggleSidebarCollapse(){
     </div>
     <div class="nms-body" style="padding:20px 28px">
       <div class="nms-field">
-        <label class="nms-label">Group name <span class="nms-req">*</span></label>
-        <input class="nms-input" id="msEditGroupName" type="text" placeholder="e.g. Core Integrations" oninput="document.getElementById('msEditGroupColorPreviewName').textContent = this.value.trim() || 'this group'">
+        <label class="nms-label">Theme name <span class="nms-req">*</span></label>
+        <input class="nms-input" id="msEditGroupName" type="text" placeholder="e.g. Core Integrations" oninput="document.getElementById('msEditGroupColorPreviewName').textContent = this.value.trim() || 'this theme'">
       </div>
       <div class="nms-field">
-        <label class="nms-label">Group color</label>
+        <label class="nms-label">Theme colour</label>
         <div class="nms-colors" id="msEditGroupColors">
           <div class="nms-color-opt" style="background:#3b82f6;" onclick="pickMsEditGroupColor(this)" data-hex="#3b82f6"></div>
           <div class="nms-color-opt" style="background:var(--success);" onclick="pickMsEditGroupColor(this)" data-hex="#10b981"></div>
@@ -23576,11 +23576,11 @@ function toggleSidebarCollapse(){
           <div class="nms-color-opt" style="background:#ef4444;" onclick="pickMsEditGroupColor(this)" data-hex="#ef4444"></div>
           <div class="nms-color-opt" style="background:#ec4899;" onclick="pickMsEditGroupColor(this)" data-hex="#ec4899"></div>
         </div>
-        <div class="nms-field-hint"><span class="ms-color-dot" id="msEditGroupColorPreviewDot" style="background:#3b82f6"></span>This color identifies <strong id="msEditGroupColorPreviewName">this group</strong> on milestone cards and the Efforts board.</div>
+        <div class="nms-field-hint"><span class="ms-color-dot" id="msEditGroupColorPreviewDot" style="background:#3b82f6"></span>This color identifies <strong id="msEditGroupColorPreviewName">this theme</strong> on milestone cards and the Efforts board.</div>
       </div>
       <div class="nms-field">
-        <label class="nms-label">Group description <span class="nms-opt">(optional)</span></label>
-        <textarea class="nms-textarea" id="msEditGroupDesc" placeholder="What does this group cover?" style="min-height:52px"></textarea>
+        <label class="nms-label">Theme description <span class="nms-opt">(optional)</span></label>
+        <textarea class="nms-textarea" id="msEditGroupDesc" placeholder="What does this theme cover?" style="min-height:52px"></textarea>
       </div>
       <div class="nms-field">
         <label class="nms-label">Sprint <span class="nms-opt">(optional)</span></label>
@@ -23594,15 +23594,15 @@ function toggleSidebarCollapse(){
       <div class="nms-field">
         <div class="nms-date-row">
           <div>
-            <label class="nms-label">Start date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Start date can come from the milestone itself, the milestone group, or the earliest linked effort date, depending on available data."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
+            <label class="nms-label">Start date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Start date can come from the milestone itself, its theme, or the earliest linked effort date, depending on available data."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
             <input class="nms-input" id="msEditGroupStartDate" type="date">
           </div>
           <div>
-            <label class="nms-label">Due date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Due date can come from the milestone itself or the milestone group. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
+            <label class="nms-label">Due date <span class="nms-opt">(optional)</span><span class="ms-info-ico" title="Due date can come from the milestone itself or its theme. If no due date exists, overdue status and timeline projections may not be available."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></svg></span></label>
             <input class="nms-input" id="msEditGroupDueDate" type="date">
           </div>
         </div>
-        <div class="nms-field-hint">No timeline yet? Leave these blank — the group can be scheduled later.</div>
+        <div class="nms-field-hint">No timeline yet? Leave these blank — the theme can be scheduled later.</div>
       </div>
       <div class="nms-field">
         <label class="nms-label">Status <span class="nms-opt">(optional)</span></label>
@@ -23618,7 +23618,7 @@ function toggleSidebarCollapse(){
         <input class="nms-input" id="msEditGroupLink" type="url" placeholder="https://...">
       </div>
       <div class="ms-group-edit-section">
-        <div class="ms-group-edit-section-title">Milestones in this group <span class="nms-opt" id="msEditGroupEffortCount">(0)</span></div>
+        <div class="ms-group-edit-section-title">Milestones in this theme <span class="nms-opt" id="msEditGroupEffortCount">(0)</span></div>
         <div class="ms-edit-group-efforts-list" id="msEditGroupEffortsList"></div>
         <div class="nms-efforts-search" onclick="document.getElementById('msEditGroupEffortSearch').focus()">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>
@@ -24365,7 +24365,8 @@ function toggleSidebarCollapse(){
   }
   .nef-tag-chip button { border: none; background: transparent; color: inherit; cursor: pointer; font-size: var(--fs-xs); line-height: 1; padding: 2px 3px; opacity: .6; border-radius: var(--radius-sm); }
   .nef-tag-chip button:hover { opacity: 1; background: rgba(0,0,0,.06); }
-  .nef-tag-sugg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .nef-tag-sugg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .nef-tag-sugg-lbl { font-size: var(--fs-xs); color: var(--text-muted); margin-right: 4px; }
   .nef-tag-sugg button {
     font-size: var(--fs-xs); padding: 3px 9px; border-radius: var(--r-pill); border: 1px dashed var(--border-strong);
     background: transparent; color: var(--text-secondary); cursor: pointer; font-family: var(--font);
@@ -27763,7 +27764,35 @@ function toggleSidebarCollapse(){
      NEW / EDIT EFFORT FORM
      ══════════════════════════════════════════════════════════════════════════ */
   var formMode = 'create', formId = null, formTags = [], formSubs = [], formType = 'feature', formPrio = 'medium', formPerson = '';
-  var TAG_SUGGESTIONS = ['DEV', 'DESIGN', 'QA', 'PM', 'Frontend', 'Backend', 'Infra', 'Security', 'Accessibility', 'Mobile', 'Growth', 'Design System', 'Client', 'Research'];
+  /* ── Tag suggestions ─────────────────────────────────────────────────────
+     A fixed alphabet of tags goes stale the day someone coins a new one, and
+     it buries the two or three a team is actually using this week. The list
+     below is ordered by how recently a tag was used, most recent first, and
+     seeded from the dataset by the age of the effort carrying each tag.
+     Applying a tag moves it back to the front. */
+  var TAG_RECENT = (function () {
+    var seen = {}, out = [];
+    D.slice()
+      .sort(function (a, b) {
+        var at = (a.history && a.history[0] && a.history[0].when) || '';
+        var bt = (b.history && b.history[0] && b.history[0].when) || '';
+        return bt < at ? -1 : bt > at ? 1 : 0;
+      })
+      .forEach(function (e) {
+        (e.tags || []).forEach(function (t) {
+          if (!seen[t]) { seen[t] = 1; out.push(t); }
+        });
+      });
+    return out;
+  })();
+
+  function touchTags(tags) {
+    (tags || []).forEach(function (t) {
+      var i = TAG_RECENT.indexOf(t);
+      if (i !== -1) TAG_RECENT.splice(i, 1);
+      TAG_RECENT.unshift(t);
+    });
+  }
 
   window.efOpenForm = function (mode, id, presetCol) {
     closeCtx();
@@ -27954,8 +27983,11 @@ function toggleSidebarCollapse(){
       chip.innerHTML = esc(t) + '<button type="button" onclick="efDropTag(' + i + ')" aria-label="Remove">✕</button>';
       box.insertBefore(chip, inp);
     });
-    byId('nefTagSugg').innerHTML = TAG_SUGGESTIONS.filter(function (t) { return formTags.indexOf(t) === -1; })
-      .slice(0, 9).map(function (t) { return '<button onclick="efPushTag(\'' + esc(t) + '\')">+ ' + esc(t) + '</button>'; }).join('');
+    var sugg = TAG_RECENT.filter(function (t) { return formTags.indexOf(t) === -1; }).slice(0, 9);
+    byId('nefTagSugg').innerHTML = sugg.length
+      ? '<span class="nef-tag-sugg-lbl">Recently used</span>' +
+        sugg.map(function (t) { return '<button onclick="efPushTag(\'' + esc(t) + '\')">+ ' + esc(t) + '</button>'; }).join('')
+      : '';
   }
   window.efTagKey = function (ev) {
     var inp = ev.target;
@@ -28036,6 +28068,7 @@ function toggleSidebarCollapse(){
       var due = byId('nefDue').value;
       if ((e.due || '') !== due) { changes.push('due date'); e.due = due; }
       if ((e.tags || []).join('|') !== formTags.join('|')) { changes.push('tags'); e.tags = formTags.slice(); }
+      touchTags(formTags);
       /* Preserve done-state of existing sub-efforts, number the new ones */
       e.subs = subs.map(function (s, i) {
         return { id: s.id || (e.id + '-' + (i + 1)), name: s.name.trim(), est: s.est, done: !!s.done };
@@ -28068,6 +28101,7 @@ function toggleSidebarCollapse(){
       ne.history.unshift({ kind: 'time', text: '<b>' + esc(meName()) + '</b> logged <b>' + fmtDur(startLog) + '</b>', when: EF.EF_TODAY + ' 09:00' });
     }
     D.push(ne);
+    touchTags(formTags);
     window.efCloseForm();
     EF.state.board = bId;
     renderAll();
