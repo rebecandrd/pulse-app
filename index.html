@@ -488,15 +488,19 @@
           </button>
           <div class="ph-vis-menu" id="phVisMenu"></div>
         </div>
+        <div class="ph-vis-wrap">
+          <button class="ph-vis-btn" id="phKpiBtn" aria-haspopup="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="3" height="7" rx="1"/><rect x="6.5" y="4" width="3" height="10" rx="1"/><rect x="11" y="9" width="3" height="5" rx="1"/></svg>
+            Highlights
+          </button>
+          <div class="ph-vis-menu" id="phKpiMenu"></div>
+        </div>
       </div>
 
       <!-- KPIs -->
-      <div class="kpi-row" data-section="pm-kpis">
-        <div class="kpi-card kpi-blue"><div class="kpi-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h8"/></svg></div><div class="kpi-body"><div class="kpi-num">5</div><div class="kpi-label">Active projects</div><div class="kpi-delta up"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8V2M2 5l3-3 3 3"/></svg>+1 this month</div></div></div>
-        <div class="kpi-card kpi-green"><div class="kpi-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg></div><div class="kpi-body"><div class="kpi-num">49</div><div class="kpi-label">Open efforts</div><div class="kpi-delta">across 5 projects</div></div></div>
-        <div class="kpi-card kpi-purple"><div class="kpi-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5 8h6M9 6l2 2-2 2"/></svg></div><div class="kpi-body"><div class="kpi-num">8</div><div class="kpi-label">Pending reviews</div><div class="kpi-delta down"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2v6M2 5l3 3 3-3"/></svg>3 overdue</div></div></div>
-        <div class="kpi-card kpi-red"><div class="kpi-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3M8 11h.01"/></svg></div><div class="kpi-body"><div class="kpi-num">2</div><div class="kpi-label">Active blockers</div><div class="kpi-delta down" style="color:var(--error)">critical</div></div></div>
-      </div>
+      <!-- Which four numbers lead the dashboard is a per-person choice;
+           the set lives in the Highlights menu above. -->
+      <div class="kpi-row" data-section="pm-kpis" id="phKpiRow"></div>
 
       <!-- ══════ WEEKLY HOURS ══════
            2.1 every project I manage, with the week's hours
@@ -527,54 +531,66 @@
       <!-- Projects table -->
       <div class="card" data-section="pm-projects">
         <div class="card-hdr"><div class="card-hdr-title"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h8"/></svg>All Projects</div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:var(--fs-xs);color:var(--text-muted)">5 projects</span><a href="projects.html" class="card-hdr-action">View all</a></div></div>
-        <table class="data-table">
-          <thead><tr><th>Project</th><th>Temperature</th><th>Sprint</th><th>Team</th><th>Efforts</th><th>Due date</th></tr></thead>
-          <tbody>
-            <tr onclick="location.href='project-detail.html'"><td><div style="display:flex;align-items:center;gap:9px"><div class="pt-icon">ES</div><div><div class="pt-name">EventSquid</div><div class="pt-client">Squid Events Ltd.</div></div></div></td><td><span class="badge s-ontrack"><div class="badge-dot" style="background:#059669"></div>On Track</span></td><td><div class="pt-sprint"><span class="pt-sprint-lbl">Sprint 3 · Apr 1–30</span><div class="pt-prog"><div class="pt-prog-bar"><div class="prog-fill" style="width:38%"></div></div><span style="font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--text-secondary)">38%</span></div></div></td><td><div class="pt-avs"><div class="pt-av" style="background:var(--avatar-blue-bg);color:var(--avatar-blue-ink)">SK</div><div class="pt-av" style="background:var(--avatar-amber-bg);color:var(--avatar-amber-ink)">LM</div><div class="pt-av" style="background:var(--success-light);color:#065f46">TR</div><div class="pt-av" style="background:var(--avatar-pink-bg);color:var(--avatar-pink-ink)">CH</div></div></td><td><span style="font-size:var(--fs-xs);font-weight:var(--fw-medium);margin-right:6px">11</span><span style="font-size:var(--fs-xs);color:var(--error);font-weight:var(--fw-medium)">1 blocked</span></td><td><span style="font-size:var(--fs-xs);color:var(--text-secondary)">Apr 30, 2026</span></td></tr>
-            <tr onclick="location.href='project-detail.html'"><td><div style="display:flex;align-items:center;gap:9px"><div class="pt-icon">CM</div><div><div class="pt-name">Chantmasters</div><div class="pt-client">Chantmasters LLC</div></div></div></td><td><span class="badge s-atrisk"><div class="badge-dot" style="background:#d97706"></div>At Risk</span></td><td><div class="pt-sprint"><span class="pt-sprint-lbl">Sprint 5 · Mar 15–Apr 14</span><div class="pt-prog"><div class="pt-prog-bar"><div class="prog-fill" style="width:52%"></div></div><span style="font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--text-secondary)">52%</span></div></div></td><td><div class="pt-avs"><div class="pt-av" style="background:var(--avatar-amber-bg);color:var(--avatar-amber-ink)">LM</div><div class="pt-av" style="background:var(--avatar-violet-bg);color:var(--avatar-violet-ink)">AK</div><div class="pt-av" style="background:var(--success-light);color:#065f46">TR</div></div></td><td><span style="font-size:var(--fs-xs);font-weight:var(--fw-medium);margin-right:6px">16</span><span style="font-size:var(--fs-xs);color:var(--error);font-weight:var(--fw-medium)">4 blocked</span></td><td><span style="font-size:var(--fs-xs);color:var(--text-secondary)">Apr 30, 2026</span></td></tr>
-            <tr onclick="location.href='project-detail.html'"><td><div style="display:flex;align-items:center;gap:9px"><div class="pt-icon">CN</div><div><div class="pt-name">Carmnet</div><div class="pt-client">Carmnet Automotive</div></div></div></td><td><span class="badge s-ontrack"><div class="badge-dot" style="background:#059669"></div>On Track</span></td><td><div class="pt-sprint"><span class="pt-sprint-lbl">Sprint 2 · Mar 1–Apr 15</span><div class="pt-prog"><div class="pt-prog-bar"><div class="prog-fill" style="width:63%"></div></div><span style="font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--text-secondary)">63%</span></div></div></td><td><div class="pt-avs"><div class="pt-av" style="background:var(--avatar-blue-bg);color:var(--avatar-blue-ink)">SK</div><div class="pt-av" style="background:#fff7ed;color:var(--warning-ink)">MV</div><div class="pt-av" style="background:var(--avatar-blue-bg);color:var(--avatar-blue-ink)">JR</div></div></td><td><span style="font-size:var(--fs-xs);font-weight:var(--fw-medium);margin-right:6px">8</span><span style="font-size:var(--fs-xs);color:var(--text-muted)">0 blocked</span></td><td><span style="font-size:var(--fs-xs);color:var(--text-secondary)">May 15, 2026</span></td></tr>
-            <tr onclick="location.href='project-detail.html'"><td><div style="display:flex;align-items:center;gap:9px"><div class="pt-icon">TA</div><div><div class="pt-name">TAPP</div><div class="pt-client">TAPP Corp</div></div></div></td><td><span class="badge s-delayed"><div class="badge-dot" style="background:var(--error)"></div>Delayed</span></td><td><div class="pt-sprint"><span class="pt-sprint-lbl" style="color:var(--error)">Sprint 4 · Behind</span><div class="pt-prog"><div class="pt-prog-bar"><div class="prog-fill" style="width:21%;background:var(--error)"></div></div><span style="font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--error)">21%</span></div></div></td><td><div class="pt-avs"><div class="pt-av" style="background:var(--avatar-blue-bg);color:var(--avatar-blue-ink)">SK</div><div class="pt-av" style="background:var(--avatar-amber-bg);color:var(--avatar-amber-ink)">LM</div><div class="pt-av" style="background:var(--success-light);color:#065f46">TR</div></div></td><td><span style="font-size:var(--fs-xs);font-weight:var(--fw-medium);margin-right:6px">19</span><span style="font-size:var(--fs-xs);color:var(--error);font-weight:var(--fw-medium)">3 blocked</span></td><td><span style="font-size:var(--fs-xs);color:var(--error);font-weight:var(--fw-medium)">May 30 — late</span></td></tr>
-            <tr onclick="location.href='project-detail.html'"><td><div style="display:flex;align-items:center;gap:9px"><div class="pt-icon">DO</div><div><div class="pt-name">DesignOps</div><div class="pt-client">Internal</div></div></div></td><td><span class="badge s-review"><div class="badge-dot" style="background:#7c3aed"></div>In Review</span></td><td><div class="pt-sprint"><span class="pt-sprint-lbl" style="color:var(--text-muted);font-style:italic">Continuous</span></div></td><td><div class="pt-avs"><div class="pt-av" style="background:var(--avatar-pink-bg);color:var(--avatar-pink-ink)">CH</div><div class="pt-av" style="background:var(--avatar-amber-bg);color:var(--avatar-amber-ink)">LM</div></div></td><td><span style="font-size:var(--fs-xs);font-weight:var(--fw-medium);margin-right:6px">6</span><span style="font-size:var(--fs-xs);color:var(--text-muted)">0 blocked</span></td><td><span style="font-size:var(--fs-xs);color:var(--text-secondary)">Apr 26, 2026</span></td></tr>
-          </tbody>
-        </table>
+        <!-- Temperature, team, effort counts and due dates all lived on
+             the project's own page; repeating them here made a wide table
+             nobody read across. What is left is the project and, when it
+             runs sprints, the one it is in. -->
+        <table class="data-table" id="phProjTable"></table>
       </div>
 
       <!-- ── Upcoming OOO ── -->
-      <div class="card" data-section="pm-ooo" style="padding:14px 16px 16px">
+      <!-- ── Days off ──
+           A list of dates cannot answer "is anyone away while this ships";
+           a bar against a calendar can. -->
+      <div class="card" data-section="pm-daysoff" style="padding:14px 16px 16px">
         <div class="card-hdr" style="margin-bottom:12px">
           <div class="card-hdr-title">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>
-            Upcoming Time Off
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v3M11 1v3M2 7h12"/></svg>
+            Days Off
           </div>
-          <span class="card-hdr-action">View all</span>
+          <a href="career-tracks.html" class="card-hdr-action">View all</a>
         </div>
-        <div class="ooo-strip">
-          <div class="ooo-card">
-            <div class="av av-md" style="background:var(--avatar-blue-bg);color:var(--avatar-blue-ink)">SK</div>
-            <div class="ooo-info"><div class="ooo-name">Sarah Kim</div><div class="ooo-proj">EventSquid</div></div>
-            <div class="ooo-meta"><div class="ooo-date">03/09</div><div class="ooo-dur">4 days</div></div>
+        <div class="dg" id="phDaysOff"></div>
+      </div>
+
+      <!-- ── Who is on what ──
+           Efforts by person and status, Working first. -->
+      <div class="card" data-section="pm-matrix" style="padding:14px 16px 16px">
+        <div class="card-hdr" style="margin-bottom:12px">
+          <div class="card-hdr-title">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+            Who is on what
           </div>
-          <div class="ooo-card">
-            <div class="av av-md" style="background:var(--avatar-amber-bg);color:var(--avatar-amber-ink)">LM</div>
-            <div class="ooo-info"><div class="ooo-name">Lucas Mora</div><div class="ooo-proj">Chantmasters</div></div>
-            <div class="ooo-meta"><div class="ooo-date">03/09</div><div class="ooo-dur">3 days</div></div>
-          </div>
-          <div class="ooo-card">
-            <div class="av av-md" style="background:var(--success-light);color:#065f46">TR</div>
-            <div class="ooo-info"><div class="ooo-name">Tom Reeves</div><div class="ooo-proj">Carmnet</div></div>
-            <div class="ooo-meta"><div class="ooo-date">03/12</div><div class="ooo-dur">1 day</div></div>
-          </div>
-          <div class="ooo-card">
-            <div class="av av-md" style="background:var(--avatar-violet-bg);color:var(--avatar-violet-ink)">AK</div>
-            <div class="ooo-info"><div class="ooo-name">Anna K.</div><div class="ooo-proj">TAPP</div></div>
-            <div class="ooo-meta"><div class="ooo-date">03/14</div><div class="ooo-dur">2 days</div></div>
-          </div>
-          <div class="ooo-card">
-            <div class="av av-md" style="background:#fff7ed;color:var(--warning-ink)">MV</div>
-            <div class="ooo-info"><div class="ooo-name">Marco V.</div><div class="ooo-proj">Pulse</div></div>
-            <div class="ooo-meta"><div class="ooo-date">03/19</div><div class="ooo-dur">7 days</div></div>
-          </div>
+          <a href="project-detail.html" class="card-hdr-action">Open boards</a>
         </div>
+        <div class="mx-wrap" id="phMatrix"></div>
+      </div>
+
+      <!-- ── Review cadence ── -->
+      <div class="card" data-section="pm-reviews" style="padding:14px 16px 16px">
+        <div class="card-hdr" style="margin-bottom:12px">
+          <div class="card-hdr-title">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.2 1.3" stroke-linecap="round"/></svg>
+            Temperature Reviews
+          </div>
+          <label class="dash-toggle" title="Notify me while a temperature review is still pending">
+            <input type="checkbox" id="phReviewNotify">
+            <span>Notify me</span>
+          </label>
+        </div>
+        <div id="phReviewCadence"></div>
+      </div>
+
+      <!-- ── Reports promised against reports sent ── -->
+      <div class="card" data-section="pm-reports" style="padding:14px 16px 16px">
+        <div class="card-hdr" style="margin-bottom:12px">
+          <div class="card-hdr-title">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3M5.5 8.5h5M5.5 11h3"/></svg>
+            Reports
+          </div>
+          <span class="card-hdr-note" id="phReportSummary"></span>
+        </div>
+        <div class="rp" id="phReports"></div>
       </div>
 
       <div class="pa-act-grid">
@@ -901,16 +917,15 @@
         </div><!-- end by-project -->
       </div><!-- end Pending Actions card -->
 
-      <!-- Recent activity -->
+      <!-- ── What moved in the last 24 hours ──
+           Twelve lines of "X moved Y" is noise when nine of them are one
+           person clearing one column, so like actions collapse into one. -->
         <div class="card" data-section="pm-activity">
-          <div class="card-hdr"><div class="card-hdr-title"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>Recent activity</div><span class="card-hdr-action">View all</span></div>
-          <div class="act-list" style="flex:1">
-            <div class="act-item"><div class="av av-sm" style="background:var(--avatar-blue-bg);color:var(--avatar-blue-ink);margin-top:1px">SK</div><div class="act-body"><div class="act-line"><span class="act-name">Sarah Kim</span> <span class="act-verb">submitted for review</span> <span class="act-task">Onboarding stepper</span></div><div class="act-meta">2 min ago<span class="act-meta-dot"></span><span class="act-proj">EventSquid</span></div></div><div class="act-time">2m</div></div>
-            <div class="act-item"><div class="av av-sm" style="background:var(--success-light);color:#065f46;margin-top:1px">TR</div><div class="act-body"><div class="act-line"><span class="act-name">Tom Reeves</span> <span class="act-verb">marked as blocked</span> <span class="act-task">Websocket sync</span></div><div class="act-meta">18 min<span class="act-meta-dot"></span><span class="act-proj">EventSquid</span></div></div><div class="act-time">18m</div></div>
-            <div class="act-item"><div class="av av-sm" style="background:var(--avatar-amber-bg);color:var(--avatar-amber-ink);margin-top:1px">LM</div><div class="act-body"><div class="act-line"><span class="act-name">Lucas Mora</span> <span class="act-verb">completed</span> <span class="act-task">User profile page v2</span></div><div class="act-meta">1h<span class="act-meta-dot"></span><span class="act-proj">TAPP</span></div></div><div class="act-time">1h</div></div>
-            <div class="act-item"><div class="av av-sm" style="background:var(--avatar-violet-bg);color:var(--avatar-violet-ink);margin-top:1px">AK</div><div class="act-body"><div class="act-line"><span class="act-name">Anna K.</span> <span class="act-verb">commented on</span> <span class="act-task">Permissions matrix UI</span></div><div class="act-meta">3h<span class="act-meta-dot"></span><span class="act-proj">TAPP</span></div></div><div class="act-time">3h</div></div>
-            <div class="act-item"><div class="av av-sm" style="background:var(--avatar-pink-bg);color:var(--avatar-pink-ink);margin-top:1px">CH</div><div class="act-body"><div class="act-line"><span class="act-name">Clara H.</span> <span class="act-verb">moved to progress</span> <span class="act-task">Mobile responsive audit</span></div><div class="act-meta">5h<span class="act-meta-dot"></span><span class="act-proj">TAPP</span></div></div><div class="act-time">5h</div></div>
+          <div class="card-hdr">
+            <div class="card-hdr-title"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>Last 24 hours</div>
+            <a href="project-detail.html" class="card-hdr-action">Full history</a>
           </div>
+          <div class="mv" id="phMoves" style="flex:1"></div>
         </div>
       </div><!-- end pa-act-grid -->
 
@@ -1143,6 +1158,7 @@
 
 <script src="js/pulse.js"></script>
 <script src="js/pulse-hours.js"></script>
+<script src="js/pulse-dash.js"></script>
 <script>
 // Dev tabs
 function switchDevTab(tabEl, contentId) {
@@ -1736,17 +1752,163 @@ function sbToggle(){
   /* ───────── Section visibility (3.5) ───────── */
   function initSections() {
     PH.initVisibilityMenu('phVisBtn', 'phVisMenu', [
-      { id: 'pm-kpis',     label: 'KPI cards' },
+      { id: 'pm-kpis',     label: 'Highlights' },
       { id: 'pm-hours',    label: 'Weekly hours' },
       { id: 'pm-working',  label: 'On the board now' },
       { id: 'pm-projects', label: 'All projects' },
-      { id: 'pm-ooo',      label: 'Upcoming time off' },
+      { id: 'pm-daysoff',  label: 'Days off' },
+      { id: 'pm-matrix',   label: 'Who is on what' },
+      { id: 'pm-reviews',  label: 'Temperature reviews' },
+      { id: 'pm-reports',  label: 'Reports' },
       { id: 'pm-pending',  label: 'Pending actions' },
-      { id: 'pm-activity', label: 'Recent activity' }
+      { id: 'pm-activity', label: 'Last 24 hours' }
     ]);
   }
 
-  function start() { paintPm(); paintWorking(); paintDesigner(); initSections(); }
+  /* ───────── Highlights ─────────
+     Four numbers lead the dashboard, but which four is a matter of what
+     you are responsible for this month, so the set is a choice rather than
+     a fixed row. Picked highlights persist the way sections do. */
+  var ICO = {
+    list:   '<path d="M2 4h12M2 8h12M2 12h8"/>',
+    clock:  '<circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/>',
+    arrow:  '<circle cx="8" cy="8" r="6"/><path d="M5 8h6M9 6l2 2-2 2"/>',
+    alert:  '<circle cx="8" cy="8" r="6"/><path d="M8 5v3M8 11h.01"/>',
+    cal:    '<rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v3M11 1v3M2 7h12"/>',
+    doc:    '<path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3"/>'
+  };
+  var HIGHLIGHTS = [
+    { id: 'projects', tone: 'blue',   ico: 'list',  num: '5',   label: 'Active projects', delta: '+1 this month',  dir: 'up',   href: 'projects.html' },
+    { id: 'efforts',  tone: 'green',  ico: 'clock', num: '49',  label: 'Open efforts',    delta: 'across 5 projects',            href: 'project-detail.html' },
+    { id: 'reviews',  tone: 'purple', ico: 'arrow', num: '8',   label: 'Pending reviews', delta: '3 overdue',      dir: 'down', href: 'project-detail.html' },
+    { id: 'blockers', tone: 'red',    ico: 'alert', num: '2',   label: 'Active blockers', delta: 'critical',       dir: 'down', href: 'project-detail.html' },
+    { id: 'hours',    tone: 'blue',   ico: 'clock', num: '318h',label: 'Logged this week',delta: 'of 340h planned',              href: 'index.html' },
+    { id: 'overdue',  tone: 'red',    ico: 'alert', num: '6',   label: 'Overdue efforts', delta: 'past their due date', dir: 'down', href: 'project-detail.html' },
+    { id: 'away',     tone: 'purple', ico: 'cal',   num: '2',   label: 'People away',     delta: 'in the next 7 days',           href: 'index.html' },
+    { id: 'unsent',   tone: 'green',  ico: 'doc',   num: '3',   label: 'Reports unsent',  delta: 'already due',    dir: 'down', href: 'index.html' }
+  ];
+  var KPI_KEY = 'pulse.highlights.v1', KPI_MAX = 4;
+
+  function readKpis() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KPI_KEY) || 'null');
+      if (v && v.length) return v;
+    } catch (e) { /* private window */ }
+    return ['projects', 'efforts', 'reviews', 'blockers'];
+  }
+  function writeKpis(ids) {
+    try { localStorage.setItem(KPI_KEY, JSON.stringify(ids)); } catch (e) { /* private window */ }
+  }
+
+  function paintKpis() {
+    var chosen = readKpis(), row = byId('phKpiRow');
+    if (!row) return;
+    row.innerHTML = chosen.map(function (id) {
+      var k = null;
+      HIGHLIGHTS.forEach(function (h) { if (h.id === id) k = h; });
+      if (!k) return '';
+      return '<a class="kpi-card kpi-' + k.tone + '" href="' + k.href + '">' +
+               '<div class="kpi-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">' + ICO[k.ico] + '</svg></div>' +
+               '<div class="kpi-body">' +
+                 '<div class="kpi-num">' + k.num + '</div>' +
+                 '<div class="kpi-label">' + k.label + '</div>' +
+                 '<div class="kpi-delta' + (k.dir ? ' ' + k.dir : '') + '">' + k.delta + '</div>' +
+               '</div></a>';
+    }).join('');
+  }
+
+  function initKpiMenu() {
+    var btn = byId('phKpiBtn'), menu = byId('phKpiMenu');
+    if (!btn || !menu) return;
+    function paintMenu() {
+      var chosen = readKpis();
+      menu.innerHTML = '<div class="ph-vis-hdr">Pick up to ' + KPI_MAX + '</div>' +
+        HIGHLIGHTS.map(function (h) {
+          var on = chosen.indexOf(h.id) !== -1;
+          var full = !on && chosen.length >= KPI_MAX;
+          return '<label class="ph-vis-item' + (full ? ' is-off' : '') + '">' +
+                   '<input type="checkbox" data-kpi="' + h.id + '"' + (on ? ' checked' : '') +
+                   (full ? ' disabled' : '') + '> ' + h.label +
+                 '</label>';
+        }).join('');
+    }
+    paintMenu();
+    menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    menu.addEventListener('change', function (e) {
+      var cb = e.target.closest('input[data-kpi]');
+      if (!cb) return;
+      var chosen = readKpis(), id = cb.dataset.kpi, i = chosen.indexOf(id);
+      if (cb.checked && i === -1) chosen.push(id);
+      if (!cb.checked && i !== -1) chosen.splice(i, 1);
+      writeKpis(chosen); paintKpis(); paintMenu();
+    });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+    document.addEventListener('click', function () { menu.classList.remove('open'); });
+  }
+
+  /* ───────── All projects ─────────
+     Only the project, and the sprint it is in when it runs sprints. The
+     Sprint column is dropped entirely when no project has one. */
+  var PROJ_ROWS = [
+    { code: 'ES', name: 'EventSquid',   client: 'Squid Events Ltd.', sprint: { name: 'Sprint 3', window: 'Apr 1–30',    pct: 38 } },
+    { code: 'CM', name: 'Chantmasters', client: 'Chantmasters LLC',  sprint: { name: 'Sprint 5', window: 'Mar 15–Apr 14', pct: 52 } },
+    { code: 'CN', name: 'Carmnet',      client: 'Carmnet Automotive',sprint: { name: 'Sprint 2', window: 'Mar 1–Apr 15',  pct: 63 } },
+    { code: 'TA', name: 'TAPP',         client: 'TAPP Corp',         sprint: { name: 'Sprint 4', window: 'Behind',        pct: 21, late: true } },
+    { code: 'DO', name: 'DesignOps',    client: 'Internal',          sprint: null }
+  ];
+
+  function paintProjects() {
+    var tbl = byId('phProjTable'); if (!tbl) return;
+    var anySprint = PROJ_ROWS.some(function (p) { return p.sprint; });
+
+    var h = '<thead><tr><th>Project</th>' + (anySprint ? '<th>Sprint</th>' : '') + '</tr></thead><tbody>';
+    PROJ_ROWS.forEach(function (p) {
+      h += '<tr onclick="location.href=\'project-detail.html\'">' +
+             '<td><div style="display:flex;align-items:center;gap:9px">' +
+               '<div class="pt-icon">' + p.code + '</div>' +
+               '<div><div class="pt-name">' + p.name + '</div><div class="pt-client">' + p.client + '</div></div>' +
+             '</div></td>';
+      if (anySprint) {
+        h += '<td>' + (p.sprint
+          ? '<div class="pt-sprint">' +
+              '<span class="pt-sprint-lbl"' + (p.sprint.late ? ' style="color:var(--error)"' : '') + '>' +
+                p.sprint.name + ' · ' + p.sprint.window + '</span>' +
+              '<div class="pt-prog"><div class="pt-prog-bar">' +
+                '<div class="prog-fill" style="width:' + p.sprint.pct + '%' + (p.sprint.late ? ';background:var(--error)' : '') + '"></div>' +
+              '</div>' +
+              '<span style="font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:' + (p.sprint.late ? 'var(--error)' : 'var(--text-secondary)') + '">' + p.sprint.pct + '%</span></div>' +
+            '</div>'
+          : '<span style="font-size:var(--fs-xs);color:var(--text-muted)">No sprint</span>') + '</td>';
+      }
+      h += '</tr>';
+    });
+    tbl.innerHTML = h + '</tbody>';
+  }
+
+  /* ───────── The four sections that answer "what needs me" ───────── */
+  function paintDash() {
+    if (typeof PulseDash === 'undefined') return;
+    PulseDash.renderDaysOff('phDaysOff', 4);
+    PulseDash.renderMatrix('phMatrix');
+    PulseDash.renderMoves('phMoves');
+    PulseDash.renderReports('phReports', 'phReportSummary');
+    PulseDash.renderReviewCadence('phReviewCadence');
+
+    var cb = byId('phReviewNotify');
+    if (cb) {
+      cb.checked = PulseDash.reviewNotify();
+      cb.addEventListener('change', function () {
+        PulseDash.setReviewNotify(cb.checked);
+        PulseDash.renderReviewCadence('phReviewCadence');
+      });
+    }
+  }
+
+  function start() {
+    paintPm(); paintWorking(); paintDesigner();
+    paintKpis(); initKpiMenu(); paintProjects(); paintDash();
+    initSections();
+  }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
