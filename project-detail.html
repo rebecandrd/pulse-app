@@ -24917,6 +24917,52 @@ function toggleSidebarCollapse(){
   }
   .emin-tab-x:hover { background: var(--bg-surface2); color: var(--text-primary); }
   .emin-tab-x svg { width: 11px; height: 11px; }
+  /* ── Open windows ──────────────────────────────────────────────────────
+     Several efforts can be open at once, side by side along the bottom the
+     way a mail client holds several drafts. A window collapses to one of the
+     tabs above, or expands into the full detail modal. */
+  .ewin {
+    display: flex; flex-direction: column; width: 310px; max-height: 60vh;
+    background: var(--bg-white); border: 1px solid var(--border-strong); border-bottom: none;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -6px 26px rgba(15,23,42,.17); overflow: hidden;
+  }
+  .ewin.flagged { border-color: #fcd34d; }
+  .ewin.running { border-color: var(--accent-border); }
+  .ewin-hdr {
+    display: flex; align-items: center; gap: 7px; padding: 9px 7px 9px 11px;
+    background: var(--bg-surface); border-bottom: 1px solid var(--border); cursor: pointer;
+  }
+  .ewin-hdr-body { flex: 1; min-width: 0; }
+  .ewin-hdr-id { display: block; font-size: var(--fs-xs); font-family: var(--font-mono); color: var(--text-muted); line-height: var(--lh-base); }
+  .ewin-hdr-title { display: block; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--text-primary); line-height: var(--lh-base); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ewin-btn {
+    width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+    border: none; background: transparent; color: var(--text-muted); border-radius: var(--radius-sm); cursor: pointer; padding: 0; flex-shrink: 0;
+  }
+  .ewin-btn:hover { background: var(--bg-surface2); color: var(--text-primary); }
+  .ewin-btn svg { width: 12px; height: 12px; }
+  .ewin-body { padding: 11px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+  .ewin-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .ewin-sel {
+    font-size: var(--fs-xs); font-family: var(--font); color: var(--text-primary);
+    background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 4px 7px; outline: none; cursor: pointer; max-width: 100%;
+  }
+  .ewin-sel:focus { border-color: var(--accent); box-shadow: var(--shadow-focus); }
+  .ewin-meta { font-size: var(--fs-xs); color: var(--text-secondary); }
+  .ewin-meta b { color: var(--text-primary); font-weight: var(--fw-semibold); }
+  .ewin-thread { display: flex; flex-direction: column; gap: 7px; border-top: 1px solid var(--border); padding-top: 9px; }
+  .ewin-cm { font-size: var(--fs-xs); color: var(--text-secondary); line-height: var(--lh-base); }
+  .ewin-cm-who { color: var(--text-primary); font-weight: var(--fw-semibold); }
+  .ewin-cm-empty { font-size: var(--fs-xs); color: var(--text-muted); }
+  .ewin-reply {
+    width: 100%; font-size: var(--fs-xs); font-family: var(--font); color: var(--text-primary);
+    background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 6px 8px; outline: none; resize: none; min-height: 32px;
+  }
+  .ewin-reply:focus { border-color: var(--accent); box-shadow: var(--shadow-focus); }
+
   .emin-more-wrap { position: relative; align-self: flex-end; }
   .emin-more {
     display: flex; align-items: center; gap: 5px; padding: 9px 12px; background: var(--text-primary);
@@ -25037,8 +25083,11 @@ function toggleSidebarCollapse(){
     .ef-row-hide-sm { display: none; }
     .ef-filter-panel { left: 12px; right: 12px; }
     .ef-facets { grid-template-columns: repeat(2, 1fr); }
-    .emin-dock { right: 12px; }
+    .emin-dock { right: 12px; left: 12px; justify-content: flex-end; }
     .emin-tab { min-width: 168px; }
+    /* Narrow screens cannot hold three windows side by side — shrink them
+       rather than letting the dock run off the left edge. */
+    .ewin { width: 248px; }
   }
 </style>
 
@@ -25901,7 +25950,8 @@ function toggleSidebarCollapse(){
 
   /* Open / minimized efforts and the running timer */
   var efOpenId   = null;                        /* effort currently in the detail modal */
-  var efMinList  = [];                          /* minimized effort ids, most recent last */
+  var efMinList  = [];                          /* collapsed to a tab, most recent last */
+  var efWinList  = [];                          /* open as a window in the dock, left to right */
   var efTimer    = null;                        /* { id, startedAt } — one at a time */
   var efTimerTick = null;
   var efDetailTab = 'comments';
@@ -26638,6 +26688,7 @@ function toggleSidebarCollapse(){
     if (efState.view === 'sprint')  renderSprint();
     renderDock();
     if (efOpenId) renderDetail();
+    if (efWinList.length || efMinList.length) renderDock();
   }
 
   /* ══ Drag and drop ════════════════════════════════════════════════════════ */
@@ -27026,6 +27077,7 @@ function toggleSidebarCollapse(){
     getTimer: function () { return efTimer; },
     getOpenId: function () { return efOpenId; }, setOpenId: function (v) { efOpenId = v; },
     getMinList: function () { return efMinList; },
+    getWinList: function () { return efWinList; },
     getDetailTab: function () { return efDetailTab; }, setDetailTab: function (v) { efDetailTab = v; }
   };
 
@@ -27072,10 +27124,11 @@ function toggleSidebarCollapse(){
      ══════════════════════════════════════════════════════════════════════════ */
   window.efOpenDetail = function (id) {
     var e = effort(id); if (!e) return;
-    /* Opening one effort parks any other that is currently open, so the user
-       never loses their place — the minimize-tab pattern, applied by default. */
+    /* Opening one effort moves whatever was in the modal into a window, so
+       the user never loses their place. */
     var cur = EF.getOpenId();
-    if (cur && cur !== id) parkEffort(cur);
+    if (cur && cur !== id) openWin(cur);
+    closeWin(id);
     unpark(id);
     EF.setOpenId(id);
     window.__efResetDescState();
@@ -27118,7 +27171,7 @@ function toggleSidebarCollapse(){
     h +=       '<button class="ed2-flag-btn' + (e.flagged ? ' on' : '') + '" onclick="efOpenFlag(\'' + e.id + '\')" title="' +
                  (e.flagged ? 'Edit or remove the flag' : 'Flag this effort for attention') + '">' + svg(ICO.flag) + (e.flagged ? 'Flagged' : 'Flag') + '</button>';
     h +=       '<button class="ed2-icon-btn" onclick="efOpenForm(\'edit\',\'' + e.id + '\')" title="Edit all fields">' + svg(ICO.edit) + '</button>';
-    h +=       '<button class="ed2-icon-btn" onclick="efMinimize(\'' + e.id + '\')" title="Minimize — keep it open in the dock">' + svg(ICO.min, 2) + '</button>';
+    h +=       '<button class="ed2-icon-btn" onclick="efMinimize(\'' + e.id + '\')" title="Minimize to a window — it stays open">' + svg(ICO.min, 2) + '</button>';
     h +=       '<button class="ed2-icon-btn" onclick="efToggleExpand()" title="Expand">' + svg(ICO.grow) + '</button>';
     h +=       '<button class="ed2-icon-btn" onclick="efCloseDetail()" title="Close">' + svg(ICO.close) + '</button>';
     h +=     '</div>';
@@ -27538,7 +27591,7 @@ function toggleSidebarCollapse(){
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efOpenFlag(\'' + id + '\')">' + svg(ICO.flag) + (e.flagged ? 'Edit flag' : 'Flag for attention') + '</div>';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efToggleTimer(\'' + id + '\')">' + svg(running ? ICO.stop : ICO.play) + (running ? 'Stop timer' : 'Start timer') + '</div>';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efQuickLog(\'' + id + '\')">' + svg(ICO.clock) + 'Log time</div>';
-    h += '<div class="ef-menu-item" onclick="closeEfCtx();efMinimize(\'' + id + '\')">' + svg(ICO.min, 2) + 'Open minimized</div>';
+    h += '<div class="ef-menu-item" onclick="closeEfCtx();efMinimize(\'' + id + '\')">' + svg(ICO.min, 2) + 'Open in a window</div>';
     h += '<div class="ef-menu-sep"></div><div class="ef-menu-label">Move to column</div>';
     b.cols.forEach(function (c) {
       if (c.id === e.state) return;
@@ -27694,22 +27747,122 @@ function toggleSidebarCollapse(){
     var list = EF.getMinList(), i = list.indexOf(id);
     if (i !== -1) list.splice(i, 1);
   }
+  /* ── Several efforts open at once ────────────────────────────────────────
+     An effort can be in one of three places: the full modal (one at a time),
+     a window in the dock (several at a time), or collapsed to a tab. Minimize
+     moves it from the modal into a window, so the thing you were reading is
+     still there while you open the next one. */
+  var MAX_WINS = 3;
+
+  function closeWin(id) {
+    var w = EF.getWinList(), i = w.indexOf(id);
+    if (i !== -1) w.splice(i, 1);
+  }
+
+  function openWin(id) {
+    var w = EF.getWinList();
+    unpark(id);
+    if (w.indexOf(id) !== -1) return;
+    /* Beyond three, the one opened longest ago collapses to a tab rather than
+       vanishing — nothing is ever lost by opening one more. */
+    while (w.length >= MAX_WINS) parkEffort(w.shift());
+    w.push(id);
+  }
+
   window.efMinimize = function (id) {
     id = id || EF.getOpenId(); if (!id) return;
-    parkEffort(id);
+    openWin(id);
     if (EF.getOpenId() === id) {
       EF.setOpenId(null);
       byId('ed2Overlay').classList.remove('open');
     }
     renderDock();
-    toast('<b>' + id + '</b> minimized — it stays open in the dock');
   };
-  window.efRestore = function (id) { window.efOpenDetail(id); renderDock(); };
+  /* A window steps down to a tab; a tab steps back up to a window. */
+  window.efWinCollapse = function (ev, id) {
+    if (ev) ev.stopPropagation();
+    closeWin(id); parkEffort(id); renderDock();
+  };
+  window.efWinClose = function (ev, id) {
+    if (ev) ev.stopPropagation();
+    closeWin(id); unpark(id); renderDock();
+  };
+  window.efWinExpand = function (ev, id) {
+    if (ev) ev.stopPropagation();
+    closeWin(id);
+    window.efOpenDetail(id);
+    renderDock();
+  };
+  window.efRestore = function (id) { openWin(id); renderDock(); };
   window.efDismissMin = function (ev, id) {
     ev.stopPropagation();
     unpark(id);
     renderDock();
   };
+
+  /* Edits made in a window go through the same efSetField the modal uses, so
+     the two can never drift; renderAll repaints every open surface. */
+  window.efWinField = function (id, field, value) {
+    window.efSetField(id, field, value);
+    renderDock();
+  };
+  window.efWinReply = function (ev, id) {
+    if (ev.key !== 'Enter' || ev.shiftKey) return;
+    ev.preventDefault();
+    var txt = ev.target.value.trim(); if (!txt) return;
+    var e = effort(id); if (!e) return;
+    e.comments = e.comments || [];
+    e.comments.push({ who: EF.EF_ME, when: EF.EF_TODAY + ' 09:00', text: txt });
+    ev.target.value = '';
+    EF.pushHistory(e, 'comment', '<b>' + esc(EF.meName()) + '</b> commented on this effort');
+    EF.renderAll();
+    renderDock();
+  };
+
+  function winHtml(id) {
+    var e = effort(id); if (!e) return '';
+    var tm = EF.getTimer(), running = tm && tm.id === id;
+    var b = board(e.board), lg = EF.logged(e);
+    var cms = (e.comments || []).slice(-2);
+    var h = '<div class="ewin' + (e.flagged ? ' flagged' : '') + (running ? ' running' : '') + '" data-ewin="' + id + '">';
+
+    h +=   '<div class="ewin-hdr" onclick="efWinExpand(event,\'' + id + '\')" title="Open the full effort">';
+    h +=     '<span class="emin-tab-ico" style="background:' + typeOf(e.type).color + '"></span>';
+    h +=     '<span class="ewin-hdr-body">';
+    h +=       '<span class="ewin-hdr-id">' + e.id + (running ? ' · <span data-eftimer="1">' + EF.elapsedStr() + '</span>' : '') + '</span>';
+    h +=       '<span class="ewin-hdr-title">' + esc(e.name) + '</span>';
+    h +=     '</span>';
+    h +=     '<button class="ewin-btn" onclick="efWinExpand(event,\'' + id + '\')" title="Expand">' + svg(ICO.up) + '</button>';
+    h +=     '<button class="ewin-btn" onclick="efWinCollapse(event,\'' + id + '\')" title="Collapse to a tab">' + svg(ICO.min, 2) + '</button>';
+    h +=     '<button class="ewin-btn" onclick="efWinClose(event,\'' + id + '\')" title="Close">' + svg(ICO.close, 2) + '</button>';
+    h +=   '</div>';
+
+    h +=   '<div class="ewin-body">';
+    h +=     '<div class="ewin-row">';
+    h +=       '<select class="ewin-sel" onchange="efWinField(\'' + id + '\',\'state\',this.value)" title="Status">' +
+                 b.cols.map(function (c) { return '<option value="' + c.id + '"' + (c.id === e.state ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') +
+               '</select>';
+    h +=       '<select class="ewin-sel" onchange="efWinField(\'' + id + '\',\'assignee\',this.value)" title="Assignee">' +
+                 '<option value="">Unassigned</option>' +
+                 EF.EF_PEOPLE.map(function (p) { return '<option value="' + p.id + '"' + (p.id === e.assignee ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') +
+               '</select>';
+    h +=     '</div>';
+    h +=     '<div class="ewin-meta">' + EF.fmtShort(lg) + ' logged of <b>' + (e.estimate ? EF.fmtShort(e.estimate) : 'no estimate') + '</b>' +
+               (e.due ? ' · due <b>' + EF.fmtDate(e.due) + '</b>' : '') + '</div>';
+
+    h +=     '<div class="ewin-thread">';
+    h +=       (cms.length
+                 ? cms.map(function (c) {
+                     var p = person(c.who);
+                     return '<div class="ewin-cm"><span class="ewin-cm-who">' + esc(p ? p.name.split(' ')[0] : c.who) + '</span> ' + esc(c.text) + '</div>';
+                   }).join('')
+                 : '<div class="ewin-cm-empty">No comments yet.</div>');
+    h +=       '<textarea class="ewin-reply" placeholder="Comment, then Enter…" onkeydown="efWinReply(event,\'' + id + '\')"></textarea>';
+    h +=     '</div>';
+    h +=   '</div>';
+    h += '</div>';
+    return h;
+  }
   window.efToggleMinMore = function (ev) {
     ev.stopPropagation();
     byId('eminMoreMenu').classList.toggle('open');
@@ -27721,8 +27874,8 @@ function toggleSidebarCollapse(){
   };
 
   function renderDock() {
-    var dock = byId('eminDock'), list = EF.getMinList(), tm = EF.getTimer();
-    if (!list.length) { dock.classList.remove('show'); dock.innerHTML = ''; return; }
+    var dock = byId('eminDock'), list = EF.getMinList(), wins = EF.getWinList(), tm = EF.getTimer();
+    if (!list.length && !wins.length) { dock.classList.remove('show'); dock.innerHTML = ''; return; }
     /* Most-recently minimized sits closest to the edge, like a mail client */
     var shown = list.slice(-MAX_TABS).reverse(), rest = list.slice(0, Math.max(0, list.length - MAX_TABS));
     var h = '';
@@ -27755,6 +27908,7 @@ function toggleSidebarCollapse(){
              '<button class="emin-tab-x" onclick="efDismissMin(event,\'' + id + '\')" aria-label="Close">' + svg(ICO.close, 2) + '</button>' +
            '</div>';
     });
+    h += wins.map(winHtml).join('');
     dock.innerHTML = h;
     dock.classList.add('show');
   }
