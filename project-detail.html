@@ -5828,8 +5828,7 @@
 
       <!-- Context selector — reads "Board" on Kanban/Sprint, "Group by" on Grouped -->
       <div class="ef-ctx">
-        <span class="ef-ctx-label" id="efCtxLabel">Board</span>
-        <select class="ef-select" id="efBoardSelect" onchange="efOnBoardChange(this.value)" title="Switch board"></select>
+        <span class="ef-ctx-label" id="efCtxLabel">Group by</span>
         <select class="ef-select ef-hide" id="efGroupBySelect" onchange="efSetGroupBy(this.value)" title="Group efforts by">
           <option value="state">State</option>
           <option value="assignee">Assignee</option>
@@ -5869,10 +5868,6 @@
           <div class="ef-menu-item" onclick="efOpenForm('create')">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg>
             New Effort<span class="ef-menu-hint">N</span>
-          </div>
-          <div class="ef-menu-item" onclick="efOpenBoardModal('create')">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="4" height="10" rx="1"/><rect x="6.5" y="3" width="4" height="10" rx="1"/><path d="M13.5 6v6M11 9h5"/></svg>
-            New Board
           </div>
           <div class="ef-menu-item" onclick="efOpenSprintModal()">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v3M11 1v3M2 7h12"/></svg>
@@ -25024,6 +25019,10 @@ function toggleSidebarCollapse(){
   .ebd-ord-btn:not(:disabled):hover { background: var(--bg-surface); color: var(--text-primary); }
   .ebd-col-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--fs-sm); }
   .ebd-col-count { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+  .ebd-col-tag {
+    font-size: var(--fs-xs); color: var(--warning-ink); background: var(--warning-light);
+    border-radius: var(--r-pill); padding: 1px 7px; white-space: nowrap;
+  }
   .ebd-swatch { width: 12px; height: 12px; border-radius: var(--radius-sm); flex-shrink: 0; border: none; cursor: pointer; padding: 0; }
   .ebd-swatch.fixed { cursor: default; }
 
@@ -25143,37 +25142,12 @@ function toggleSidebarCollapse(){
         <div class="nef-sec-hdr">
           <span class="nef-sec-num">2</span>
           <span class="nef-sec-title">Where it lives</span>
-          <span class="nef-sec-note">The board, and the status it starts in</span>
+          <span class="nef-sec-note">The column it starts in</span>
         </div>
         <div class="nef-grid2">
           <div class="nef-field">
-            <label class="nef-label" for="nefBoard">Board</label>
-            <select class="nef-select" id="nefBoard" onchange="efFormBoardChange()"></select>
-          </div>
-          <div class="nef-field">
-            <label class="nef-label" for="nefState">State (column)</label>
+            <label class="nef-label" for="nefState">Column</label>
             <select class="nef-select" id="nefState" onchange="efFormStateChange()"></select>
-          </div>
-        </div>
-        <!-- Inline board creation, so "New Board" never means leaving this form -->
-        <div class="nef-inline-form" id="nefNewBoardForm">
-          <div class="nef-inline-hdr">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="4" height="10" rx="1"/><rect x="6.5" y="3" width="4" height="10" rx="1"/><path d="M13.5 6v6M11 9h5"/></svg>
-            Create a new board
-            <button class="nef-inline-close" onclick="efCancelInlineBoard()" aria-label="Cancel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
-          </div>
-          <div class="nef-field">
-            <label class="nef-label" for="nefNewBoardName">Board name</label>
-            <input class="nef-input" id="nefNewBoardName" placeholder="e.g. Design Board">
-          </div>
-          <div class="nef-field">
-            <label class="nef-label" for="nefNewBoardCols">Columns</label>
-            <input class="nef-input" id="nefNewBoardCols" placeholder="To Do, In Progress, Review, Done">
-            <span class="nef-hint">Comma separated. Each name is read as one of the project's statuses — adjust the set in Board settings.</span>
-          </div>
-          <div class="nef-inline-actions">
-            <button class="nef-btn" onclick="efCancelInlineBoard()">Cancel</button>
-            <button class="nef-btn primary" onclick="efCreateInlineBoard()">Create board</button>
           </div>
         </div>
         <div class="nef-auto-note" id="nefAutoNote"></div>
@@ -25531,6 +25505,22 @@ function toggleSidebarCollapse(){
   EF_STATUS_META.forEach(function (s) { EF_STATUS_BY_ID[s.id] = s; });
   var EF_STATUS_TAGS = EF_STATUS_META.map(function (s) { return s.name; });
 
+  /* Design is a column but not a status — Pulse has no such state to store.
+     It is the one column that cannot set a status, so an effort sitting in it
+     keeps whatever status it already had, and can drift from the board the
+     way every column used to. Everything that decides "does dropping here
+     change the status" reads col.status, which is null here and only here. */
+  var EF_EXTRA_COLS = [
+    { id: 'design', name: 'Design', color: 'var(--avatar-pink-ink)', noStatus: true }
+  ];
+
+  var EF_COL_BY_ID = {};
+  EF_STATUS_META.forEach(function (c) { EF_COL_BY_ID[c.id] = c; });
+  EF_EXTRA_COLS.forEach(function (c) { EF_COL_BY_ID[c.id] = c; });
+
+  /* The status a column means, or null when the column is not a status. */
+  function colStatus(c) { return c && !c.noStatus ? c.name : null; }
+
   var EF_TYPES = [
     { id: 'feature',     name: 'Feature',     color: '#3b5bdb' },
     { id: 'improvement', name: 'Improvement', color: '#0891b2' },
@@ -25566,24 +25556,19 @@ function toggleSidebarCollapse(){
     { id: 's5', name: 'Sprint 5', start: '2026-04-20', end: '2026-05-01', capacity: 110 }
   ];
 
-  /* A board is a name plus the statuses it shows, in order. There is no
-     separate column vocabulary any more: a column IS a status, which is why
-     dropping a card into one always sets the effort's status. */
+  /* A project has one board. Its columns are the project's statuses, in
+     order, plus Design — see EF_EXTRA_COLS for why that one is different. */
   var EF_BOARDS = [
     {
       id: 'delivery', name: 'Delivery Board', desc: 'Main build flow for the squad',
-      states: ['icebox', 'unstarted', 'working', 'blocked', 'review', 'done']
-    },
-    {
-      id: 'design', name: 'Design Board', desc: 'Research, exploration and handoff',
-      states: ['unstarted', 'working', 'blocked', 'review', 'done']
+      states: ['icebox', 'unstarted', 'working', 'blocked', 'design', 'review', 'done']
     }
   ];
 
-  /* b.cols is the board's statuses resolved to their meta, so the rest of the
+  /* b.cols is the board's columns resolved to their meta, so the rest of the
      view code can keep reading c.id / c.name / c.color unchanged. */
   function efBoardCols(b) {
-    return (b.states || []).map(function (id) { return EF_STATUS_BY_ID[id]; })
+    return (b.states || []).map(function (id) { return EF_COL_BY_ID[id]; })
                            .filter(Boolean);
   }
   EF_BOARDS.forEach(function (b) { b.cols = efBoardCols(b); });
@@ -25909,7 +25894,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-050', name: 'Client dashboard concept — three directions',
       desc: 'Three visual directions for the client-facing dashboard, to narrow to one in the next review.',
-      type: 'design', board: 'design', state: 'working', statusTag: 'Unstarted',
+      type: 'design', board: 'delivery', state: 'design', statusTag: 'Unstarted',
       priority: 'high', assignee: 'ch', milestone: 'M3 — GA', sprint: 's4',
       estimate: 16, due: '2026-04-17', tags: ['DESIGN', 'Client'],
       flagged: false, flag: null,
@@ -25920,7 +25905,7 @@ function toggleSidebarCollapse(){
     {
       id: 'PLT-051', name: 'Research: how PMs actually triage a blocked ticket',
       desc: 'Five interviews. Feeds the flag / attention design.',
-      type: 'research', board: 'design', state: 'review', statusTag: 'Working',
+      type: 'research', board: 'delivery', state: 'design', statusTag: 'Working',
       priority: 'medium', assignee: 'ak', milestone: 'M3 — GA', sprint: 's4',
       estimate: 12, due: '2026-04-15', tags: ['DESIGN', 'Research'],
       flagged: false, flag: null,
@@ -25929,7 +25914,7 @@ function toggleSidebarCollapse(){
     },
     {
       id: 'PLT-052', name: 'Icon set refresh — 24px grid',
-      desc: '', type: 'design', board: 'design', state: 'unstarted', statusTag: 'Unstarted',
+      desc: '', type: 'design', board: 'delivery', state: 'design', statusTag: 'Unstarted',
       priority: 'low', assignee: 'ch', milestone: '', sprint: '',
       estimate: 6, due: '', tags: ['DESIGN', 'Design System'],
       flagged: false, flag: null, comments: [], timeLogs: [], subs: [], reviews: [],
@@ -26111,9 +26096,14 @@ function toggleSidebarCollapse(){
     var p = prioOf(e.priority);
     return '<span class="ef-pill ef-pill-prio ef-p-' + p.id + '">' + p.name + '</span>';
   }
+  function statusMetaOf(e) {
+    var m = null;
+    EF_STATUS_META.forEach(function (x) { if (x.name === e.statusTag) m = x; });
+    return m || EF_STATUS_META[1];
+  }
   function statePill(e) {
-    var c = col(e.board, e.state);
-    return '<span class="ef-state-chip"><span class="ef-state-dot" style="background:' + c.color + '"></span>' + esc(c.name) + '</span>';
+    var m = statusMetaOf(e);
+    return '<span class="ef-state-chip"><span class="ef-state-dot" style="background:' + m.color + '"></span>' + esc(m.name) + '</span>';
   }
   /* ── Exported Figma assets (node 13088:8512) ────────────────────────────────
      Path data is copied verbatim from the SVGs Figma exported, so the glyphs
@@ -26268,7 +26258,7 @@ function toggleSidebarCollapse(){
     h +=       figAvatars(e);
     h +=       '<span class="ef-card-footright">';
     h +=         '<span class="ef-statepill" style="background:' + pill.bg + ';border-color:' + pill.bd + ';color:' + pill.fg +
-                 '" title="' + esc(c.name) + '">' + esc(c.name) + '</span>';
+                 '" title="' + esc(e.statusTag) + (c.noStatus ? ' · in the ' + esc(c.name) + ' column' : '') + '">' + esc(e.statusTag) + '</span>';
     if (e.due) {
       h +=       '<span class="ef-card-date' + (isOverdue(e) ? ' overdue' : '') + '" title="Due ' + fmtDateFull(e.due) + (isOverdue(e) ? ' — overdue' : '') + '">' + fig('cal') + fmtFigDate(e.due) + '</span>';
     }
@@ -26334,10 +26324,14 @@ function toggleSidebarCollapse(){
       h +=         '<button class="ef-col-btn" onclick="efOpenForm(\'create\',null,\'' + c.id + '\')" title="Add an effort here">' + svg(ICO.plus, 2) + '</button>';
       h +=       '</span>';
       h +=     '</div>';
-      /* The column is the status, so dropping a card here sets it. */
-      h +=     '<span class="ef-col-map" title="Efforts dropped here are set to &quot;' + esc(c.name) + '&quot;.">' +
-                 svg(ICO.sync) + 'Sets status <b>' + esc(c.name) + '</b>' +
-               '</span>';
+      /* A status column sets the status when a card lands in it. Design does
+         not, and says so rather than letting people assume it does. */
+      var cst = colStatus(c);
+      h +=     (cst
+                 ? '<span class="ef-col-map" title="Efforts dropped here are set to &quot;' + esc(cst) + '&quot;.">' +
+                     svg(ICO.sync) + 'Sets status <b>' + esc(cst) + '</b></span>'
+                 : '<span class="ef-col-map manual" title="Design is a column, not one of Pulse&#39;s statuses. An effort dropped here keeps the status it had.">' +
+                     svg(ICO.info) + 'Keeps its status</span>');
       h +=   '</div>';
       h +=   '<div class="ef-cards" data-drop="' + c.id + '">';
       h +=     cards.length ? cards.map(cardHtml).join('')
@@ -26575,16 +26569,6 @@ function toggleSidebarCollapse(){
   function renderChrome() {
     var all = filtered(), b = board(efState.board);
 
-    /* Board picker */
-    var sel = byId('efBoardSelect');
-    if (sel.dataset.n !== String(EF_BOARDS.length)) {
-      sel.innerHTML = EF_BOARDS.map(function (bb) {
-        return '<option value="' + bb.id + '">' + esc(bb.name) + '</option>';
-      }).join('') + '<option value="__new">+ Create new board…</option>';
-      sel.dataset.n = String(EF_BOARDS.length);
-    }
-    sel.value = efState.board;
-
     /* Progress across the whole board, not just the filtered slice */
     var boardAll = EF_DATA.filter(function (e) { return e.board === efState.board; });
     var done = boardAll.filter(isDone).length, pct = boardAll.length ? Math.round(done / boardAll.length * 100) : 0;
@@ -26605,10 +26589,10 @@ function toggleSidebarCollapse(){
     byId('efFilterBtn').classList.toggle('on', fc > 0);
     byId('efExportHint').textContent = all.length + ' row' + (all.length === 1 ? '' : 's');
 
-    /* Context label swaps with the view */
-    byId('efCtxLabel').textContent = efState.view === 'grouped' ? 'Group by' : 'Board';
+    /* The project has one board, so the only context control left is the
+       grouping, and it belongs to the Grouped view alone. */
+    byId('efCtxLabel').classList.toggle('ef-hide', efState.view !== 'grouped');
     byId('efGroupBySelect').classList.toggle('ef-hide', efState.view !== 'grouped');
-    byId('efBoardSelect').classList.toggle('ef-hide', efState.view === 'grouped');
 
     renderChips(all.length, boardAll.length);
     renderFacets();
@@ -26739,10 +26723,16 @@ function toggleSidebarCollapse(){
     var b = board(e.board), from = col(e.board, e.state), to = col(e.board, colId);
     var prev = { state: e.state, statusTag: e.statusTag };
     e.state = colId;
-    /* Drag and drop IS the status change — there is nothing to keep in step. */
-    e.statusTag = to.name;
-    var msg = '<b>' + e.id + '</b> is now <b>' + esc(to.name) + '</b>';
-    pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>');
+    /* For a status column, dropping IS the status change. Design is not a
+       status, so the effort keeps the one it had and the toast says so —
+       this is the one place board position and status can still disagree. */
+    var st = colStatus(to);
+    if (st) e.statusTag = st;
+    var msg = st
+      ? '<b>' + e.id + '</b> is now <b>' + esc(st) + '</b>'
+      : '<b>' + e.id + '</b> moved to <b>' + esc(to.name) + '</b> · still <b>' + esc(e.statusTag) + '</b>';
+    pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>' +
+      (st ? '' : ' · status left as <b>' + esc(e.statusTag) + '</b>'));
     renderAll();
     toast(msg, 'Undo', function () {
       e.state = prev.state; e.statusTag = prev.statusTag;
@@ -26797,12 +26787,6 @@ function toggleSidebarCollapse(){
       byId('efViewBtn' + k.charAt(0).toUpperCase() + k.slice(1)).setAttribute('aria-selected', k === v);
       byId('efView' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('active', k === v);
     });
-    renderAll();
-  };
-  window.efOnBoardChange = function (v) {
-    if (v === '__new') { byId('efBoardSelect').value = efState.board; efOpenBoardModal('create'); return; }
-    efState.board = v;
-    efState.filters.state = [];          /* column ids are board-specific */
     renderAll();
   };
   window.efSetGroupBy = function (v) { efState.groupBy = v; renderAll(); };
@@ -27052,8 +27036,9 @@ function toggleSidebarCollapse(){
     }
   });
 
-  /* statusTag is derived from the column, never stored independently. Doing
-     this once at load means the seed data cannot disagree with itself. */
+  /* Where the column is a status, statusTag is derived from it, so the seed
+     data cannot disagree with itself. The Design column is not a status, so
+     an effort there keeps the status it was given. */
   EF_DATA.forEach(function (e) {
     var m = EF_STATUS_BY_ID[e.state];
     if (m) e.statusTag = m.name;
@@ -27064,6 +27049,7 @@ function toggleSidebarCollapse(){
     EF_DATA: EF_DATA, EF_BOARDS: EF_BOARDS, EF_PEOPLE: EF_PEOPLE, EF_TYPES: EF_TYPES,
     EF_PRIOS: EF_PRIOS, EF_MILESTONES: EF_MILESTONES, EF_SPRINTS: EF_SPRINTS,
     EF_STATUS_META: EF_STATUS_META, EF_STATUS_TAGS: EF_STATUS_TAGS,
+    EF_EXTRA_COLS: EF_EXTRA_COLS, colStatus: colStatus,
     EF_BOARD_COLS: efBoardCols,
     EF_TODAY: EF_TODAY, EF_ME: EF_ME, EF_PRIO_ACCENT: EF_PRIO_ACCENT, ICO: ICO,
     state: efState,
@@ -27103,6 +27089,7 @@ function toggleSidebarCollapse(){
   var D = EF.EF_DATA, BOARDS = EF.EF_BOARDS, PEOPLE = EF.EF_PEOPLE, TYPES = EF.EF_TYPES,
       PRIOS = EF.EF_PRIOS, MILESTONES = EF.EF_MILESTONES, SPRINTS = EF.EF_SPRINTS,
       STATUS_TAGS = EF.EF_STATUS_TAGS, STATUS_META = EF.EF_STATUS_META,
+      EXTRA_COLS = EF.EF_EXTRA_COLS,
       EF_BOARD_COLS = EF.EF_BOARD_COLS, ICO = EF.ICO;
   var esc = EF.esc, byId = EF.byId, svg = EF.svg, avatar = EF.avatar, toast = EF.toast,
       effort = EF.effort, board = EF.board, col = EF.col, person = EF.person,
@@ -27328,13 +27315,14 @@ function toggleSidebarCollapse(){
     h += '<div class="ed2-rail">';
     h +=   '<div class="ed2-rail-sec"><div class="ed2-rail-title">Placement</div>';
     h +=     '<div class="ed2-rail-row">';
-    h +=       '<div><div class="ed2-rail-lbl">Board</div><select class="ed2-rail-select" onchange="efSetField(\'' + e.id + '\',\'board\',this.value)">' +
-                 BOARDS.map(function (bb) { return '<option value="' + bb.id + '"' + (bb.id === e.board ? ' selected' : '') + '>' + esc(bb.name) + '</option>'; }).join('') + '</select></div>';
-    h +=       '<div><div class="ed2-rail-lbl">State (column)</div><select class="ed2-rail-select" onchange="efSetField(\'' + e.id + '\',\'state\',this.value)">' +
+    h +=       '<div style="grid-column:1/-1"><div class="ed2-rail-lbl">Column</div><select class="ed2-rail-select" onchange="efSetField(\'' + e.id + '\',\'state\',this.value)">' +
                  b.cols.map(function (cc) { return '<option value="' + cc.id + '"' + (cc.id === e.state ? ' selected' : '') + '>' + esc(cc.name) + '</option>'; }).join('') + '</select></div>';
     h +=     '</div>';
-    h +=     '<div class="ed2-auto on">' + svg(ICO.sync) +
-               '<span>The column <b>is</b> the status. Moving this card on <b>' + esc(b.name) + '</b> sets it — right now it reads <b>' + esc(c.name) + '</b>.</span></div>';
+    h +=     (c.noStatus
+               ? '<div class="ed2-auto">' + svg(ICO.info) +
+                   '<span><b>' + esc(c.name) + '</b> is a column, not a status. This effort stays <b>' + esc(e.statusTag) + '</b> until it moves to a status column.</span></div>'
+               : '<div class="ed2-auto on">' + svg(ICO.sync) +
+                   '<span>The column <b>is</b> the status. Moving this card sets it — right now it reads <b>' + esc(c.name) + '</b>.</span></div>');
     h +=   '</div>';
 
     h +=   '<div class="ed2-rail-div"></div>';
@@ -27449,25 +27437,16 @@ function toggleSidebarCollapse(){
     var e = effort(id); if (!e) return;
     var b = board(e.board);
     if (field === 'estimate') { value = parseDur(value); }
-    if (field === 'board') {
-      /* Columns are statuses, so the effort keeps its status across boards —
-         unless the new board does not show that status, in which case it
-         lands in the first column and the status follows. */
-      var nb = board(value), match = null;
-      nb.cols.forEach(function (cc) { if (!match && cc.id === e.state) match = cc; });
-      e.board = value;
-      e.state = (match || nb.cols[0]).id;
-      e.statusTag = col(e.board, e.state).name;
-      pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this to the <b>' + esc(nb.name) + '</b> board, column <span class="mono">' + esc(col(e.board, e.state).name) + '</span>');
-      renderAll(); toast('<b>' + e.id + '</b> moved to <b>' + esc(nb.name) + '</b>');
-      return;
-    }
     if (field === 'state') {
       var to = col(e.board, value), from = col(e.board, e.state);
       e.state = value;
-      e.statusTag = to.name;
-      pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>');
-      renderAll(); toast('<b>' + e.id + '</b> is now <b>' + esc(to.name) + '</b>');
+      var st2 = to.status === null || to.noStatus ? null : to.name;
+      if (st2) e.statusTag = st2;
+      pushHistory(e, 'state', '<b>' + esc(meName()) + '</b> moved this from <span class="mono">' + esc(from.name) + '</span> to <span class="mono">' + esc(to.name) + '</span>' +
+        (st2 ? '' : ' · status left as <b>' + esc(e.statusTag) + '</b>'));
+      renderAll();
+      toast(st2 ? '<b>' + e.id + '</b> is now <b>' + esc(st2) + '</b>'
+                : '<b>' + e.id + '</b> moved to <b>' + esc(to.name) + '</b> · still <b>' + esc(e.statusTag) + '</b>');
       return;
     }
     var LBL = { statusTag: 'status', priority: 'priority', type: 'type', milestone: 'milestone', sprint: 'sprint', assignee: 'assignee', due: 'due date', estimate: 'estimate' };
@@ -27963,12 +27942,8 @@ function toggleSidebarCollapse(){
     byId('nefEditExtras').classList.toggle('ef-hide', !e);
     byId('nefNameErr').classList.remove('show');
     byId('nefName').classList.remove('err');
-    byId('nefNewBoardForm').classList.remove('open');
 
-    /* Boards / milestones / sprints */
-    byId('nefBoard').innerHTML = BOARDS.map(function (bb) {
-      return '<option value="' + bb.id + '"' + (bb.id === bId ? ' selected' : '') + '>' + esc(bb.name) + '</option>';
-    }).join('') + '<option value="__new">+ Create new board…</option>';
+    /* Milestones / sprints */
     byId('nefMilestone').innerHTML = MILESTONES.map(function (m) {
       return '<option value="' + esc(m) + '"' + (e && (e.milestone || '') === m ? ' selected' : '') + '>' + (m ? esc(m) : '— none —') + '</option>';
     }).join('');
@@ -28017,89 +27992,27 @@ function toggleSidebarCollapse(){
       return '<option value="' + c.id + '"' + (c.id === selected ? ' selected' : '') + '>' + esc(c.name) + '</option>';
     }).join('');
   }
-  window.efFormBoardChange = function () {
-    var v = byId('nefBoard').value;
-    if (v === '__new') {
-      byId('nefNewBoardForm').classList.add('open');
-      byId('nefNewBoardName').focus();
-      return;
-    }
-    byId('nefNewBoardForm').classList.remove('open');
-    fillStates(v, board(v).cols[0].id);
-    renderAutoNote();
-  };
   window.efFormStateChange = renderAutoNote;
-  window.efCancelInlineBoard = function () {
-    byId('nefNewBoardForm').classList.remove('open');
-    byId('nefBoard').value = EF.state.board;
-    fillStates(EF.state.board, board(EF.state.board).cols[0].id);
-    renderAutoNote();
-  };
-  window.efCreateInlineBoard = function () {
-    var name = byId('nefNewBoardName').value.trim();
-    if (!name) { byId('nefNewBoardName').focus(); return; }
-    var cols = byId('nefNewBoardCols').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-    if (!cols.length) cols = ['To Do', 'In Progress', 'Review', 'Done'];
-    var nb = makeBoard(name, cols);
-    byId('nefBoard').innerHTML = BOARDS.map(function (bb) {
-      return '<option value="' + bb.id + '"' + (bb.id === nb.id ? ' selected' : '') + '>' + esc(bb.name) + '</option>';
-    }).join('') + '<option value="__new">+ Create new board…</option>';
-    fillStates(nb.id, nb.cols[0].id);
-    byId('nefNewBoardForm').classList.remove('open');
-    renderAutoNote();
-    toast('Board <b>' + esc(name) + '</b> created with ' + nb.cols.length + ' columns');
-  };
-  /* New boards start with sensible status mappings, and with syncing ON so the
-     drift problem doesn't get recreated with every new board. */
-  function makeBoard(name, colNames) {
-    var GUESS = [
-      [/icebox|someday|park|later/i, 'icebox'],
-      [/^(back)?log|to ?do|brief|new|idea/i, 'unstarted'],
-      [/progress|doing|active|explor|build|dev/i, 'working'],
-      [/block|wait|hold/i, 'blocked'],
-      [/review|critique|approv|qa|test|verif/i, 'review'],
-      [/done|complete|ship|handoff|live/i, 'done']
-    ];
-    var nb = {
-      id: 'b' + (BOARDS.length + 1) + '-' + Date.now().toString(36),
-      name: name, desc: '',
-      /* Typed column names are read as statuses — a board cannot invent one. */
-      states: (function () {
-        var out = [];
-        colNames.forEach(function (cn) {
-          var sid = 'notstarted';
-          for (var g = 0; g < GUESS.length; g++) if (GUESS[g][0].test(cn)) { sid = GUESS[g][1]; break; }
-          if (out.indexOf(sid) === -1) out.push(sid);
-        });
-        if (out.indexOf('unstarted') === -1) out.unshift('unstarted');
-        if (out.indexOf('done') === -1) out.push('done');
-        return out;
-      })()
-    };
-    nb.cols = EF_BOARD_COLS(nb);
-    BOARDS.push(nb);
-    return nb;
-  }
 
   /* The status field only ever echoes the chosen column, because they are the
      same thing. It stays in the form so the value is visible before saving. */
   function syncStatusField() {
-    var bId = byId('nefBoard').value;
-    if (bId === '__new') return;
-    var c = col(bId, byId('nefState').value), sel = byId('nefStatusTag');
-    sel.innerHTML = '<option value="' + esc(c.name) + '" selected>' + esc(c.name) + '</option>';
+    var c = col(EF.state.board, byId('nefState').value), sel = byId('nefStatusTag');
+    var st = c.noStatus ? EF.EF_STATUS_META[1].name : c.name;
+    sel.innerHTML = '<option value="' + esc(st) + '" selected>' + esc(st) + '</option>';
     sel.disabled = true;
-    sel.title = 'The column is the status.';
-    byId('nefStatusHint').innerHTML = 'Set by the <b>' + esc(c.name) + '</b> column, and it moves with the card.';
+    sel.title = c.noStatus ? 'Design is a column, not a status.' : 'The column is the status.';
+    byId('nefStatusHint').innerHTML = c.noStatus
+      ? '<b>' + esc(c.name) + '</b> is not one of Pulse\u2019s statuses, so this starts as <b>' + esc(st) + '</b>.'
+      : 'Set by the <b>' + esc(c.name) + '</b> column, and it moves with the card.';
   }
 
   function renderAutoNote() {
     syncStatusField();
-    var bId = byId('nefBoard').value;
-    if (bId === '__new') { byId('nefAutoNote').innerHTML = ''; return; }
-    var b = board(bId), c = col(bId, byId('nefState').value);
-    byId('nefAutoNote').innerHTML = svg(ICO.sync) +
-      '<span>This effort will be <b>' + esc(c.name) + '</b>, and dragging it between columns on <b>' + esc(b.name) + '</b> changes that.</span>';
+    var c = col(EF.state.board, byId('nefState').value);
+    byId('nefAutoNote').innerHTML = c.noStatus
+      ? svg(ICO.info) + '<span><b>' + esc(c.name) + '</b> is a column, not a status — this effort keeps its status until it moves to a status column.</span>'
+      : svg(ICO.sync) + '<span>This effort will be <b>' + esc(c.name) + '</b>, and dragging it between columns changes that.</span>';
   }
 
   function renderTypeSeg() {
@@ -28196,8 +28109,7 @@ function toggleSidebarCollapse(){
       byId('nefName').focus();
       return;
     }
-    var bId = byId('nefBoard').value;
-    if (bId === '__new') { byId('nefNewBoardName').focus(); return; }
+    var bId = EF.state.board;
     var b = board(bId), stateId = byId('nefState').value, c = col(bId, stateId);
     var subs = formSubs.filter(function (s) { return s.name.trim(); });
 
@@ -28209,9 +28121,8 @@ function toggleSidebarCollapse(){
       if ((e.desc || '') !== desc) { changes.push('description'); e.desc = desc; }
       if (e.type !== formType) { changes.push('type'); e.type = formType; }
       if (e.priority !== formPrio) { changes.push('priority'); e.priority = formPrio; }
-      if (e.board !== bId) { changes.push('board'); e.board = bId; }
       if (e.state !== stateId) { changes.push('column'); e.state = stateId; }
-      if (e.statusTag !== c.name) { changes.push('status'); e.statusTag = c.name; }
+      if (!c.noStatus && e.statusTag !== c.name) { changes.push('status'); e.statusTag = c.name; }
       var ms = byId('nefMilestone').value;
       if ((e.milestone || '') !== ms) { changes.push('milestone'); e.milestone = ms; }
       var sp = byId('nefSprint').value;
@@ -28238,7 +28149,7 @@ function toggleSidebarCollapse(){
     /* Create */
     var id = nextId();
     var startLog = parseDur(byId('nefStartLog').value);
-    var newTag = c.name;
+    var newTag = c.noStatus ? EF.EF_STATUS_META[1].name : c.name;
     var ne = {
       id: id, name: name, desc: byId('nefDesc').value.trim(),
       type: formType, board: bId, state: stateId, statusTag: newTag,
@@ -28315,6 +28226,7 @@ function toggleSidebarCollapse(){
   function STATUS_BY_ID(id) {
     var m = null;
     STATUS_META.forEach(function (x) { if (x.id === id) m = x; });
+    EXTRA_COLS.forEach(function (x) { if (x.id === id) m = x; });
     return m;
   }
 
@@ -28330,13 +28242,14 @@ function toggleSidebarCollapse(){
         '<span class="ebd-col-name">' +
           '<span class="ebd-swatch fixed" style="background:' + c.color + '"></span>' +
           '<b>' + esc(c.name) + '</b>' +
+          (c.noStatus ? '<span class="ebd-col-tag">not a status</span>' : '') +
         '</span>' +
         '<span class="ebd-col-count">' + (count ? count + ' effort' + (count === 1 ? '' : 's') : '—') + '</span>' +
         '<button class="nef-sub-rm" onclick="efRemoveBoardColumn(' + i + ')" title="Remove column">' + svg(ICO.trash) + '</button>' +
       '</div>';
     }).join('');
 
-    var spare = STATUS_META.filter(function (m) { return bdDraft.states.indexOf(m.id) === -1; });
+    var spare = STATUS_META.concat(EXTRA_COLS).filter(function (m) { return bdDraft.states.indexOf(m.id) === -1; });
     byId('ebdSpare').innerHTML = spare.length
       ? spare.map(function (m) {
           return '<button class="ebd-spare" onclick="efAddBoardColumn(\'' + m.id + '\')">' +
@@ -28345,7 +28258,11 @@ function toggleSidebarCollapse(){
       : '<div class="ebd-spare-empty">Every status is on this board.</div>';
 
     byId('ebdMismatch').innerHTML = '';
-    byId('ebdFootNote').innerHTML = svg(ICO.info) + ' ' + bdDraft.states.length + ' columns · status follows the column';
+    var free = bdDraft.states.filter(function (id) { var m = STATUS_BY_ID(id); return m && m.noStatus; });
+    byId('ebdFootNote').innerHTML = svg(ICO.info) + ' ' + bdDraft.states.length + ' columns · ' +
+      (free.length
+        ? 'status follows the column, except ' + free.map(function (id) { return esc(STATUS_BY_ID(id).name); }).join(', ')
+        : 'status follows the column');
   }
 
   window.efSaveBoard = function () {
@@ -28363,7 +28280,6 @@ function toggleSidebarCollapse(){
       /* Read what we need before closing — closing clears bdDraft. */
       var colCount = bdDraft.states.length;
       window.efCloseBoardModal();
-      byId('efBoardSelect').dataset.n = '';   /* force the picker to rebuild */
       renderAll();
       toast('Board <b>' + esc(name) + '</b> created · ' + colCount + ' columns');
       return;
@@ -28384,7 +28300,6 @@ function toggleSidebarCollapse(){
     live.states = bdDraft.states.slice();
     live.cols = EF_BOARD_COLS(live);
     window.efCloseBoardModal();
-    byId('efBoardSelect').dataset.n = '';
     renderAll();
     toast('<b>' + esc(name) + '</b> saved');
   };
