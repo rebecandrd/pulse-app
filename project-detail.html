@@ -27658,7 +27658,6 @@ function toggleSidebarCollapse(){
     var c = col(EF.state.board, colId);
     var h = '';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efOpenForm(\'create\',null,\'' + colId + '\')">' + svg(ICO.plus, 2) + 'Add effort here</div>';
-    h += '<div class="ef-menu-item" onclick="closeEfCtx();efJumpToGrouped(\'' + colId + '\')">' + svg(ICO.arrow) + 'Open in Grouped view</div>';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efToggleFilter(\'state\',\'' + colId + '\')">' + svg(ICO.info) + 'Filter to this column only</div>';
     h += '<div class="ef-menu-sep"></div>';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efOpenBoardModal(\'edit\')">' + svg(ICO.edit) + 'Board settings<span class="ef-menu-hint">' + esc(c.name) + '</span></div>';
@@ -27684,13 +27683,6 @@ function toggleSidebarCollapse(){
     EF.renderAll();
   };
   window.closeEfCtx = closeCtx;
-  window.efJumpToGrouped = function (colId) {
-    EF.state.groupBy = 'state';
-    EF.state.filters.state = [colId];
-    byId('efGroupBySelect').value = 'state';
-    window.efSetView('grouped');
-    toast('Grouped by column, filtered to <b>' + esc(col(EF.state.board, colId).name) + '</b>');
-  };
   window.efDuplicate = function (id) {
     var e = effort(id); if (!e) return;
     var copy = JSON.parse(JSON.stringify(e));
