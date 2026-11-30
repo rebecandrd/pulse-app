@@ -23762,6 +23762,15 @@ function toggleSidebarCollapse(){
   .ef-menu-hint { margin-left: auto; font-size: var(--fs-xs); color: var(--text-muted); font-family: var(--font-mono); }
   .ef-menu-sep { height: 1px; background: var(--border); margin: 4px 0; }
   .ef-menu-label { font-size: var(--fs-xs); font-weight: var(--fw-bold); text-transform: uppercase; color: var(--text-muted); padding: 7px 10px 4px; }
+  /* Keeps the labels of ticked and unticked sort options on one line */
+  .ef-menu-ico-sp { width: 13px; height: 13px; flex-shrink: 0; }
+  .ef-menu-item.on { color: var(--accent); font-weight: var(--fw-semibold); }
+  .ef-menu-item.is-off { color: var(--text-muted); }
+  .ef-col-sort {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+    font-size: var(--fs-xs); color: var(--text-secondary);
+  }
+  .ef-col-sort svg { width: 11px; height: 11px; }
 
   /* ─── FILTER PANEL ─── */
   .ef-filter-panel {
@@ -26308,11 +26317,65 @@ function toggleSidebarCollapse(){
       '</div>';
   }
 
+  /* ══ PER-COLUMN SORT ══════════════════════════════════════════════════════
+     How a column is ordered is a working preference, not a property of the
+     work, so it is held per column and resets to the board's own order. */
+  var EF_SORTS = [
+    { id: 'priority',    label: 'Priority' },
+    { id: 'created-old', label: 'Creation Date (Oldest First)' },
+    { id: 'created-new', label: 'Creation Date (Newest First)' },
+    { id: 'updated',     label: 'Last Updated' },
+    { id: 'alpha',       label: 'Alphabetical Order' }
+  ];
+  var efColSort = {};
+
+  /* Seeded history is written oldest-first while pushHistory prepends, so
+     neither end of the array is reliably the newest — read the extremes of
+     the timestamps rather than trusting the order. */
+  function histEdge(e, newest) {
+    var out = null;
+    (e.history || []).forEach(function (ev) {
+      if (!ev.when) return;
+      if (out === null || (newest ? ev.when > out : ev.when < out)) out = ev.when;
+    });
+    return out || '';
+  }
+  function createdAt(e) {
+    var found = null;
+    (e.history || []).forEach(function (ev) { if (ev.kind === 'create' && ev.when) found = ev.when; });
+    return found || histEdge(e, false);
+  }
+  function updatedAt(e) { return histEdge(e, true); }
+
+  function byText(get, desc) {
+    return function (a, b) {
+      var x = get(a), y = get(b);
+      if (x === y) return 0;
+      return (x < y ? -1 : 1) * (desc ? -1 : 1);
+    };
+  }
+
+  function sortColumn(cards, mode) {
+    if (!mode) return cards;                       /* the board's own order */
+    var out = cards.slice();
+    if (mode === 'priority')    out.sort(function (a, b) { return prioOf(a.priority).rank - prioOf(b.priority).rank; });
+    if (mode === 'created-old') out.sort(byText(createdAt, false));
+    if (mode === 'created-new') out.sort(byText(createdAt, true));
+    if (mode === 'updated')     out.sort(byText(updatedAt, true));
+    if (mode === 'alpha')       out.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    return out;
+  }
+  function sortLabel(mode) {
+    var l = '';
+    EF_SORTS.forEach(function (x) { if (x.id === mode) l = x.label; });
+    return l;
+  }
+
   /* ══ KANBAN ═══════════════════════════════════════════════════════════════ */
   function renderKanban() {
     var b = board(efState.board), rows = filtered(), wrap = byId('efBoard'), h = '';
     b.cols.forEach(function (c) {
-      var cards = rows.filter(function (e) { return e.state === c.id; });
+      var cards = sortColumn(rows.filter(function (e) { return e.state === c.id; }), efColSort[c.id]);
       h += '<div class="ef-col" data-col="' + c.id + '">';
       h +=   '<div class="ef-col-hdr">';
       h +=     '<div class="ef-col-accent" style="background:' + c.color + '"></div>';
@@ -26332,6 +26395,11 @@ function toggleSidebarCollapse(){
                      svg(ICO.sync) + 'Sets status <b>' + esc(cst) + '</b></span>'
                  : '<span class="ef-col-map manual" title="Design is a column, not one of Pulse&#39;s statuses. An effort dropped here keeps the status it had.">' +
                      svg(ICO.info) + 'Keeps its status</span>');
+      /* A column ordered by hand should not look like the default order. */
+      if (efColSort[c.id]) {
+        h +=   '<span class="ef-col-sort" title="Sorted by ' + esc(sortLabel(efColSort[c.id])) + ' — reset it in the column menu">' +
+                 svg(ICO.down) + esc(sortLabel(efColSort[c.id])) + '</span>';
+      }
       h +=   '</div>';
       h +=   '<div class="ef-cards" data-drop="' + c.id + '">';
       h +=     cards.length ? cards.map(cardHtml).join('')
@@ -27050,6 +27118,9 @@ function toggleSidebarCollapse(){
     EF_PRIOS: EF_PRIOS, EF_MILESTONES: EF_MILESTONES, EF_SPRINTS: EF_SPRINTS,
     EF_STATUS_META: EF_STATUS_META, EF_STATUS_TAGS: EF_STATUS_TAGS,
     EF_EXTRA_COLS: EF_EXTRA_COLS, colStatus: colStatus,
+    EF_SORTS: EF_SORTS,
+    getColSort: function (id) { return efColSort[id] || ''; },
+    setColSort: function (id, mode) { if (mode) efColSort[id] = mode; else delete efColSort[id]; },
     EF_BOARD_COLS: efBoardCols,
     EF_TODAY: EF_TODAY, EF_ME: EF_ME, EF_PRIO_ACCENT: EF_PRIO_ACCENT, ICO: ICO,
     state: efState,
@@ -27591,7 +27662,26 @@ function toggleSidebarCollapse(){
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efToggleFilter(\'state\',\'' + colId + '\')">' + svg(ICO.info) + 'Filter to this column only</div>';
     h += '<div class="ef-menu-sep"></div>';
     h += '<div class="ef-menu-item" onclick="closeEfCtx();efOpenBoardModal(\'edit\')">' + svg(ICO.edit) + 'Board settings<span class="ef-menu-hint">' + esc(c.name) + '</span></div>';
+
+    /* Sort by — the order the column is read in, per column. A tick marks the
+       one in force; with none in force the column keeps the board's order. */
+    var cur = EF.getColSort(colId);
+    h += '<div class="ef-menu-sep"></div><div class="ef-menu-label">Sort by</div>';
+    EF.EF_SORTS.forEach(function (so) {
+      var on = cur === so.id;
+      h += '<div class="ef-menu-item' + (on ? ' on' : '') + '" onclick="closeEfCtx();efSetColSort(\'' + colId + '\',\'' + so.id + '\')">' +
+             (on ? svg(ICO.check, 3) : '<span class="ef-menu-ico-sp"></span>') + esc(so.label) +
+           '</div>';
+    });
+    h += '<div class="ef-menu-sep"></div>';
+    h += '<div class="ef-menu-item' + (cur ? '' : ' is-off') + '" onclick="closeEfCtx();efSetColSort(\'' + colId + '\',\'\')">' +
+           '<span class="ef-menu-ico-sp"></span>Reset to Default</div>';
     openCtxMenu(ev, h);
+  };
+
+  window.efSetColSort = function (colId, mode) {
+    EF.setColSort(colId, mode);
+    EF.renderAll();
   };
   window.closeEfCtx = closeCtx;
   window.efJumpToGrouped = function (colId) {
