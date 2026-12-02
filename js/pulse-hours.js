@@ -377,16 +377,37 @@ var PulseHours = (function () {
            '</div>';
   };
 
-  /* Dashboard list. mode 'pm' leads with the design budget and activity;
-     mode 'designer' leads with the ceiling on each project. */
-  PH.projectListHTML = function (projects, offset, mode, href) {
+  /* Dashboard list. mode 'pm' answers one of two questions about the same
+     five projects — how the team is spending the week, or how I am —
+     chosen by `scope`. mode 'designer' leads with the ceiling on each
+     project. Every variant prints the same three figures: logged, the
+     budget it is measured against, and what is left of it. */
+  PH.projectListHTML = function (projects, offset, mode, href, scope) {
     if (!projects.length) {
       return '<div class="ph-empty">No projects in this window.</div>';
     }
     return '<div class="ph-plist">' + projects.map(function (p) {
       var pw = PH.projectWeek(p, offset);
       var d = pw.rows.filter(function (r) { return r.key === 'design'; })[0];
-      var pct = d.allocated ? Math.min(100, (d.logged / d.allocated) * 100) : 0;
+
+      /* The band is whichever slice of the week this view is about. */
+      var band = d, bandLabel = 'Design';
+      if (mode === 'pm') {
+        if (scope === 'mine') {
+          band = pw.rows.filter(function (r) { return r.key === 'pm'; })[0];
+          bandLabel = 'My PM time';
+        } else {
+          var t = pw.totals;
+          band = {
+            logged: t.logged, allocated: t.allocated, remaining: t.remaining,
+            over: Math.max(0, t.logged - t.allocated),
+            state: PH.hourState(t.logged, t.allocated, pw.window),
+            color: 'var(--dept-development)'
+          };
+          bandLabel = 'All roles';
+        }
+      }
+      var pct = band.allocated ? Math.min(100, (band.logged / band.allocated) * 100) : 0;
 
       var meta;
       if (mode === 'pm') {
@@ -398,6 +419,12 @@ var PulseHours = (function () {
         meta = esc(p.client) + ' · ' + PH.fmtH(d.remaining) + ' of design time left';
       }
 
+      /* Logged and remaining are the two numbers a PM acts on, so they are
+         spelled out rather than left to be read off the bar. */
+      var remainder = band.over > 0
+        ? '<span class="ph-over-ink">' + PH.fmtH(band.over) + ' over</span>'
+        : PH.fmtH(band.remaining) + ' remaining';
+
       return '<div class="ph-prow" onclick="location.href=\'' + (href || 'project-detail.html') + '\'">' +
         '<div class="ph-prow-id">' +
           '<div class="ph-prow-icon">' + esc(p.code) + '</div>' +
@@ -407,14 +434,12 @@ var PulseHours = (function () {
           '</div>' +
         '</div>' +
         '<div class="ph-bar-wrap">' +
-          '<div class="ph-bar"><div class="ph-fill' + (d.over > 0 ? ' ph-over' : '') + '" style="width:' + pct.toFixed(1) + '%;background:' + d.color + '"></div></div>' +
-          '<div class="ph-bar-sub"><span>Design</span><span class="ph-rem">' +
-            (d.over > 0 ? '<span class="ph-over-ink">' + PH.fmtH(d.over) + ' over</span>' : PH.fmtH(d.remaining) + ' left') +
-          '</span></div>' +
+          '<div class="ph-bar"><div class="ph-fill' + (band.over > 0 ? ' ph-over' : '') + '" style="width:' + pct.toFixed(1) + '%;background:' + band.color + '"></div></div>' +
+          '<div class="ph-bar-sub"><span>' + bandLabel + '</span><span class="ph-rem">' + remainder + '</span></div>' +
         '</div>' +
         '<div class="ph-prow-figs">' +
-          '<div class="ph-figs-main">' + PH.fmtH(d.logged) + ' <span class="ph-of">/ ' + PH.fmtH(d.allocated) + '</span></div>' +
-          '<div class="ph-figs-sub">' + pill(d.state) + '</div>' +
+          '<div class="ph-figs-main">' + PH.fmtH(band.logged) + ' <span class="ph-of">/ ' + PH.fmtH(band.allocated) + '</span></div>' +
+          '<div class="ph-figs-sub">' + pill(band.state) + '</div>' +
         '</div>' +
       '</div>';
     }).join('') + '</div>';

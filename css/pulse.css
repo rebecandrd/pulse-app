@@ -36,92 +36,130 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
 }
 
-/* ════════════════════════════════════════════════════
-   SIDEBAR
-   ════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════
+   SIDEBAR  —  the Figma "Sidebar" component (256px, user=admin).
+   Every page shares this one copy; none of them carries its own.
+   ═══════════════════════════════════════════════════ */
 .sidebar {
-  width: 232px; min-width: 232px; height: 100%;
+  width: 256px; min-width: 256px; height: 100%;
   background: var(--sb-bg);
   display: flex; flex-direction: column;
+  padding: 16px 8px 8px;
+  box-sizing: border-box;
   overflow: hidden;
-  border-right: 1px solid var(--sidebar-bg);
   flex-shrink: 0;
 }
 
+/* Header — who you are, with the way into your settings under the name. */
 .sb-top {
-  padding: 18px 16px 14px;
-  display: flex; align-items: center; gap: 10px;
-  border-bottom: 1px solid var(--sb-divider);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 8px 12px;
   text-decoration: none;
 }
-.sb-logo {
-  width: 32px; height: 32px; border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--accent), var(--purple-700));
+.sb-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--sidebar-avatar-bg);
   display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
+  font-size: var(--fs-sm); font-weight: var(--fw-medium);
+  color: var(--sb-active-text); flex-shrink: 0;
 }
-.sb-logo svg { width: 17px; height: 17px; }
-.sb-brand { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--sidebar-active-text); }
+.sb-user-info { min-width: 0; }
+.sb-user-name {
+  font-size: var(--fs-base); color: var(--sb-active-text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sb-user-link {
+  display: block; font-size: var(--fs-xs);
+  color: var(--sb-text); text-decoration: none;
+}
+.sb-user-link:hover { text-decoration: underline; }
 
-.sb-scroll { flex: 1; overflow-y: auto; padding: 8px 0; }
+/* The two fields that sit above the nav. */
+.sb-fixed { display: flex; flex-direction: column; gap: 16px; padding: 8px 0 16px; }
+.sb-search, .sb-project {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; box-sizing: border-box;
+  padding: 8px; border-radius: var(--r-lg);
+  border: 1px solid var(--sidebar-field);
+  font-size: var(--fs-xs); font-family: var(--font);
+}
+.sb-search { height: 34px; background: var(--gray-50); color: var(--sidebar-field); }
+.sb-search svg { width: 18px; height: 18px; flex-shrink: 0; }
+.sb-search input {
+  flex: 1; min-width: 0; border: none; background: none; outline: none;
+  font-family: var(--font); font-size: var(--fs-xs); color: var(--text-primary);
+}
+.sb-search input::placeholder { color: var(--sidebar-field); }
+.sb-project {
+  height: 33px; background: transparent; color: var(--sidebar-field);
+  cursor: pointer; text-align: left;
+}
+.sb-project span { flex: 1; }
+.sb-project svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.sb-scroll { flex: 1; overflow-y: auto; }
 .sb-scroll::-webkit-scrollbar { width: 0; }
 
-.sb-section {
-  padding: 10px 14px 3px;
-  font-size: var(--fs-xs); color: var(--sidebar-text);
-  text-transform: uppercase; font-weight: var(--fw-medium);
-}
+/* Figma draws the main nav flush and the two lists below it spaced. */
+.sb-nav { display: flex; flex-direction: column; }
+.sb-nav.spaced { gap: 8px; }
 
 .sb-item {
   display: flex; align-items: center; gap: 8px;
-  padding: 6px 12px;
+  height: 36px; padding: 8px; box-sizing: border-box;
   font-size: var(--fs-sm); color: var(--sb-text);
-  cursor: pointer;
-  border-radius: var(--r-md); margin: 1px 6px;
-  transition: all var(--dur-base);
+  cursor: pointer; border-radius: var(--r-md);
+  transition: background var(--dur-base), color var(--dur-base);
   text-decoration: none;
 }
-.sb-item:hover { background: var(--sb-hover-bg); color: var(--slate-200); }
+.sb-item:hover { background: var(--sb-hover-bg); color: var(--sb-active-text); }
 .sb-item.active { background: var(--sidebar-active); color: var(--sb-active-text); }
-.sb-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: .65; }
-.sb-item.active svg { opacity: 1; }
-.sb-item .sb-badge {
-  margin-left: auto; font-size: var(--fs-xs);
-  background: var(--sidebar-hover-bg); color: var(--sidebar-text);
-  padding: 1px 5px; border-radius: var(--r-pill); font-weight: var(--fw-medium);
+.sb-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+.sb-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-item .chevron {
+  width: 16px; height: 16px; flex-shrink: 0;
+  transition: transform var(--dur-slow);
 }
-.sb-item .sb-chevron { margin-left: auto; width: 11px; height: 11px; opacity: .4; transition: transform var(--dur-slow); }
-.sb-item.open .sb-chevron { transform: rotate(180deg); }
+.sb-item.open .chevron { transform: rotate(180deg); }
 
-.sb-sub { padding-left: 14px; display: none; }
-.sb-sub.open { display: block; }
-.sb-sub .sb-item { font-size: var(--fs-xs); padding: 5px 10px; color: var(--sidebar-text); }
-.sb-sub .sb-item::before {
-  content: ''; width: 4px; height: 4px; border-radius: 50%;
-  background: currentColor; flex-shrink: 0; opacity: .4;
-}
-.sb-sub .sb-item:hover { color: var(--slate-200); }
-.sb-sub .sb-item.active { color: var(--slate-200); background: var(--sidebar-hover-bg); }
-.sb-sub .sb-item.active::before { opacity: 1; background: var(--accent); }
+/* Children are text-only and indent under their parent. */
+.sb-sub { display: none; flex-direction: column; gap: 8px; padding: 8px 0 8px 16px; }
+.sb-sub.open { display: flex; }
 
-.sb-divider { height: 1px; background: var(--sb-divider); margin: 6px 12px; }
+.sb-divider { height: 1px; background: var(--sb-divider); margin: 8px 0; }
 
-.sb-bottom { padding: 8px 6px 14px; border-top: 1px solid var(--sb-divider); }
-.sb-user {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 9px; border-radius: var(--r-md); cursor: pointer;
-  transition: background var(--dur-base);
-}
-.sb-user:hover { background: var(--sb-hover-bg); }
-.sb-av {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: var(--sidebar-hover-bg);
+/* Collapsed rail — the prototype's own; Figma draws no collapsed state.
+   Everything that carries text folds away and the rows centre on their
+   icons, so the rail is just wide enough for a 36px row plus padding. */
+.sidebar { transition: width var(--dur-base), min-width var(--dur-base); }
+
+.sb-collapse-btn {
+  margin-left: auto; flex-shrink: 0;
+  width: 28px; height: 28px;
   display: flex; align-items: center; justify-content: center;
-  font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--blue-300); flex-shrink: 0;
+  border: 1px solid var(--sb-divider); border-radius: var(--r-md);
+  background: transparent; color: var(--sb-text); cursor: pointer;
+  transition: background var(--dur-base), color var(--dur-base);
 }
-.sb-uname { font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--slate-200); }
-.sb-urole { font-size: var(--fs-xs); color: var(--sidebar-text); margin-top: 1px; }
-.sb-more { width: 13px; height: 13px; color: var(--sidebar-text); margin-left: auto; }
+.sb-collapse-btn:hover { background: var(--sb-hover-bg); color: var(--sb-active-text); }
+.sb-collapse-btn svg { width: 14px; height: 14px; transition: transform var(--dur-slow); }
+
+.sidebar.collapsed { width: 64px; min-width: 64px; }
+.sidebar.collapsed .sb-top { flex-direction: column; gap: 10px; padding: 0 0 12px; }
+.sidebar.collapsed .sb-collapse-btn { margin-left: 0; }
+.sidebar.collapsed .sb-collapse-btn svg { transform: rotate(180deg); }
+.sidebar.collapsed .sb-user-info,
+.sidebar.collapsed .sb-fixed,
+.sidebar.collapsed .sb-label,
+.sidebar.collapsed .sb-item .chevron,
+.sidebar.collapsed .sb-sub { display: none !important; }
+.sidebar.collapsed .sb-item { justify-content: center; gap: 0; }
+
+/* Below 1024px the sidebar slides in over the page, so there is nothing
+   for the rail to save. */
+@media (max-width: 1024px) {
+  .sb-collapse-btn { display: none; }
+}
 
 /* ════════════════════════════════════════════════════
    TOPBAR

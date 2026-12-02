@@ -189,10 +189,15 @@
      The active item is a gradient in the library (sidebar-active-from ->
      sidebar-active-to), not a flat fill. --sidebar-active-bg is kept below
      under the deprecated block for rules that still want a solid colour. */
-  --sidebar-bg:          var(--slate-900);
-  --sidebar-text:        var(--slate-400);
-  --sidebar-hover-bg:    var(--slate-800);
-  --sidebar-divider:     var(--gray-500);
+  --sidebar-bg:          #080010;
+  --sidebar-text:        #eeeeee;
+  --sidebar-hover-bg:    rgba(255, 255, 255, .08);
+  --sidebar-divider:     #444444;
+
+  /* The header avatar and the two fields above the nav (search, project
+     picker) are the only sidebar parts Figma gives their own colours. */
+  --sidebar-avatar-bg:   #3451d3;
+  --sidebar-field:       #9ca3af;
   --sidebar-active-text: #ffffff;
   --sidebar-active-from: var(--blue-400);
   --sidebar-active-to:   var(--purple-500);
@@ -208,13 +213,6 @@
   --board-done:      #14b8a6;   /* no ramp behind it in the library */
   --board-blocked:   var(--red-500);
 
-  /* Three states the Efforts board shows that the library has no board
-     state for. Each borrows the nearest colour the library does define;
-     none of the three is attested, so treat them as open questions. */
-  --board-qa:        var(--purple-500);  /* Department/quality-assurance */
-  --board-onhold:    var(--indigo-500);  /* nearest is Board state/icebox */
-  --board-cancelled: var(--gray-400);    /* nothing nearer than neutral  */
-
   /* Pill fills. The effort-state pill is a tint behind a 1px border of the
      state colour, with the label in that same colour -- the construction
      the Efforts reference frame uses. The first four fills are that frame's
@@ -224,10 +222,8 @@
   --board-working-tint:   var(--cyan-100);      /* #cffafe, attested */
   --board-review-tint:    var(--orange-100);    /* #fff9e6, attested */
   --board-blocked-tint:   var(--red-100);       /* #fbebea, attested */
-  --board-qa-tint:        var(--purple-100);
-  --board-onhold-tint:    var(--indigo-100);
+  --board-icebox-tint:    var(--indigo-100);
   --board-done-tint:      rgba(20, 184, 166, .12);
-  --board-cancelled-tint: var(--gray-100);
 
   /* ─── Avatar and category palette ───────────────────────────────────────
      Five light/ink pairs the prototype uses for person avatars and category
@@ -363,7 +359,7 @@
   --sp-16: 64px;
 
   /* ─── Size ──────────────────────────────────────────────────────────── */
-  --sidebar-width:  240px;
+  --sidebar-width:  256px;
   --topbar-height:  46px;
   --kanban-column:  230px;
 
