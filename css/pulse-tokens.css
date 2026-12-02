@@ -189,10 +189,15 @@
      The active item is a gradient in the library (sidebar-active-from ->
      sidebar-active-to), not a flat fill. --sidebar-active-bg is kept below
      under the deprecated block for rules that still want a solid colour. */
-  --sidebar-bg:          var(--slate-900);
-  --sidebar-text:        var(--slate-400);
-  --sidebar-hover-bg:    var(--slate-800);
-  --sidebar-divider:     var(--gray-500);
+  --sidebar-bg:          #080010;
+  --sidebar-text:        #eeeeee;
+  --sidebar-hover-bg:    rgba(255, 255, 255, .08);
+  --sidebar-divider:     #444444;
+
+  /* The header avatar and the two fields above the nav (search, project
+     picker) are the only sidebar parts Figma gives their own colours. */
+  --sidebar-avatar-bg:   #3451d3;
+  --sidebar-field:       #9ca3af;
   --sidebar-active-text: #ffffff;
   --sidebar-active-from: var(--blue-400);
   --sidebar-active-to:   var(--purple-500);
@@ -354,7 +359,7 @@
   --sp-16: 64px;
 
   /* ─── Size ──────────────────────────────────────────────────────────── */
-  --sidebar-width:  240px;
+  --sidebar-width:  256px;
   --topbar-height:  46px;
   --kanban-column:  230px;
 

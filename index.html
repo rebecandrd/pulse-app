@@ -327,99 +327,97 @@
 <div class="app">
 <!-- SIDEBAR -->
 <div class="sidebar">
-  <a class="sb-top" href="index.html">
-    <div class="sb-logo"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3L16 7V13L10 17L4 13V7L10 3Z" stroke="white" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" fill="white"/></svg></div>
-    <div class="sb-brand">Pulse</div>
-  </a>
-  <div class="sb-scroll">
-    <div class="sb-section">Menu</div>
-    <a class="sb-item active" href="index.html" style="text-decoration:none">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
-      Dashboard
-    </a>
-    <div class="sb-item" id="projToggle" onclick="sbToggle()" style="cursor:pointer">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h8"/></svg>
-      Projects
-      <svg class="sb-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+  <!-- Header: who you are, and the way into your settings -->
+  <div class="sb-top">
+    <div class="sb-avatar">JD</div>
+    <div class="sb-user-info">
+      <div class="sb-user-name">John Doe</div>
+      <a class="sb-user-link" href="#">Settings</a>
     </div>
-    <div class="sb-sub" id="projSub">
-      <a class="sb-item" href="projects.html" style="text-decoration:none">Current Projects</a>
-      <a class="sb-item" href="projects.html" style="text-decoration:none">Internal</a>
-      <a class="sb-item" href="projects.html" style="text-decoration:none">DesignOps</a>
-      <a class="sb-item" href="projects.html" style="text-decoration:none">Fulfilment</a>
-      <a class="sb-item" href="projects.html" style="text-decoration:none">Maintenance</a>
-      <a class="sb-item" href="projects.html" style="text-decoration:none">Inactive</a>
-    </div>
-    <div class="sb-divider"></div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-2.8 2.2-5 5-5"/><circle cx="12" cy="9" r="2.5"/><path d="M9.5 14c0-1.4.9-2.5 2.5-2.5s2.5 1.1 2.5 2.5"/></svg>
-      Team <span class="sb-badge">12</span>
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>
-      Time Logs
-      <svg class="sb-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V5l4-3 4 3 4-3v7l-4 3-4-3-4 3z"/></svg>
-      Reports
-      <svg class="sb-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
-    </div>
-    <a class="sb-item" href="career-tracks.html" style="text-decoration:none">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l1.5 3.5L13 6l-2.5 2.5.5 3.5L8 10.5 5 12l.5-3.5L3 6l3.5-.5L8 2z"/></svg>
-      Career Tracks
-    </a>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 2v2M10.5 2v2"/></svg>
-      Days Off
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>
-      Track Time
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.1 3.1l1.4 1.4M11.5 11.5l1.4 1.4M3.1 12.9l1.4-1.4M11.5 4.5l1.4-1.4"/></svg>
-      Settings
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="10" height="8" rx="2"/><path d="M6 8.5h.01M10 8.5h.01M8 2v2.5M3 8H1.5M14.5 8H13"/></svg>
-      AI agents
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3.5h3.5A1.5 1.5 0 0 1 8 5v8a1.2 1.2 0 0 0-1.2-1H3zM13 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.2 1.2 0 0 1 1.2-1H13z"/></svg>
-      Guides
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 9.5A1.5 1.5 0 0 1 12.5 11H5l-3 3V3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5z"/></svg>
-      Send Feedback
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 14H3.5A1.5 1.5 0 0 1 2 12.5v-9A1.5 1.5 0 0 1 3.5 2H6M10.5 11L14 8l-3.5-3M14 8H6"/></svg>
-      Logout
-    </div>
-    <div class="sb-divider"></div>
-    <div class="sb-section">Admin</div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="6" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg>
-      Users
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="2"/><path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/></svg>
-      Organizations
-    </div>
-    <div class="sb-item">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5 2v4c0 3-2.1 5.6-5 7-2.9-1.4-5-4-5-7v-4z"/></svg>
-      Admin
-    </div>
+    <button class="sb-collapse-btn" id="sbCollapseBtn" type="button" onclick="toggleSidebarCollapse()" title="Collapse sidebar" aria-label="Collapse sidebar">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg>
+    </button>
   </div>
-  <div class="sb-bottom">
-    <div class="sb-user">
-      <div class="sb-av">JD</div>
-      <div><div class="sb-uname">John Doe</div><div class="sb-urole" id="sbRoleLabel">Product Manager</div></div>
-      <svg class="sb-more" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg>
-    </div>
+
+  <div class="sb-fixed">
+    <label class="sb-search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      <input type="text" placeholder="Search orgs, projects, users...">
+    </label>
+    <button class="sb-project" type="button">
+      <span>Select Project</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+    </button>
+  </div>
+
+  <div class="sb-scroll">
+    <nav class="sb-nav">
+      <a class="sb-item active" href="index.html" title="Dashboard"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span class="sb-label">Dashboard</span></a>
+      <div class="sb-item" id="projToggle" onclick="sbToggle()" title="Projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span class="sb-label">Projects</span><svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div>
+      <div class="sb-sub" id="projSub">
+        <a class="sb-item" href="projects.html">Current Projects</a>
+        <a class="sb-item" href="projects.html">Internal</a>
+        <a class="sb-item" href="projects.html">DesignOps</a>
+        <a class="sb-item" href="projects.html">Fulfilment</a>
+        <a class="sb-item" href="projects.html">Maintenance</a>
+        <a class="sb-item" href="projects.html">Inactive</a>
+      </div>
+      <div class="sb-item" onclick="this.classList.toggle('open');document.getElementById('teamSub').classList.toggle('open')" title="Team"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-2.8 2.2-5 5-5"/><circle cx="12" cy="9" r="2.5"/><path d="M9.5 14c0-1.4.9-2.5 2.5-2.5s2.5 1.1 2.5 2.5"/></svg><span class="sb-label">Team</span><svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div>
+      <div class="sb-sub" id="teamSub">
+        <a class="sb-item" href="career-tracks.html">Career Tracks</a>
+      </div>
+      <div class="sb-item" title="Time Logs"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span class="sb-label">Time Logs</span><svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div>
+      <div class="sb-item" onclick="this.classList.toggle('open');document.getElementById('revSub').classList.toggle('open')" title="Reviews and Reports"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V5l4-3 4 3 4-3v7l-4 3-4-3-4 3z"/></svg><span class="sb-label">Reviews and Reports</span><svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></div>
+      <div class="sb-sub" id="revSub">
+        <div class="sb-item">Overview</div>
+        <div class="sb-item">Temperature</div>
+        <div class="sb-item">Velocity</div>
+        <div class="sb-item">Gauging</div>
+        <div class="sb-item">Design Ops</div>
+        <div class="sb-item">Reports</div>
+      </div>
+    </nav>
+
+    <div class="sb-divider"></div>
+
+    <nav class="sb-nav spaced">
+      <div class="sb-item" title="Track Time"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span class="sb-label">Track Time</span></div>
+      <div class="sb-item" title="Days Off"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 2v2M10.5 2v2"/></svg><span class="sb-label">Days Off</span></div>
+      <div class="sb-item" title="Settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.1 3.1l1.4 1.4M11.5 11.5l1.4 1.4M3.1 12.9l1.4-1.4M11.5 4.5l1.4-1.4"/></svg><span class="sb-label">Settings</span></div>
+      <div class="sb-item" title="Guides"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3.5h3.5A1.5 1.5 0 0 1 8 5v8a1.2 1.2 0 0 0-1.2-1H3zM13 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.2 1.2 0 0 1 1.2-1H13z"/></svg><span class="sb-label">Guides</span></div>
+      <div class="sb-item" title="Logout"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 14H3.5A1.5 1.5 0 0 1 2 12.5v-9A1.5 1.5 0 0 1 3.5 2H6M10.5 11L14 8l-3.5-3M14 8H6"/></svg><span class="sb-label">Logout</span></div>
+    </nav>
+
+    <div class="sb-divider"></div>
+
+    <nav class="sb-nav spaced">
+      <div class="sb-item" title="Users"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="6" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg><span class="sb-label">Users</span></div>
+      <div class="sb-item" title="Organizations"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="9" rx="2"/><path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/></svg><span class="sb-label">Organizations</span></div>
+      <div class="sb-item" title="Admin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l5 2v4c0 3-2.1 5.6-5 7-2.9-1.4-5-4-5-7v-4z"/></svg><span class="sb-label">Admin</span></div>
+    </nav>
   </div>
 </div>
+<script>
+/* The collapsed rail is the prototype's own state, not Figma's, so it is
+   wired here beside the sidebar rather than in each page's own script. */
+function toggleSidebarCollapse(){
+  var sb=document.querySelector('.sidebar');
+  if(!sb)return;
+  var c=sb.classList.toggle('collapsed');
+  var b=document.getElementById('sbCollapseBtn');
+  if(b){b.title=c?'Expand sidebar':'Collapse sidebar';b.setAttribute('aria-label',b.title);}
+  try{localStorage.setItem('pulseSidebarCollapsed',c?'1':'0');}catch(e){}
+}
+(function(){
+  try{
+    if(localStorage.getItem('pulseSidebarCollapsed')!=='1')return;
+    var sb=document.querySelector('.sidebar');
+    if(sb)sb.classList.add('collapsed');
+    var b=document.getElementById('sbCollapseBtn');
+    if(b){b.title='Expand sidebar';b.setAttribute('aria-label',b.title);}
+  }catch(e){}
+})();
+</script>
 
 <!-- MAIN -->
 <div class="main">
@@ -505,14 +503,34 @@
       <!-- ══════ WEEKLY HOURS ══════
            2.1 every project I manage, with the week's hours
            2.2 whether it was active, and whether design time went unused -->
-      <div class="card" data-section="pm-hours">
+      <div class="card" data-section="pm-hours" id="secHours">
         <div class="card-hdr">
-          <div class="card-hdr-title"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.2 1.3" stroke-linecap="round"/></svg>Weekly hours</div>
+          <div class="card-hdr-title" style="gap:8px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.2 1.3" stroke-linecap="round"/></svg>Weekly hours
+            <!-- The same five projects answer two different questions:
+                 how the team is spending the week, and how I am. -->
+            <div class="ph-scope" role="tablist">
+              <button class="ph-scope-tab is-on" role="tab" data-scope="team" onclick="phSetHoursScope('team')">Projects</button>
+              <button class="ph-scope-tab" role="tab" data-scope="mine" onclick="phSetHoursScope('mine')">My Hours</button>
+            </div>
+          </div>
           <div style="display:flex;align-items:center;gap:8px">
             <span id="phPmSummary" style="font-size:var(--fs-xs);color:var(--text-muted)"></span>
           </div>
         </div>
         <div id="phPmList"></div>
+      </div>
+
+      <!-- ── What moved recently ──
+           Activity leads the board sections now: what changed since you
+           last looked frames everything under it. Twelve lines of "X moved
+           Y" is noise when nine are one person clearing one column, so
+           like actions collapse into one. -->
+      <div class="card" data-section="pm-activity" id="secActivity">
+        <div class="card-hdr">
+          <div class="card-hdr-title"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>Last Activities</div>
+          <a href="project-detail.html" class="card-hdr-action">Full history</a>
+        </div>
+        <div class="mv" id="phMoves"></div>
       </div>
 
       <!-- ══════ ON THE BOARD ══════
@@ -542,7 +560,7 @@
       <!-- ── Days off ──
            A list of dates cannot answer "is anyone away while this ships";
            a bar against a calendar can. -->
-      <div class="card" data-section="pm-daysoff" style="padding:14px 16px 16px">
+      <div class="card" data-section="pm-daysoff" id="secDaysOff" style="padding:14px 16px 16px">
         <div class="card-hdr" style="margin-bottom:12px">
           <div class="card-hdr-title">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v3M11 1v3M2 7h12"/></svg>
@@ -573,27 +591,32 @@
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.2 1.3" stroke-linecap="round"/></svg>
             Temperature Reviews
           </div>
-          <label class="dash-toggle" title="Notify me while a temperature review is still pending">
+          <label class="dash-switch" title="Notify me while a temperature review is still pending">
             <input type="checkbox" id="phReviewNotify">
-            <span>Notify me</span>
+            <span class="sw-track"><span class="sw-thumb"></span></span>
+            <span class="sw-label">Notify me</span>
           </label>
         </div>
         <div id="phReviewCadence"></div>
       </div>
 
       <!-- ── Reports promised against reports sent ── -->
-      <div class="card" data-section="pm-reports" style="padding:14px 16px 16px">
+      <div class="card" data-section="pm-reports" id="secReports" style="padding:14px 16px 16px">
         <div class="card-hdr" style="margin-bottom:12px">
           <div class="card-hdr-title">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3M5.5 8.5h5M5.5 11h3"/></svg>
             Reports
           </div>
-          <span class="card-hdr-note" id="phReportSummary"></span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="card-hdr-note" id="phReportSummary"></span>
+            <a href="project-detail.html#reports" class="ph-go-btn">Go to reports
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
         <div class="rp" id="phReports"></div>
       </div>
 
-      <div class="pa-act-grid">
       <!-- ── Pending Actions ── -->
       <div class="card" data-section="pm-pending" style="padding:0;overflow:hidden">
         <!-- Header -->
@@ -917,17 +940,6 @@
         </div><!-- end by-project -->
       </div><!-- end Pending Actions card -->
 
-      <!-- ── What moved in the last 24 hours ──
-           Twelve lines of "X moved Y" is noise when nine of them are one
-           person clearing one column, so like actions collapse into one. -->
-        <div class="card" data-section="pm-activity">
-          <div class="card-hdr">
-            <div class="card-hdr-title"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>Last 24 hours</div>
-            <a href="project-detail.html" class="card-hdr-action">Full history</a>
-          </div>
-          <div class="mv" id="phMoves" style="flex:1"></div>
-        </div>
-      </div><!-- end pa-act-grid -->
 
     </div><!-- end rp-pm -->
 
@@ -1652,28 +1664,70 @@ function sbToggle(){
   /* ───────── PM panel ───────── */
   var pmOffset = -1;              /* the last complete week is what a PM reports on */
 
+  /* Two readings of the same five projects: the team's week, or mine.
+     The choice outlives the page the way the section and highlight
+     choices do. */
+  var HOURS_SCOPE_KEY = 'pulse.hoursScope.v1';
+  var hoursScope = (function () {
+    try { return localStorage.getItem(HOURS_SCOPE_KEY) === 'mine' ? 'mine' : 'team'; }
+    catch (e) { return 'team'; }
+  })();
+
+  /* The slice of a project's week this view is about. */
+  function hoursBand(pw) {
+    if (hoursScope === 'mine') {
+      return pw.rows.filter(function (r) { return r.key === 'pm'; })[0];
+    }
+    var t = pw.totals;
+    return {
+      logged: t.logged, allocated: t.allocated, remaining: t.remaining,
+      over: Math.max(0, t.logged - t.allocated),
+      state: PH.hourState(t.logged, t.allocated, pw.window)
+    };
+  }
+
   function paintPm() {
     if (!byId('phPmList')) return;
     var projects = PH.PROJECTS;
 
     byId('phPmWeek').innerHTML = PH.weekStripHTML(pmOffset, 'phPmSetWeek');
-    byId('phPmList').innerHTML = PH.projectListHTML(projects, pmOffset, 'pm');
+    byId('phPmList').innerHTML = PH.projectListHTML(projects, pmOffset, 'pm', null, hoursScope);
 
-    /* Headline: what actually needs the PM's attention this period. */
-    var idle = 0, inactive = 0, over = 0;
+    document.querySelectorAll('.ph-scope-tab').forEach(function (t) {
+      t.classList.toggle('is-on', t.dataset.scope === hoursScope);
+      t.setAttribute('aria-selected', t.dataset.scope === hoursScope ? 'true' : 'false');
+    });
+
+    /* Headline: the two figures the row is built on, then whatever needs
+       the PM's attention this period. */
+    /* Remaining is summed per project, not derived from the totals: slack
+       on one project is not budget you can spend on another, so it must
+       not quietly cancel an overrun somewhere else. */
+    var logged = 0, allocated = 0, remaining = 0, over = 0, inactive = 0, idle = 0;
     projects.forEach(function (p) {
       var pw = PH.projectWeek(p, pmOffset);
-      var d = pw.rows.filter(function (r) { return r.key === 'design'; })[0];
-      if (d.state.key === 'unused') idle++;
-      if (d.over > 0) over++;
+      var b = hoursBand(pw);
+      logged += b.logged; allocated += b.allocated; remaining += b.remaining;
+      if (b.over > 0) over++;
+      if (b.state.key === 'unused') idle++;
       if (!pw.active) inactive++;
     });
-    var bits = [projects.length + ' projects'];
-    if (idle)     bits.push(idle + ' with design time unused');
-    if (inactive) bits.push(inactive + ' with no efforts');
-    if (over)     bits.push(over + ' over budget');
+    var bits = [
+      projects.length + ' projects',
+      PH.fmtH(logged) + ' logged of ' + PH.fmtH(allocated),
+      PH.fmtH(remaining) + ' remaining'
+    ];
+    if (over)                            bits.push(over + ' over budget');
+    if (hoursScope === 'team' && idle)   bits.push(idle + ' barely touched');
+    if (hoursScope === 'team' && inactive) bits.push(inactive + ' with no efforts');
     byId('phPmSummary').textContent = bits.join(' · ');
   }
+
+  window.phSetHoursScope = function (v) {
+    hoursScope = (v === 'mine') ? 'mine' : 'team';
+    try { localStorage.setItem(HOURS_SCOPE_KEY, hoursScope); } catch (e) { /* private window */ }
+    paintPm();
+  };
 
   window.phPmSetWeek = function (o) { pmOffset = o; paintPm(); };
 
@@ -1754,14 +1808,14 @@ function sbToggle(){
     PH.initVisibilityMenu('phVisBtn', 'phVisMenu', [
       { id: 'pm-kpis',     label: 'Highlights' },
       { id: 'pm-hours',    label: 'Weekly hours' },
+      { id: 'pm-activity', label: 'Last activities' },
       { id: 'pm-working',  label: 'On the board now' },
       { id: 'pm-projects', label: 'All projects' },
       { id: 'pm-daysoff',  label: 'Days off' },
       { id: 'pm-matrix',   label: 'Who is on what' },
       { id: 'pm-reviews',  label: 'Temperature reviews' },
       { id: 'pm-reports',  label: 'Reports' },
-      { id: 'pm-pending',  label: 'Pending actions' },
-      { id: 'pm-activity', label: 'Last 24 hours' }
+      { id: 'pm-pending',  label: 'Pending actions' }
     ]);
   }
 
@@ -1777,15 +1831,19 @@ function sbToggle(){
     cal:    '<rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1v3M11 1v3M2 7h12"/>',
     doc:    '<path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3"/>'
   };
+  /* A highlight is a claim about the workspace, so every one of them has
+     to lead somewhere that backs the claim up. Three of these are answered
+     by a card further down this same page, so they scroll to it rather
+     than pretending to be a separate screen. */
   var HIGHLIGHTS = [
-    { id: 'projects', tone: 'blue',   ico: 'list',  num: '5',   label: 'Active projects', delta: '+1 this month',  dir: 'up',   href: 'projects.html' },
-    { id: 'efforts',  tone: 'green',  ico: 'clock', num: '49',  label: 'Open efforts',    delta: 'across 5 projects',            href: 'project-detail.html' },
-    { id: 'reviews',  tone: 'purple', ico: 'arrow', num: '8',   label: 'Pending reviews', delta: '3 overdue',      dir: 'down', href: 'project-detail.html' },
-    { id: 'blockers', tone: 'red',    ico: 'alert', num: '2',   label: 'Active blockers', delta: 'critical',       dir: 'down', href: 'project-detail.html' },
-    { id: 'hours',    tone: 'blue',   ico: 'clock', num: '318h',label: 'Logged this week',delta: 'of 340h planned',              href: 'index.html' },
-    { id: 'overdue',  tone: 'red',    ico: 'alert', num: '6',   label: 'Overdue efforts', delta: 'past their due date', dir: 'down', href: 'project-detail.html' },
-    { id: 'away',     tone: 'purple', ico: 'cal',   num: '2',   label: 'People away',     delta: 'in the next 7 days',           href: 'index.html' },
-    { id: 'unsent',   tone: 'green',  ico: 'doc',   num: '3',   label: 'Reports unsent',  delta: 'already due',    dir: 'down', href: 'index.html' }
+    { id: 'projects', tone: 'blue',   ico: 'list',  num: '5',   label: 'Active projects', delta: '+1 this month',  dir: 'up',   href: 'projects.html',                 go: 'All projects' },
+    { id: 'efforts',  tone: 'green',  ico: 'clock', num: '49',  label: 'Open efforts',    delta: 'across 5 projects',           href: 'project-detail.html#efforts',   go: 'The board' },
+    { id: 'reviews',  tone: 'purple', ico: 'arrow', num: '8',   label: 'Pending reviews', delta: '3 overdue',      dir: 'down', href: 'project-detail.html#reviews',   go: 'Reviews' },
+    { id: 'blockers', tone: 'red',    ico: 'alert', num: '2',   label: 'Active blockers', delta: 'critical',       dir: 'down', href: 'project-detail.html#efforts',   go: 'Blocked efforts' },
+    { id: 'hours',    tone: 'blue',   ico: 'clock', num: '318h',label: 'Logged this week',delta: 'of 340h planned',             href: '#secHours',                     go: 'Weekly hours' },
+    { id: 'overdue',  tone: 'red',    ico: 'alert', num: '6',   label: 'Overdue efforts', delta: 'past their due date', dir: 'down', href: 'project-detail.html#efforts', go: 'Overdue efforts' },
+    { id: 'away',     tone: 'purple', ico: 'cal',   num: '2',   label: 'People away',     delta: 'in the next 7 days',          href: '#secDaysOff',                   go: 'Days off' },
+    { id: 'unsent',   tone: 'green',  ico: 'doc',   num: '3',   label: 'Reports unsent',  delta: 'already due',    dir: 'down', href: '#secReports',                   go: 'Reports' }
   ];
   var KPI_KEY = 'pulse.highlights.v1', KPI_MAX = 4;
 
@@ -1807,28 +1865,61 @@ function sbToggle(){
       var k = null;
       HIGHLIGHTS.forEach(function (h) { if (h.id === id) k = h; });
       if (!k) return '';
-      return '<a class="kpi-card kpi-' + k.tone + '" href="' + k.href + '">' +
+      return '<a class="kpi-card kpi-' + k.tone + '" href="' + k.href + '" title="' + k.label + ' — open ' + k.go + '">' +
                '<div class="kpi-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">' + ICO[k.ico] + '</svg></div>' +
                '<div class="kpi-body">' +
                  '<div class="kpi-num">' + k.num + '</div>' +
                  '<div class="kpi-label">' + k.label + '</div>' +
                  '<div class="kpi-delta' + (k.dir ? ' ' + k.dir : '') + '">' + k.delta + '</div>' +
-               '</div></a>';
+               '</div>' +
+               '<span class="kpi-go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+             '</a>';
     }).join('');
+  }
+
+  /* The dashboard scrolls inside .dash-body rather than the document, and
+     a bare fragment link does not move that container — the hash changes
+     and the page sits still. Highlights that point at a card on this page
+     scroll to it themselves, and flash it so the jump is legible. */
+  function initKpiScroll() {
+    var row = byId('phKpiRow');
+    if (!row) return;
+    row.addEventListener('click', function (e) {
+      var a = e.target.closest('a.kpi-card');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#') return;
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      target.classList.remove('ph-landed');
+      void target.offsetWidth;          /* restart the flash on a repeat click */
+      target.classList.add('ph-landed');
+    });
   }
 
   function initKpiMenu() {
     var btn = byId('phKpiBtn'), menu = byId('phKpiMenu');
     if (!btn || !menu) return;
+    /* Greying out the unpicked ones once four were chosen meant a tick had
+       to be undone before another could be made, and the menu looked
+       broken in the moment it was being used. The row is four wide, so
+       the fourth choice simply ages out instead. */
     function paintMenu() {
       var chosen = readKpis();
-      menu.innerHTML = '<div class="ph-vis-hdr">Pick up to ' + KPI_MAX + '</div>' +
+      menu.innerHTML = '<div class="ph-vis-hdr">Showing ' + chosen.length + ' of ' + KPI_MAX +
+          ' · a fifth pick replaces the oldest</div>' +
         HIGHLIGHTS.map(function (h) {
-          var on = chosen.indexOf(h.id) !== -1;
-          var full = !on && chosen.length >= KPI_MAX;
-          return '<label class="ph-vis-item' + (full ? ' is-off' : '') + '">' +
-                   '<input type="checkbox" data-kpi="' + h.id + '"' + (on ? ' checked' : '') +
-                   (full ? ' disabled' : '') + '> ' + h.label +
+          var i = chosen.indexOf(h.id);
+          var on = i !== -1;
+          var last = on && chosen.length === 1;
+          return '<label class="ph-vis-item' + (on ? ' is-on' : '') + '" title="' +
+                   (last ? 'At least one highlight stays on' : h.label) + '">' +
+                   '<input type="checkbox" data-kpi="' + h.id + '"' + (on ? ' checked' : '') + '> ' +
+                   h.label +
+                   (on ? '<span class="ph-vis-pos">' + (i + 1) + '</span>' : '') +
                  '</label>';
         }).join('');
     }
@@ -1838,8 +1929,15 @@ function sbToggle(){
       var cb = e.target.closest('input[data-kpi]');
       if (!cb) return;
       var chosen = readKpis(), id = cb.dataset.kpi, i = chosen.indexOf(id);
-      if (cb.checked && i === -1) chosen.push(id);
-      if (!cb.checked && i !== -1) chosen.splice(i, 1);
+      if (cb.checked && i === -1) {
+        chosen.push(id);
+        while (chosen.length > KPI_MAX) chosen.shift();
+      }
+      if (!cb.checked && i !== -1) {
+        /* An empty row says nothing; keep the last one. */
+        if (chosen.length === 1) { cb.checked = true; return; }
+        chosen.splice(i, 1);
+      }
       writeKpis(chosen); paintKpis(); paintMenu();
     });
     btn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
@@ -1906,7 +2004,7 @@ function sbToggle(){
 
   function start() {
     paintPm(); paintWorking(); paintDesigner();
-    paintKpis(); initKpiMenu(); paintProjects(); paintDash();
+    paintKpis(); initKpiMenu(); initKpiScroll(); paintProjects(); paintDash();
     initSections();
   }
 
